@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plane, X } from 'lucide-react';
+import { Plane, X, Play, Disc3, ExternalLink, Square } from 'lucide-react';
 import { TravelMagnets } from './TravelMagnets';
 import { Language } from '../types';
 import { resolveAssetUrl } from '../utils/assetPath';
@@ -23,6 +23,7 @@ interface PersonalStoryDialogProps {
  */
 export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ currentLang, open, onClose }) => {
   const dialogRef = React.useRef<HTMLDialogElement>(null);
+  const [musicLoaded, setMusicLoaded] = React.useState(false);
 
   React.useEffect(() => {
     const dialog = dialogRef.current;
@@ -75,6 +76,29 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
               {currentLang === 'de' ? 'Der Mensch hinter den Projekten' : currentLang === 'pl' ? 'Człowiek stojący za projektami' : 'The person behind the projects'}
             </h2>
           </div>
+
+          <section aria-labelledby="personal-music-title" className="mb-6 overflow-hidden rounded-2xl border border-[#C7A35A]/35 bg-[#101412] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-4">
+              <div aria-hidden="true" className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#C7A35A]/50 bg-[#080A09]">
+                <Disc3 className="h-14 w-14 text-[#C7A35A]" strokeWidth={0.75} />
+                <span className="absolute h-3 w-3 rounded-full bg-[#C7A35A]" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#C7A35A]">THE SOUND OF MY JOURNEY</p>
+                <h3 id="personal-music-title" className="mt-1 font-serif text-xl text-[#F4F1EA]">Skarby</h3>
+                <p className="text-sm text-[#A9AEA9]">Liber × Doniu</p>
+              </div>
+              <button type="button" aria-expanded={musicLoaded} aria-controls="personal-music-player" onClick={() => setMusicLoaded(v => !v)} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#C7A35A] px-4 py-2 text-xs font-semibold text-[#101714] hover:bg-[#D6B15E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A35A]">
+                {musicLoaded ? <Square size={15} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+                {musicLoaded ? (currentLang === 'de' ? 'Musik stoppen' : currentLang === 'pl' ? 'Zatrzymaj muzykę' : 'Stop music') : (currentLang === 'de' ? 'Musik abspielen' : currentLang === 'pl' ? 'Odtwórz muzykę' : 'Play music')}
+              </button>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-[#A9AEA9]">{currentLang === 'de' ? 'Mit einem Klick wird der externe YouTube-Player geladen. Dabei können Daten an YouTube übertragen werden.' : currentLang === 'pl' ? 'Kliknięcie wczytuje zewnętrzny odtwarzacz YouTube. Dane mogą zostać przekazane do YouTube.' : 'Click to load the external YouTube player. Data may be transferred to YouTube.'}</p>
+            <div id="personal-music-player">
+              {musicLoaded && <iframe className="mt-4 aspect-video w-full rounded-xl border border-[#C7A35A]/25" src="https://www.youtube-nocookie.com/embed/TgjTKbLfW2E?autoplay=1&amp;rel=0" title="Skarby — Liber × Doniu (official music video)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
+            </div>
+            <a href="https://www.youtube.com/watch?v=TgjTKbLfW2E" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#C7A35A] hover:underline">{currentLang === 'de' ? 'Offizielles Musikvideo auf YouTube' : currentLang === 'pl' ? 'Oficjalny teledysk na YouTube' : 'Official music video on YouTube'} <ExternalLink size={12} aria-hidden="true" /></a>
+          </section>
 
           {/* Loose souvenirs above the story; keeps all paragraphs unobstructed. */}
           <TravelMagnets placement="top" />
