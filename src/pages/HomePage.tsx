@@ -35,7 +35,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const useOptimizedPortrait = portraitSrc === NATALIA_BUSINESS_PORTRAIT;
   // Curate cross-industry examples: industrial B2B, consumer UX / experimentation and digital service design.
   // ResourceLoop AI is featured separately above this list.
-  const previewProjects = ['environix', 'gain', 'ai-building-concept']
+  const previewProjects = ['environix', 'circulartwin-ai', 'gain']
     .map((id) => PROJECTS.find((project) => project.id === id))
     .filter((project): project is ProjectData => Boolean(project));
 
@@ -45,7 +45,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
       headlinePart1: 'Turning problems',
       headlinePart2: 'into products.',
-      description: 'Ich verbinde wissenschaftliche Analyse, zwölf Jahre Unternehmensführung und Produktionserfahrung mit Produktmanagement und digitaler Transformation. Mein Fokus: technische und digitale Produkte, Prozessoptimierung, KI-Innovation und wirtschaftlicher Nutzen – von der Kundenanforderung bis zum testbaren Produktkonzept.',
+      description: 'Ich verbinde zwölf Jahre unternehmerische Führungserfahrung, naturwissenschaftliche Expertise und industrielle Praxis mit Produktmanagement, digitaler Transformation und KI. Mein Fokus liegt auf wirtschaftlich tragfähigen, kundenorientierten und nachhaltigen technischen und digitalen Produkten.',
       ctaWork: 'MEINE PROJEKTE ENTDECKEN →',
       ctaAbout: 'ÜBER MICH',
       selectedWorkBadge: 'AUSGEWÄHLTE PRODUKTE',
@@ -62,7 +62,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
       headlinePart1: 'Turning problems',
       headlinePart2: 'into products.',
-      description: 'I combine scientific analysis, twelve years of business leadership and manufacturing experience with product management and digital transformation. My focus is on technical and digital products, process optimization, AI innovation and business value, from customer needs to testable product concepts.',
+      description: 'I combine twelve years of entrepreneurial leadership, scientific expertise and industrial experience with product management, digital transformation and AI. My focus is on commercially viable, customer-oriented and sustainable technical and digital products.',
       ctaWork: 'VIEW MY WORK →',
       ctaAbout: 'ABOUT ME',
       selectedWorkBadge: 'SELECTED PRODUCTS',
@@ -79,7 +79,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
       headlinePart1: 'Turning problems',
       headlinePart2: 'into products.',
-      description: 'Łączę analizę naukową, dwanaście lat prowadzenia firmy i doświadczenie w produkcji z zarządzaniem produktami oraz transformacją cyfrową. Koncentruję się na produktach technicznych i cyfrowych, optymalizacji procesów, innowacjach AI i wartości biznesowej – od potrzeb klienta po testowalne koncepcje produktów.',
+      description: 'Łączę dwanaście lat prowadzenia firmy, wiedzę naukową i doświadczenie przemysłowe z zarządzaniem produktami, transformacją cyfrową i AI. Koncentruję się na rentownych, zorientowanych na klienta i zrównoważonych produktach technicznych oraz cyfrowych.',
       ctaWork: 'ODKRYJ MOJE PROJEKTY →',
       ctaAbout: 'O MNIE',
       selectedWorkBadge: 'WYBRANE PRODUKTY',
@@ -174,6 +174,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="font-sans text-sm sm:text-base leading-relaxed text-[#A9AEA9] max-w-xl">
               {t.description}
             </p>
+            <p className="text-sm font-medium leading-relaxed text-[#D6B15E]">{currentLang === 'de' ? 'Berufsziel: Product Managerin (technische, digitale & KI-Produkte) · Product Owner · Innovation Managerin' : currentLang === 'pl' ? 'Cel zawodowy: Product Manager (produkty techniczne, cyfrowe i AI) · Product Owner · Innovation Manager' : 'Target roles: Product Manager (technical, digital & AI products) · Product Owner · Innovation Manager'}</p>
 
 
             {/* Agile methods support both technical and digital product management. */}
@@ -228,7 +229,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               { n: '01', title: ['Wissenschaftliche Analyse', 'Scientific analysis', 'Analiza naukowa'], body: ['Hypothesen prüfen, Datenlücken erkennen und Entscheidungen nachvollziehbar machen.', 'Test hypotheses, identify evidence gaps and make decisions traceable.', 'Weryfikowanie hipotez, identyfikacja brakujących danych i uzasadnianie decyzji.'] },
-              { n: '02', title: ['Unternehmerische Praxis', 'Entrepreneurial experience', 'Doświadczenie biznesowe'], body: ['Prioritäten, Qualität und Stakeholder aus der Führung eines eigenen Unternehmens verstehen.', 'Bring hands-on experience with priorities, quality and stakeholder responsibility.', 'Zrozumienie priorytetów, jakości i interesariuszy z perspektywy prowadzenia firmy.'] },
+              { n: '02', title: ['Unternehmerische Praxis', 'Entrepreneurial experience', 'Doświadczenie biznesowe'], body: ['Zwölf Jahre Führung eines Produktionsunternehmens: Verantwortung für Prioritäten, Mitarbeitende, Qualität und Wirtschaftlichkeit.', 'Twelve years leading a manufacturing business: responsibility for priorities, people, quality and commercial viability.', 'Dwanaście lat prowadzenia firmy produkcyjnej: odpowiedzialność za priorytety, zespół, jakość i rentowność.'] },
               { n: '03', title: ['Produktstrategie & Innovation', 'Product strategy & innovation', 'Myślenie produktowe'], body: ['Kundenbedürfnisse, Machbarkeit und wirtschaftliche Ziele in Produktkonzepte und testbare MVPs übersetzen.', 'Connect customer needs, feasibility and business goals to product concepts and testable MVPs.', 'Łączenie potrzeb klientów, wykonalności i celów biznesowych w koncepcje produktów oraz testowalne MVP.'] }
             ].map(s => {
               const i = currentLang === 'de' ? 0 : currentLang === 'en' ? 1 : 2;
