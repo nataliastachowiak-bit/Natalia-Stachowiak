@@ -172,6 +172,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </p>
 
 
+              <p>
+                {currentLang === 'de' ? 'Aus zwölf Jahren Unternehmensführung und Produktion bringe ich eine operative Perspektive auf digitale Transformation und Prozessoptimierung mit. In meiner Weiterbildung vertiefe ich Geschäftsprozessmanagement mit SAP Signavio, ITSM-Grundlagen mit ServiceNow sowie Change Management und Wirtschaftlichkeitsbewertung anhand selbstständiger Fallübungen.' : currentLang === 'pl' ? 'Dwanaście lat prowadzenia firmy i doświadczenie w produkcji dają mi praktyczną perspektywę na transformację cyfrową i optymalizację procesów. W ramach dalszej nauki rozwijam znajomość SAP Signavio, podstaw ITSM z ServiceNow, zarządzania zmianą i oceny ekonomicznej poprzez samodzielne ćwiczenia.' : 'Twelve years of business leadership and manufacturing experience inform my operational perspective on digital transformation and process optimization. My ongoing learning includes SAP Signavio, ServiceNow ITSM fundamentals, change management and economic evaluation through independent case exercises.'}
+              </p>
               <p className="text-[#D6B15E]">
                 {currentLang === 'de'
                   ? 'Methodisch ergänze ich diese Perspektive mit Agile Product Development, Scrum und iterativer Validierung. Meine Zertifizierungen PSPO I und PSM I (Scrum.org) dokumentieren dieses Fundament.'
