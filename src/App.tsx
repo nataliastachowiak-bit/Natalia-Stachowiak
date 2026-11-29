@@ -96,11 +96,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = currentLang;
     if (currentLang === 'de') {
-      document.title = 'Natalia Stachowiak — Product Management · Digital & AI Innovation';
+      document.title = 'Natalia Stachowiak — Product Management · Digital Transformation · AI & Process Optimization';
     } else if (currentLang === 'pl') {
-      document.title = 'Natalia Stachowiak — Zarządzanie Produktami · Innowacje Cyfrowe i AI';
+      document.title = 'Natalia Stachowiak — Zarządzanie Produktami · Transformacja Cyfrowa · AI i Optymalizacja Procesów';
     } else {
-      document.title = 'Natalia Stachowiak — Product Management · Digital & AI Innovation';
+      document.title = 'Natalia Stachowiak — Product Management · Digital Transformation · AI & Process Optimization';
     }
   }, [currentLang]);
 
