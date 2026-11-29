@@ -197,6 +197,44 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               </div>
             </div>
           </div>
+          <div className="mt-8 border-t border-[#C7A35A]/30 pt-7 space-y-5">
+            <h3 className="font-serif text-2xl text-[#F4F1EA]">{currentLang === 'de' ? 'Research, Entwicklung und Evidenz' : currentLang === 'pl' ? 'Badania, rozwój i dowody' : 'Research, development and evidence'}</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {[
+                {n:'7 / 8',t:['Gesprächseinheiten / Personen, intern dokumentiert','Interview units / people, internally documented','Rozmowy / osoby, udokumentowane wewnętrznie']},
+                {n:'2 + 1',t:['Fallrekonstruktionen + Teilfall, keine Produkttests','Case reconstructions + partial case, not product tests','Rekonstrukcje przypadków + przypadek częściowy, nie testy produktu']},
+                {n:'0',t:['Nachgewiesene MVP-Nutzertests (Stand 27.11.2026)','Documented MVP user tests (as of 27 Nov 2026)','Udokumentowane testy MVP (stan 27.11.2026)']}
+              ].map(item => <article key={item.n} className="rounded-xl border border-[#0F5C46]/50 bg-[#080A09] p-4"><p className="font-serif text-3xl text-[#D6B15E]">{item.n}</p><p className="text-sm text-[#D1D5DB]">{item.t[currentLang === 'de' ? 0 : currentLang === 'en' ? 1 : 2]}</p></article>)}
+            </div>
+            <p className="text-sm leading-relaxed text-[#B9C4BD]">{currentLang === 'de' ? 'Die qualitative Discovery untersucht Datenlücken, technische Verantwortung und Wirtschaftlichkeit. Der Forschungsbericht enthält 155 Registereinträge; die unabhängige Originalprüfung bleibt offen. Der Full-Stack-Quellcode enthält Scanner, Resource DNA, Data Trust, Compass und Decision Memory sowie eine KI-Schnittstelle mit gekennzeichnetem Simulationsmodus. Technische Abnahme, Lehrkraftfreigabe und gemessene Nutzereffekte stehen noch aus.' : currentLang === 'pl' ? 'Badania jakościowe obejmują luki w danych, odpowiedzialność techniczną i opłacalność. Raport zawiera 155 wpisów; niezależna weryfikacja źródeł pozostaje otwarta. Kod zawiera skaner, Resource DNA, Data Trust, Compass, Decision Memory i interfejs AI z oznaczonym trybem symulacji. Odbiór techniczny, akceptacja prowadzącego i pomiary efektów są nadal otwarte.' : 'Qualitative discovery explores data gaps, technical accountability and economic value. The research report contains 155 register entries; independent source verification remains open. Full-stack source code includes the scanner, Resource DNA, Data Trust, Compass, Decision Memory and an AI interface with a labelled simulation mode. Technical acceptance, instructor approval and measured user outcomes remain pending.'}</p>
+            <p className="text-xs text-[#A9AEA9]">{currentLang === 'de' ? 'Validierungshypothesen: Recherchezeit −40 %, Vergleichszeit −30 %, Nutzen ≥4/5, Aufgabenerfolg ≥80 %. Noch keine gemessenen Ergebnisse.' : currentLang === 'pl' ? 'Hipotezy walidacyjne: czas wyszukiwania −40%, czas porównania −30%, użyteczność ≥4/5, skuteczność zadań ≥80%. Brak zmierzonych wyników.' : 'Validation hypotheses: research time −40%, comparison time −30%, usefulness ≥4/5, task success ≥80%. No measured results yet.'}</p>
+          </div>
+          <div className="mt-8 border-t border-[#C7A35A]/30 pt-7 space-y-5">
+            <p className="font-mono text-xs font-semibold tracking-wider uppercase text-[#D6B15E]">Product Strategy · Post-MVP · Enterprise Integration</p>
+            <h3 className="font-serif text-2xl sm:text-3xl text-[#F4F1EA]">ResourceLoop AI · Enterprise Edition</h3>
+            <p className="text-sm leading-relaxed text-[#D1D5DB]">{currentLang === 'de' ? 'Ein Produkt, mehrere Unternehmenssysteme. ResourceLoop AI bleibt die Entscheidungshilfe; bestehende Unternehmenssysteme sollen genehmigte Maßnahmen umsetzen und Ergebnisse zurückmelden.' : currentLang === 'pl' ? 'Jeden produkt, wiele systemów przedsiębiorstwa. ResourceLoop AI wspiera decyzje, a istniejące systemy mają obsługiwać zatwierdzone działania i przekazywać wyniki.' : 'One product, multiple enterprise systems. ResourceLoop AI supports decisions; existing enterprise systems would execute approved actions and return results.'}</p>
+            <p className="rounded-lg border border-[#C7A35A]/40 bg-[#080A09] p-3 text-xs leading-relaxed text-[#D6B15E]">{currentLang === 'de' ? 'Scope Freeze: Der 16-Tage-IHK-MVP bleibt unverändert. Alle Enterprise-Integrationen sind langfristige Backlog-Ideen, nicht implementiert oder validiert.' : currentLang === 'pl' ? 'Zamrożenie zakresu: 16-dniowy MVP IHK bez zmian. Integracje to przyszłe pozycje backlogu, bez wdrożenia i walidacji.' : 'Scope freeze: the 16-day IHK MVP remains unchanged. Enterprise integrations are future backlog ideas, not implemented or validated.'}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <article className="rounded-xl border border-[#0F5C46]/50 bg-[#080A09] p-4"><h4 className="font-medium text-[#D6B15E]">BUILD · ResourceLoop AI</h4><p className="mt-2 text-sm text-[#B9C4BD]">Circular Decision Compass · Mobile Scanner · Product Twin · Material Intelligence · Data Trust Layer · Decision Memory</p></article>
+              <article className="rounded-xl border border-[#0F5C46]/50 bg-[#080A09] p-4"><h4 className="font-medium text-[#D6B15E]">INTEGRATE · Enterprise Systems</h4><p className="mt-2 text-sm text-[#B9C4BD]">REST API · ServiceNow · SAP S/4HANA · SAP Signavio · ERP / CMMS</p></article>
+            </div>
+            <div className="rounded-xl border border-[#C7A35A]/25 bg-[#080A09] p-4">
+              <h4 className="font-serif text-xl text-[#F4F1EA]">{currentLang === 'de' ? 'Geplanter End-to-End-Prozess' : currentLang === 'pl' ? 'Planowany proces end-to-end' : 'Proposed end-to-end process'}</h4>
+              <p className="mt-2 text-sm leading-relaxed text-[#B9C4BD]">{currentLang === 'de' ? 'Scan → Variantenvergleich → fachliche Freigabe → Serviceauftrag → Kosten und Material → Rückmeldung in Decision Memory.' : currentLang === 'pl' ? 'Skan → porównanie opcji → akceptacja eksperta → zlecenie → koszty i materiały → informacja zwrotna w Decision Memory.' : 'Scan → compare options → expert approval → service request → cost and materials → feedback into Decision Memory.'}</p>
+            </div>
+            <h4 className="font-serif text-xl text-[#F4F1EA]">{currentLang === 'de' ? 'Langfristige Roadmap' : currentLang === 'pl' ? 'Długoterminowa mapa rozwoju' : 'Long-term roadmap'}</h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {[
+                {v:'V2.1 · NOW',name:'IHK MVP',desc:['Abnahme, Baseline, Nutzertests und Dokumentation','Acceptance, baseline, user testing and documentation','Odbiór, pomiar bazowy, testy i dokumentacja']},
+                {v:'V2.2 · NEXT',name:'Integration Readiness',desc:['ENT-01/05: Bauteil-ID, API, Mapping, Sicherheit','ENT-01/05: component ID, API, mapping, security','ENT-01/05: ID elementu, API, mapowanie, bezpieczeństwo']},
+                {v:'V3.0 · LATER',name:'ServiceNow',desc:['ENT-02: Serviceanfrage, Freigabe, Status','ENT-02: service request, approval, status','ENT-02: zgłoszenie, akceptacja, status']},
+                {v:'V3.1 · LATER',name:'SAP S/4HANA',desc:['ENT-03: Material-, Kosten- und Instandhaltungsdaten','ENT-03: materials, costs and maintenance data','ENT-03: materiały, koszty i dane utrzymania']},
+                {v:'V3.2 · LATER',name:'Process Intelligence',desc:['ENT-04/06: Signavio, Ist/Soll, Business Value','ENT-04/06: Signavio, as-is/to-be, business value','ENT-04/06: Signavio, AS-IS/TO-BE, wartość biznesowa']},
+                {v:'V4.0 · VISION',name:'Enterprise Edition',desc:['ENT-07: Pilot; ENT-08: weitere Konnektoren optional','ENT-07: pilot; ENT-08: optional additional connectors','ENT-07: pilotaż; ENT-08: opcjonalne konektory']}
+              ].map(item => <article key={item.v} className="rounded-xl border border-[#C7A35A]/30 bg-[#101412] p-4"><p className="text-xs font-mono text-[#D6B15E]">{item.v}</p><h5 className="mt-1 font-medium text-[#F4F1EA]">{item.name}</h5><p className="mt-2 text-xs leading-relaxed text-[#B9C4BD]">{item.desc[currentLang === 'de' ? 0 : currentLang === 'en' ? 1 : 2]}</p></article>)}
+            </div>
+            <p className="text-xs text-[#A9AEA9]">{currentLang === 'de' ? 'Reihenfolge und Freigaben sind Planungshypothesen. Keine verbindlichen Termine, keine produktiven Integrationen, kein zweites Produkt.' : currentLang === 'pl' ? 'Kolejność i akceptacje są założeniami planistycznymi. Bez wiążących terminów, wdrożeń produkcyjnych i drugiego produktu.' : 'Sequence and approvals are planning hypotheses. No committed dates, production integrations or second product.'}</p>
+          </div>
         </section>
 
         {/* ============================================================ */}
