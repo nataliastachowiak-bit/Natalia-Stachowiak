@@ -199,6 +199,22 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           </div>
           <div className="mt-8 border-t border-[#C7A35A]/30 pt-7 space-y-5">
             <h3 className="font-serif text-2xl text-[#F4F1EA]">{currentLang === 'de' ? 'Research, Entwicklung und Evidenz' : currentLang === 'pl' ? 'Badania, rozwój i dowody' : 'Research, development and evidence'}</h3>
+            <p className="text-sm leading-relaxed text-[#D1D5DB]">{currentLang === 'de' ? 'Die Research-Ergebnisse basieren auf sieben dokumentierten Expertengesprächen mit acht Fachpersonen aus der Bauwirtschaft, Architektur, Sanierung und Kreislaufwirtschaft. Die Erkenntnisse wurden systematisch ausgewertet, in der Evidence Matrix erfasst und als Grundlage für Produktentscheidungen, Anforderungspriorisierung und die Definition des MVP verwendet.' : currentLang === 'pl' ? 'Wyniki badań opierają się na siedmiu udokumentowanych rozmowach eksperckich z ośmioma specjalistami z branży budowlanej, architektury, renowacji i gospodarki o obiegu zamkniętym. Wnioski zostały systematycznie przeanalizowane, ujęte w Evidence Matrix i wykorzystane jako podstawa decyzji produktowych, priorytetyzacji wymagań oraz definicji MVP.' : 'The research findings are based on seven documented expert discussions with eight professionals from construction, architecture, renovation and the circular economy. Findings were systematically analysed, recorded in the Evidence Matrix and used to inform product decisions, requirements prioritisation and the MVP definition.'}</p>
+            <div className="rounded-xl border border-[#C7A35A]/30 bg-[#080A09] p-4 sm:p-5 space-y-3">
+              <h4 className="font-serif text-xl text-[#F4F1EA]">Research &amp; Evidence-Based Product Development</h4>
+              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {[
+                  {t:'Expert Discovery',d:['7 Gespräche · 8 Fachpersonen','7 discussions · 8 professionals','7 rozmów · 8 specjalistów']},
+                  {t:'Research Synthesis',d:['155 dokumentierte Registereinträge','155 documented register entries','155 udokumentowanych wpisów']},
+                  {t:'Evidence Matrix',d:['Strukturierte Zuordnung der Erkenntnisse','Structured mapping of findings','Uporządkowane przypisanie wniosków']},
+                  {t:'Problem & Opportunity Definition',d:['Problem Statement · HMW · Opportunity Solution Tree','Problem Statement · HMW · Opportunity Solution Tree','Problem Statement · HMW · Opportunity Solution Tree']},
+                  {t:'Product Strategy',d:['Impact Mapping · Priorisierung · MVP-Scope','Impact Mapping · prioritisation · MVP scope','Impact Mapping · priorytetyzacja · zakres MVP']},
+                  {t:'Product Development',d:['Interaktiver ResourceLoop-AI-Demonstrator','Interactive ResourceLoop AI demonstrator','Interaktywny demonstrator ResourceLoop AI']},
+                  {t:'Product Validation',d:['Technische Abnahme und Nutzertests ausstehend','Technical acceptance and user tests pending','Odbiór techniczny i testy użytkowników przed nami']}
+                ].map((item,i) => <li key={item.t} className={i===6 ? 'rounded-lg border border-[#C7A35A]/50 bg-[#101412] p-3' : 'rounded-lg border border-[#0F5C46]/50 bg-[#0F5C46]/15 p-3'}><span className="text-xs font-mono text-[#D6B15E]">{String(i+1).padStart(2,'0')}</span><h5 className="mt-1 text-sm font-medium text-[#F4F1EA]">{item.t}</h5><p className="mt-1 text-xs leading-relaxed text-[#B9C4BD]">{item.d[currentLang === 'de' ? 0 : currentLang === 'en' ? 1 : 2]}</p></li>)}
+              </ol>
+              <p className="text-xs leading-relaxed text-[#A9AEA9]">{currentLang === 'de' ? 'Dokumentierte Research-Erkenntnisse sind von der Produktvalidierung getrennt. Die unabhängige Prüfung der Interview-Originalnachweise bleibt offen.' : currentLang === 'pl' ? 'Udokumentowane wyniki badań są oddzielone od walidacji produktu. Niezależna weryfikacja oryginalnych materiałów z wywiadów pozostaje otwarta.' : 'Documented research findings are distinct from product validation. Independent verification of original interview records remains pending.'}</p>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
                 {n:'7 / 8',t:['Gesprächseinheiten / Personen, intern dokumentiert','Interview units / people, internally documented','Rozmowy / osoby, udokumentowane wewnętrznie']},
