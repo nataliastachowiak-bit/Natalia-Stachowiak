@@ -52,10 +52,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
           <p className="font-sans text-sm sm:text-base text-[#A9AEA9] max-w-xl mx-auto leading-relaxed">
             {currentLang === 'de'
-              ? 'Ich interessiere mich für Produktmanagement und Innovation – für technische und physische Produkte in Industrie und Produktion ebenso wie für Digital & AI Product Management und Transformation.'
+              ? 'Ich suche Positionen im technischen oder digitalen Produktmanagement, als Product Owner oder Innovation Managerin – insbesondere in Industrie, Produktion und nachhaltiger Digitalisierung. Digitale Transformation, KI und Prozessoptimierung ergänzen mein Profil.'
               : currentLang === 'pl'
-              ? 'Interesują mnie role produktowe w przemyśle i produkcji: produkty techniczne i fizyczne oraz cyfrowe i AI, a także innowacje i transformacja.'
-              : 'Open to product management and innovation roles for technical and physical products in industry, digital and AI products, and transformation.'}
+              ? 'Szukam ról w zarządzaniu produktami technicznymi lub cyfrowymi, jako Product Owner lub Innovation Manager – szczególnie w przemyśle, produkcji i zrównoważonej cyfryzacji. Transformacja cyfrowa, AI i optymalizacja procesów uzupełniają mój profil.'
+              : 'Open to technical or digital Product Manager, Product Owner and Innovation Manager roles, particularly in industry, manufacturing and sustainable digitalisation. Digital transformation, AI and process optimisation complement my profile.'}
           </p>
         </div>
 
