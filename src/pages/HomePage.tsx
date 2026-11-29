@@ -42,10 +42,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   const t = {
     de: {
       subLocation: 'Bielefeld · Produktmanagement & Innovation',
-      badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION',
+      badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
       headlinePart1: 'Turning problems',
       headlinePart2: 'into products.',
-      description: 'Ich verbinde wissenschaftliche Analyse und unternehmerische Praxis mit Product Management. Mein Fokus umfasst technische und physische Produkte ebenso wie digitale Plattformen und KI-Lösungen – mit Blick auf Kundenbedürfnisse, Machbarkeit und wirtschaftlichen Nutzen.',
+      description: 'Ich verbinde wissenschaftliche Analyse, zwölf Jahre Unternehmensführung und Produktionserfahrung mit Produktmanagement und digitaler Transformation. Mein Fokus: technische und digitale Produkte, Prozessoptimierung, KI-Innovation und wirtschaftlicher Nutzen – von der Kundenanforderung bis zum testbaren Produktkonzept.',
       ctaWork: 'MEINE PROJEKTE ENTDECKEN →',
       ctaAbout: 'ÜBER MICH',
       selectedWorkBadge: 'AUSGEWÄHLTE PRODUKTE',
@@ -59,10 +59,10 @@ export const HomePage: React.FC<HomePageProps> = ({
     },
     en: {
       subLocation: 'Bielefeld · Product Management & Innovation',
-      badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION',
+      badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
       headlinePart1: 'Turning problems',
       headlinePart2: 'into products.',
-      description: 'I combine scientific analysis and entrepreneurial experience with product management. My focus spans physical and technical products, digital platforms and AI solutions, guided by customer needs, feasibility and commercial value.',
+      description: 'I combine scientific analysis, twelve years of business leadership and manufacturing experience with product management and digital transformation. My focus is on technical and digital products, process optimization, AI innovation and business value, from customer needs to testable product concepts.',
       ctaWork: 'VIEW MY WORK →',
       ctaAbout: 'ABOUT ME',
       selectedWorkBadge: 'SELECTED PRODUCTS',
@@ -76,10 +76,10 @@ export const HomePage: React.FC<HomePageProps> = ({
     },
     pl: {
       subLocation: 'Bielefeld · Zarządzanie Produktami i Innowacje',
-      badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION',
+      badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
       headlinePart1: 'Turning problems',
       headlinePart2: 'into products.',
-      description: 'Łączę analizę naukową i przedsiębiorczość z zarządzaniem produktami. Interesują mnie produkty techniczne i fizyczne, platformy cyfrowe oraz AI – z uwzględnieniem potrzeb klientów, wykonalności i wartości biznesowej.',
+      description: 'Łączę analizę naukową, dwanaście lat prowadzenia firmy i doświadczenie w produkcji z zarządzaniem produktami oraz transformacją cyfrową. Koncentruję się na produktach technicznych i cyfrowych, optymalizacji procesów, innowacjach AI i wartości biznesowej – od potrzeb klienta po testowalne koncepcje produktów.',
       ctaWork: 'ODKRYJ MOJE PROJEKTY →',
       ctaAbout: 'O MNIE',
       selectedWorkBadge: 'WYBRANE PRODUKTY',
@@ -161,7 +161,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7A35A]" />
                 <div className="flex min-w-0 flex-col gap-0.5 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.16em] sm:tracking-[0.21em] leading-[1.4] text-[#C7A35A] uppercase" aria-label={t.badge}>
                   <span className="block sm:whitespace-nowrap">PRODUCT MANAGEMENT · DIGITAL &amp; AI INNOVATION</span>
-                  <span className="block whitespace-nowrap">DIGITAL TRANSFORMATION</span>
+                  <span className="block">DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION</span>
                 </div>
               </div>
 
@@ -238,6 +238,39 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <p className="text-sm leading-relaxed text-[#B9C4BD]">{s.body[i]}</p>
               </div>;
             })}
+          </div>
+        </section>
+
+        {/* Independent learning and enterprise transformation — distinct from certified qualifications. */}
+        <section id="enterprise-transformation" aria-labelledby="enterprise-heading" className="relative z-10 rounded-2xl border border-[#C7A35A]/30 bg-[#101412] p-5 sm:p-8">
+          <div className="space-y-3 max-w-3xl mb-6">
+            <p className="font-mono text-xs font-semibold tracking-wider uppercase text-[#C7A35A]">Enterprise Transformation · Business Operations</p>
+            <h2 id="enterprise-heading" className="font-serif text-2xl sm:text-3xl text-[#F4F1EA]">
+              {currentLang === 'de' ? 'Prozesse verstehen. Veränderung gestalten.' : currentLang === 'pl' ? 'Rozumieć procesy. Kształtować zmiany.' : 'Understand processes. Shape change.'}
+            </h2>
+            <p className="text-sm leading-relaxed text-[#B9C4BD]">
+              {currentLang === 'de' ? 'Meine Erfahrung in Unternehmensführung und Produktion ergänzt die methodische Weiterbildung in digitaler Transformation. Ich vertiefe, wie Geschäftsprozesse, IT-Service-Management, Mitarbeitende und Wirtschaftlichkeit bei Veränderungen zusammenwirken.' : currentLang === 'pl' ? 'Doświadczenie w prowadzeniu firmy i produkcji uzupełniam nauką metod transformacji cyfrowej. Zgłębiam powiązania między procesami biznesowymi, zarządzaniem usługami IT, pracownikami i efektywnością ekonomiczną.' : 'My business leadership and manufacturing experience complements my digital transformation training. I explore how business processes, IT service management, people and economic value interact during change.'}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              {title:'ServiceNow · ITSM', status:['Lernkurs läuft','Course in progress','Kurs w toku'], body:['Grundlagen des IT-Service-Managements; konzeptionelle Übungen zu ServiceNow, Prozessoptimierung und SAP-Integration.','IT service management fundamentals; conceptual exercises in ServiceNow, process optimization and SAP integration.','Podstawy zarządzania usługami IT; ćwiczenia koncepcyjne z ServiceNow, optymalizacji procesów i integracji SAP.']},
+              {title:'SAP Signavio · BPM', status:['Lernkurs abgeschlossen · ohne Zertifikat','Course completed · no certificate','Kurs ukończony · bez certyfikatu'], body:['Managing Business Processes with SAP Signavio Solutions – Vertiefung des Geschäftsprozessmanagements.','Managing Business Processes with SAP Signavio Solutions – business process management learning.','Managing Business Processes with SAP Signavio Solutions – nauka zarządzania procesami biznesowymi.']},
+              {title:'Change & Business Value', status:['Selbstständige Fallübungen','Independent case exercises','Samodzielne ćwiczenia'], body:['Projektmanagement, Change Management, Management-Kommunikation sowie Wirtschaftlichkeit und ROI anhand KI-gestützter Lernfälle.','Project management, change management, management communication, business value and ROI through AI-assisted learning cases.','Zarządzanie projektami i zmianą, komunikacja menedżerska, efektywność ekonomiczna i ROI w ćwiczeniach wspieranych przez AI.']}
+            ].map(item => {
+              const i = currentLang === 'de' ? 0 : currentLang === 'en' ? 1 : 2;
+              return <article key={item.title} className="min-w-0 rounded-xl border border-[#0F5C46]/50 bg-[#080A09] p-4 space-y-2">
+                <p className="text-xs font-medium text-[#C7A35A]">{item.status[i]}</p>
+                <h3 className="font-serif text-xl text-[#F4F1EA]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[#B9C4BD]">{item.body[i]}</p>
+              </article>;
+            })}
+          </div>
+          <div className="mt-5 border-t border-[#C7A35A]/20 pt-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#C7A35A]">{currentLang === 'de' ? 'Nächster Lernschritt · geplant' : currentLang === 'pl' ? 'Następny etap nauki · planowany' : 'Next learning step · planned'}</p>
+            <h3 className="font-serif text-xl text-[#F4F1EA] mt-2">Smart Manufacturing Service Management</h3>
+            <p className="text-sm leading-relaxed text-[#B9C4BD] mt-2">{currentLang === 'de' ? 'Geplantes eigenständiges Übungsprojekt für Störungsmeldungen, Anlageninformationen (CMDB), Wartungsanfragen und automatisierte Freigaben. Noch keine implementierte ServiceNow-Lösung oder CSA-Zertifizierung.' : currentLang === 'pl' ? 'Planowany samodzielny projekt ćwiczeniowy: zgłoszenia incydentów, informacje o zasobach (CMDB), wnioski serwisowe i automatyzacja akceptacji. Bez wdrożonego rozwiązania ServiceNow i certyfikatu CSA.' : 'Planned independent practice project covering incident reporting, asset information (CMDB), maintenance requests and automated approvals. Not an implemented ServiceNow solution or CSA certification.'}</p>
+            <Link to="/certificates" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#C7A35A] hover:underline">{currentLang === 'de' ? 'Zertifikate und Lernstatus ansehen' : currentLang === 'pl' ? 'Zobacz certyfikaty i status nauki' : 'View credentials and learning status'} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
         </section>
 
