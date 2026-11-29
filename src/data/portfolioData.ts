@@ -726,6 +726,7 @@ export const PROJECTS: ProjectData[] = [
 // Only expose an original PDF when the document is actually present in the
 // GitHub Pages build. Metadata alone does not count as a published credential.
 const BUNDLED_CERTIFICATE_PDFS: Record<string, string> = {
+  "cert-ibm-agile-scrum": "edx-IBM-Agile-Scrum-CD0116EN.pdf",
   "cert-pm-program": "Franklin-Weiterbildung-Teilnahmebescheinigung.pdf",
   "cert-dt": "Forward-Design-Thinking.pdf",
   "cert-product-design": "edx-Product-Design-ENES608-3.pdf",
@@ -957,6 +958,23 @@ const CERTIFICATES_SOURCE: CertificateItem[] = [
   },
 
   // 3. Agile & Scrum
+  {
+    id: 'cert-ibm-agile-scrum',
+    title: 'Agile and Scrum Fundamentals (CD0116EN)',
+    issuer: 'IBM / edX',
+    courseCode: 'CD0116EN',
+    year: '2026',
+    issueDate: '29.11.2026',
+    category: 'AGILE_SCRUM',
+    status: 'COMPLETED',
+    documentType: 'CERTIFICATE',
+    isAuthentic: false,
+    docTypeLabel: { de: 'Verifiziertes edX-Zertifikat', en: 'Verified edX certificate', pl: 'Zweryfikowany certyfikat edX' },
+    credentialId: '5f1912c87837402eb9ecfb894b43363e',
+    verificationUrl: 'https://courses.edx.org/certificates/5f1912c87837402eb9ecfb894b43363e',
+    signatory: 'John Rofrano (Senior Technical Staff Member, IBM)',
+    focusI18n: { de: 'Erfolgreich abgeschlossener IBM-Kurs zu den Grundlagen agiler Methoden und Scrum.', en: 'Successfully completed IBM course on agile and Scrum fundamentals.', pl: 'Ukończony z wynikiem pozytywnym kurs IBM z podstaw metod zwinnych i Scrum.' },
+  },
   {
     id: 'cert-pspo-1',
     isAuthentic: true,

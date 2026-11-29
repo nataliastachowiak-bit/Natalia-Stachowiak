@@ -161,6 +161,7 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({
       },
       items: CERTIFICATES.filter((c) =>
         [
+          'cert-ibm-agile-scrum',
           'cert-pspo-1',
           'cert-psm-1',
           'cert-product-owner-intensive',

@@ -193,6 +193,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ currentLang 
         },
         items: CERTIFICATES.filter((c) =>
           [
+            'cert-ibm-agile-scrum',
             'cert-pspo-1',
             'cert-psm-1',
             'cert-product-owner-intensive',
