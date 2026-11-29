@@ -371,7 +371,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
           actionVerb: 'Transform',
           title: 'Digital Transformation Manager (IHK) – in progress',
           shortDesc:
-            'Ongoing training: connecting domain expertise with modern technology, cloud workflows, and applied AI potential.'
+            'Ongoing training: connecting domain expertise with modern technology, cloud workflows, and applied AI potential.',
           keyStrengths: [
             'Digital strategy & roadmaps',
             'AI & process automation',
@@ -540,7 +540,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
           actionVerb: 'Przekształcać',
           title: 'Digital Transformation Manager (IHK) – w trakcie',
           shortDesc:
-            'Szkolenie w toku: łączenie wiedzy dziedzinowej z nowoczesną technologią, procesami chmurowymi i potencjałem AI.'
+            'Szkolenie w toku: łączenie wiedzy dziedzinowej z nowoczesną technologią, procesami chmurowymi i potencjałem AI.',
           keyStrengths: [
             'Strategia cyfrowa i Roadmapy',
             'AI i automatyzacja procesów',
