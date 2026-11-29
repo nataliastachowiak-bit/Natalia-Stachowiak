@@ -175,7 +175,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ currentLang 
           pl: 'Doradztwo IT i oprogramowania, architektura chmurowa (Google Cloud), program certyfikacyjny Design Thinking, prototypowanie i testy',
         },
         items: CERTIFICATES.filter((c) =>
-          ['cert-pm-program', 'cert-dt', 'cert-product-design', 'cert-google-cloud-sap'].includes(c.id)
+          ['cert-pm-program', 'cert-dt', 'cert-product-design', 'cert-google-cloud-sap', 'cert-platform-product-development', 'learning-sap-signavio', 'learning-servicenow-itsm'].includes(c.id)
         ).sort((a, b) => parseDateForSorting(b) - parseDateForSorting(a)),
       },
       {
