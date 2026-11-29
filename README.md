@@ -1,54 +1,97 @@
-# Natalia Stachowiak | Digital & AI Product Management · Innovation · Digital Transformation
+# Natalia Stachowiak | Product & Innovation Management
+
+**Technical & Digital Products · AI · Digital Transformation · Sustainable Industry**
 
 **Turning problems into products.**  
-**Powered by Science. Inspired by People.**
+Powered by Science. Inspired by People.
 
-I bring a background in chemistry, environmental operations and entrepreneurship to cross-industry digital product discovery, AI-enabled innovation and transformation. My domain expertise in sustainability is an additional strength, not a restriction on the industries I work in.
+I combine twelve years of entrepreneurial leadership in manufacturing, scientific expertise and industrial and environmental experience with product management, digital transformation and AI. My focus is on commercially viable, customer-oriented and sustainable technical and digital products.
 
-**[Explore my portfolio website](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/)**
+**[Explore my portfolio website](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/)** · [My professional journey](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/journey) · [Qualifications and learning](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/certificates)
+
+## Career focus
+
+Open to Product Manager (technical, digital and AI products), Product Owner and Innovation Manager roles, particularly in industry, manufacturing and sustainable digitalisation. Digital transformation, process optimisation, change management and business operations complement this profile.
 
 ## What I bring
 
-- **Product Discovery & Strategy:** framing problems, stakeholder interviews, hypotheses, prioritization and MVP scope
-- **AI & Digital Transformation:** translating user needs into explainable data-driven workflows
-- **Cross-industry innovation:** applying structured discovery, decision-making and technical/domain expertise to different markets, with sustainability and circular economy as specialist strengths
-- **Agile Product Management:** Scrum, evidence-based decisions and iterative validation
+- **Product Discovery & Strategy:** problem framing, expert interviews, evidence mapping, hypotheses, prioritisation, roadmaps and MVP definition.
+- **Business & Production:** twelve years of entrepreneurial leadership in manufacturing; experience with people, customers, quality, budgets and commercial decisions.
+- **Scientific & Technical Expertise:** M.Sc. Chemistry, postgraduate environmental studies, research, environmental operations and technical innovation in water supply.
+- **Agile Product Management:** PSPO I, PSM I, Scrum, backlog management and iterative validation.
+- **AI & Digital Transformation:** explainable decision support, data-informed workflows, prototyping and process optimisation.
+- **Enterprise learning:** SAP Signavio, ServiceNow ITSM fundamentals, cloud concepts, change management and business value.
 
 ## Featured case study — ResourceLoop AI
 
 **Circular renovation · Scan-to-Decision · AI-assisted decision support**
 
-**Problem:** Decisions on keeping, repairing, reusing, refurbishing, remanufacturing or recycling building components are difficult when condition, material and compliance information is scattered or missing.
+ResourceLoop AI explores how technical, environmental and economic evidence can support transparent renovation decisions when material, condition and compliance data are incomplete.
 
-**Product approach:** Combine component records, evidence quality, technical/environmental/economic criteria and transparent scenario comparison. A mobile photo-based capture workflow helps structure observations and identify missing information.
+### Research & evidence-based product development
 
-**MVP demonstrator:** An aluminium façade component is the deliberately narrow use case. The scan workflow can document visible characteristics, flag uncertainty and prompt follow-up checks. Hidden damage, composition, age, structural safety and residual service life **cannot** be established from a photo alone.
+The research findings are based on seven documented expert discussions with eight professionals. Findings were systematically analysed, recorded in the Evidence Matrix and used to inform product decisions, requirements prioritisation and the MVP definition.
 
-**My product work:** Problem discovery, exploratory stakeholder conversations, options and MVP prioritization, user flows, decision logic and a demonstrator.
+| Research indicator | Documented status (27 November 2026) |
+| --- | --- |
+| Expert discussions / participants | 7 / 8 |
+| Research register | 155 entries |
+| Case reconstructions | Two cases and one partial case, not product tests |
+| Documented MVP user tests | 0 |
 
-**Status:** IHK project in progress; concept and interactive demonstrator, not a production-ready diagnosis or a validated environmental-impact calculation.
+**Evidence chain:** Expert Discovery → Research Synthesis → Evidence Matrix → Problem & Opportunity Definition → Product Strategy → Product Development → Product Validation (pending).
 
-- **[Explore ResourceLoop AI in the portfolio](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/projects#resourceloop)**
-- **[Open the Scan-to-Decision demonstrator](https://scan-to-sure-decision.lovable.app/)**
+Research documentation and independent source verification are distinct. Independent verification of original interview records remains open.
+
+### Current IHK MVP
+
+The deliberately narrow use case is an aluminium façade component. The demonstrator compares KEEP, REPAIR/REUSE, REFURBISH, REMANUFACTURE and RECYCLE. The mobile scan workflow captures visible observations, flags uncertainty and prompts follow-up checks. Hidden damage, composition, structural safety and residual service life cannot be established from a photo alone.
+
+The full-stack source code includes the scanner, Resource DNA, Data Trust, Circular Decision Compass and Decision Memory, as well as an AI interface with a labelled simulation mode. Technical end-to-end acceptance, instructor approval and measured user outcomes remain pending. This is not a production-ready diagnostic tool or a verified environmental-impact calculation.
+
+### Long-term product strategy — Enterprise Integration
+
+One product, multiple enterprise systems. ResourceLoop AI retains its decision-support focus; existing enterprise systems could execute approved actions and return results.
+
+| Roadmap | Scope |
+| --- | --- |
+| V2.1 — NOW | IHK MVP, technical acceptance, baseline, user tests and documentation |
+| V2.2 — NEXT | Integration readiness: component IDs, API, mapping, data trust and security (ENT-01/05) |
+| V3.0 — LATER | Proposed ServiceNow integration: service requests, approvals and status (ENT-02) |
+| V3.1 — LATER | Proposed SAP S/4HANA integration: material, cost and maintenance data (ENT-03) |
+| V3.2 — LATER | SAP Signavio process modelling and business-value feedback (ENT-04/06) |
+| V4.0 — VISION | Enterprise pilot and optional additional connectors (ENT-07/08) |
+
+All enterprise integrations are post-MVP backlog ideas, not implemented or validated. The 16-day IHK project scope remains unchanged. Roadmap sequencing is provisional.
+
+**[Explore ResourceLoop AI](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/projects#resourceloop)** · [Open the Scan-to-Decision demonstrator](https://scan-to-sure-decision.lovable.app/)
 
 ## Other selected projects
 
-- **eNvironix AI:** Concept for industrial SME energy, water and wastewater decision support.
-- **NatflixGain:** Film discovery and group-decision concept, used for an A/B-testing exercise.
-- **EcoMargin AI:** Hospitality operations concept for data-informed decisions.
+| Project | Product focus |
+| --- | --- |
+| eNvironix AI | Industrial SME energy, water and wastewater decision support |
+| CircularTwin AI | Conceptual product intelligence, material data and circular decisions |
+| NatflixGain | Digital product discovery, UX and an A/B-testing exercise |
+| EcoMargin AI | Hospitality operations, resource efficiency and data-informed decisions |
 
-*Project maturity and evidence are indicated in the respective case studies. Concepts and prototypes are not presented as deployed customer solutions.*
+Project maturity is indicated in each case study. Concepts and prototypes are not presented as deployed customer solutions.
 
-## Professional background
+## Professional qualifications and continuing education
 
-- M.Sc. Chemistry; postgraduate environmental studies
-- Experience in research, environmental operations, public-sector work and entrepreneurship
-- Professional Scrum Product Owner I (PSPO I) and Professional Scrum Master I (PSM I)
-- Continued education in digital transformation, AI and cloud technologies
+- M.Sc. Chemistry and postgraduate environmental studies.
+- Professional Scrum Product Owner I (PSPO I) and Professional Scrum Master I (PSM I), Scrum.org.
+- IBM / edX Agile and Scrum Fundamentals (CD0116EN).
+- Google Cloud / edX: Deploying SAP on Google Cloud.
+- Digital Transformation Manager (IHK) training **in progress; certification pending**.
+- SAP Signavio: learning course completed, without SAP certification.
+- ServiceNow ITSM: learning course in progress; no CSA certification or production implementation experience claimed.
+- AI, product management and cloud learning: see the portfolio for individual credentials and their status.
+- German: telc B2 documented; C1 in preparation, not certified.
 
 ## About this website
 
-Built with **React, TypeScript, Vite and Tailwind CSS** and deployed on **GitHub Pages**. The portfolio offers German, English and Polish content.
+Built with **React, TypeScript, Vite and Tailwind CSS** and deployed via **GitHub Pages**. Content is available in German, English and Polish.
 
 ### Local development
 
@@ -65,8 +108,8 @@ npm run build:gh
 
 ## Contact
 
-Please use the **[contact page on my portfolio](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/contact)**.
+**[Contact me through my portfolio](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/contact)**
 
 ---
 
-**Publication note:** Only genuine qualifications should be presented as certificates. Personal identifiers in academic documents should be redacted before documents are made publicly accessible.
+Qualifications, completed learning courses and ongoing training are distinguished throughout the portfolio. Publicly shared documents should have unnecessary personal identifiers redacted.
