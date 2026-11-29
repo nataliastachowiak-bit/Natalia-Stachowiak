@@ -200,9 +200,9 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
           num: '04',
           headline: 'DIGITALE TRANSFORMATION',
           actionVerb: 'Verändern',
-          title: 'Digital Transformation Managerin (IHK)',
+          title: 'Digital Transformation Managerin (IHK) – laufend',
           shortDesc:
-            'Fachdomänen mit moderner Technologie, Cloud-Workflows und KI-Potenzialen verbinden.',
+            'Laufende Weiterbildung: Fachdomänen mit moderner Technologie, Cloud-Workflows und KI-Potenzialen verbinden.',
           keyStrengths: [
             'Digitale Strategie & Roadmaps',
             'KI- & Prozessautomatisierung',
@@ -215,7 +215,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Agiles Change Management & Enablement',
           ],
           extendedDetails:
-            'IHK-Zertifizierung und Praxisprojekte: Übersetzung gewachsener Geschäftsabläufe in moderne digitale Workflows, Evaluierung von KI-Potenzialen und Etablierung agiler Arbeitsmethoden zur Beschleunigung von Entwicklungsprozessen.',
+            'Laufende Weiterbildung zur Digital Transformation Managerin (IHK) mit Praxisprojekten: Analyse und Digitalisierung von Geschäftsabläufen, Evaluierung von KI-Potenzialen und Anwendung agiler Arbeitsmethoden. Die IHK-Zertifizierung steht noch aus.',
           pmTransfer:
             'Die Brücke zwischen Fachbereich und IT: Technologie dort gezielt einsetzen, wo sie Reibungsverluste beseitigt, Silos aufbricht und Skalierbarkeit ermöglicht.',
         },
@@ -369,9 +369,9 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
           num: '04',
           headline: 'DIGITAL TRANSFORMATION',
           actionVerb: 'Transform',
-          title: 'Digital Transformation Manager (IHK)',
+          title: 'Digital Transformation Manager (IHK) – in progress',
           shortDesc:
-            'Connecting domain expertise with modern technology, cloud workflows, and applied AI potential.',
+            'Ongoing training: connecting domain expertise with modern technology, cloud workflows, and applied AI potential.'
           keyStrengths: [
             'Digital strategy & roadmaps',
             'AI & process automation',
@@ -384,7 +384,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Agile change management & enablement',
           ],
           extendedDetails:
-            'Formal IHK certification and applied transformation: Translating traditional operating workflows into cloud toolchains, evaluating artificial intelligence opportunities, and championing agile frameworks.',
+            'Ongoing Digital Transformation Manager (IHK) training with practical projects: analysing and digitalising business workflows, evaluating AI opportunities and applying agile methods. IHK certification is pending.',
           pmTransfer:
             'The Human-Tech Bridge: Deploying emerging technologies specifically where they eliminate friction, streamline cross-functional handoffs, and unlock operational scale.',
         },
@@ -538,9 +538,9 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
           num: '04',
           headline: 'TRANSFORMACJA CYFROWA',
           actionVerb: 'Przekształcać',
-          title: 'Digital Transformation Manager (IHK)',
+          title: 'Digital Transformation Manager (IHK) – w trakcie',
           shortDesc:
-            'Łączenie wiedzy dziedzinowej z nowoczesną technologią, procesami chmurowymi i potencjałem AI.',
+            'Szkolenie w toku: łączenie wiedzy dziedzinowej z nowoczesną technologią, procesami chmurowymi i potencjałem AI.'
           keyStrengths: [
             'Strategia cyfrowa i Roadmapy',
             'AI i automatyzacja procesów',
@@ -553,7 +553,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Zwinne zarządzanie zmianą',
           ],
           extendedDetails:
-            'Certyfikacja IHK i projekty transformacyjne: modernizacja procesów, wdrażanie narzędzi cyfrowych i adaptacja AI.',
+            'Szkolenie Digital Transformation Manager (IHK) w toku wraz z projektami praktycznymi: analiza i cyfryzacja procesów, ocena możliwości AI oraz stosowanie metod zwinnych. Certyfikacja IHK jeszcze przed ukończeniem.',
           pmTransfer:
             'Pomost człowiek–technologia: wdrażanie innowacji tam, gdzie faktycznie usuwają bariery operacyjne i budują skalę.',
         },
