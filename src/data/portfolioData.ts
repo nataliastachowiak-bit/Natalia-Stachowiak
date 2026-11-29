@@ -758,6 +758,48 @@ function applyPublishedCertificatePdf(cert: CertificateItem): CertificateItem {
 }
 
 const CERTIFICATES_SOURCE: CertificateItem[] = [
+
+  {
+    id: 'cert-platform-product-development',
+    title: 'Platform Product Development (PLAT02)',
+    issuer: 'University of Maryland / USMx / edX',
+    courseCode: 'PLAT02',
+    year: '2026',
+    issueDate: '29.11.2026',
+    category: 'PRODUCT_MANAGEMENT',
+    status: 'COMPLETED',
+    documentType: 'CERTIFICATE',
+    isAuthentic: false,
+    docTypeLabel: { de: 'Verifiziertes edX-Zertifikat', en: 'Verified edX certificate', pl: 'Zweryfikowany certyfikat edX' },
+    credentialId: '5d552cd571e24d54adfe49d0512bb06b',
+    verificationUrl: 'https://courses.edx.org/certificates/5d552cd571e24d54adfe49d0512bb06b',
+    signatory: 'John Johnson / Jake Artz',
+    focusI18n: { de: 'Erfolgreich abgeschlossener Kurs zur Entwicklung digitaler Plattformprodukte.', en: 'Successfully completed course in platform product development.', pl: 'Ukończony z wynikiem pozytywnym kurs rozwoju produktów platformowych.' },
+  },
+  {
+    id: 'learning-sap-signavio',
+    title: 'Managing Business Processes with SAP Signavio Solutions',
+    issuer: 'SAP Learning',
+    year: '2026',
+    category: 'PRODUCT_MANAGEMENT',
+    status: 'COMPLETED',
+    isAuthentic: false,
+    docTypeLabel: { de: 'Lernkurs abgeschlossen – ohne Zertifikat', en: 'Course completed – no certificate', pl: 'Kurs ukończony – bez certyfikatu' },
+    focusI18n: { de: 'Geschäftsprozessmanagement mit SAP Signavio Solutions; Lernkurs abgeschlossen, keine SAP-Zertifizierung.', en: 'Business process management with SAP Signavio Solutions; learning course completed, not an SAP certification.', pl: 'Zarządzanie procesami biznesowymi z SAP Signavio Solutions; ukończony kurs, bez certyfikacji SAP.' },
+  },
+  {
+    id: 'learning-servicenow-itsm',
+    title: 'Introduction to IT Service Management using ServiceNow',
+    issuer: 'Doane University / DoaneX / edX',
+    courseCode: 'SNW-101',
+    year: '2026',
+    category: 'PRODUCT_MANAGEMENT',
+    status: 'IN_PROGRESS',
+    isAuthentic: false,
+    docTypeLabel: { de: 'Laufender Lernkurs · aktuelle Bewertung 100 %', en: 'Course in progress · current grade 100%', pl: 'Kurs w toku · aktualna ocena 100%' },
+    focusI18n: { de: 'Grundlagen des IT Service Management (ITSM) mit ServiceNow. Stand 29.11.2026: 94 % Kursfortschritt, 100 % aktuelle Bewertung (Bestehensgrenze 70 %). Abschlussnote und ggf. Zertifikat laut edX nach dem 23.06.2027 verfügbar.', en: 'IT Service Management (ITSM) fundamentals using ServiceNow. As of 29 Nov 2026: 94% course completion, 100% current grade (70% passing grade). Final grade and any earned certificate scheduled after 23 June 2027.', pl: 'Podstawy IT Service Management (ITSM) z ServiceNow. Stan na 29.11.2026: 94% realizacji kursu, aktualna ocena 100% (próg zaliczenia 70%). Ocena końcowa i ewentualny certyfikat dostępne według edX po 23.06.2027.' },
+  },
+
   {
     id: 'cert-google-cloud-sap',
     isAuthentic: true,
