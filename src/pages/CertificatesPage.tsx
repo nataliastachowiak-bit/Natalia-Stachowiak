@@ -300,7 +300,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ currentLang 
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8 sm:py-12">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-3 sm:py-4">
         {/* Subtle Ambient Background */}
         <div className="pointer-events-none absolute top-20 right-1/4 h-96 w-96 rounded-full bg-[#0F5C46]/15 blur-[150px]" />
         <div className="pointer-events-none absolute bottom-20 left-1/4 h-80 w-80 rounded-full bg-[#C7A35A]/10 blur-[150px]" />
@@ -311,7 +311,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ currentLang 
         </div>
 
         {/* Page Header */}
-        <div className="relative z-10 border-b border-[#C7A35A]/20 pb-6 mb-8">
+        <div className="relative z-10 border-b border-[#C7A35A]/20 pb-3 mb-4">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2">
@@ -339,7 +339,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ currentLang 
         </div>
 
         {/* Interactive Search Bar */}
-        <div className="relative z-10 mb-8">
+        <div className="relative z-10 mb-4">
           <div className="relative flex items-center w-full rounded-2xl border border-[#C7A35A]/35 bg-[#101412] shadow-lg px-4 py-3 sm:py-3.5 transition-all duration-200 focus-within:border-[#C7A35A] focus-within:shadow-[0_0_20px_rgba(199,163,90,0.2)]">
             <Search className="h-5 w-5 text-[#C7A35A] shrink-0 mr-3" />
             <input
@@ -405,7 +405,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ currentLang 
         />
 
         {/* Bottom Trust Bar */}
-        <div className="relative z-10 border-t border-[#C7A35A]/20 pt-6 mt-12 flex flex-col md:flex-row items-center justify-between gap-4 font-sans text-xs text-[#A9AEA9]">
+        <div className="relative z-10 border-t border-[#C7A35A]/20 pt-3 mt-4 flex flex-col md:flex-row items-center justify-between gap-4 font-sans text-xs text-[#A9AEA9]">
           <div className="flex items-center gap-2 text-[#148B78]">
             <ShieldCheck className="h-4 w-4 shrink-0 text-[#C7A35A]" />
             <span>{t.trustNotice}</span>
