@@ -61,6 +61,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: './dist'
 
       - name: Deploy to GitHub Pages
@@ -68,6 +69,7 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           # Allow extra time when GitHub Pages queues the publication behind other deployments.
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           timeout: 1200000
 
   aspm-live-browser:
@@ -94,13 +96,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: portfolio-live-browser-report
+          name: portfolio-live-browser-report-${{ github.run_attempt }}
           path: qa-portfolio/
           retention-days: 7
       - name: Preserve browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: aspm-live-browser-report
+          name: aspm-live-browser-report-${{ github.run_attempt }}
           path: qa-aspm/
           retention-days: 7
