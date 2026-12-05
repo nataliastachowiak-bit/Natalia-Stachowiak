@@ -32,21 +32,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow flex flex-col justify-center min-h-[calc(100vh-90px)] px-5 sm:px-8 lg:px-12 max-w-6xl mx-auto py-6 sm:py-10">
+      <div className="relative w-full flex-grow flex flex-col justify-start px-5 sm:px-8 lg:px-12 max-w-6xl mx-auto py-4 sm:py-6">
         {/* Subtle Ambient Background Accent */}
         <div className="pointer-events-none absolute top-1/3 right-1/4 h-80 w-80 rounded-full bg-[#0F5C46]/12 blur-[140px]" />
         <div className="pointer-events-none absolute bottom-1/4 left-1/4 h-72 w-72 rounded-full bg-[#C7A35A]/10 blur-[130px]" />
 
         {/* Back to Portfolio */}
-        <div className="relative z-10 mb-4 sm:mb-6">
+        <div className="relative z-10 mb-3 sm:mb-4">
           <BackToPortfolio currentLang={currentLang} />
         </div>
 
-        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start rounded-3xl border border-[#C7A35A]/15 bg-gradient-to-br from-[#101714] via-[#080A09] to-[#063D2F]/20 p-4 sm:p-6 lg:p-8">
           
           {/* LEFT SIDE: Exact Photograph (Untouched, Clean Editorial Frame) */}
           <div className="lg:col-span-5 flex flex-col items-center gap-4 lg:items-start">
-            <div className="relative group max-w-[320px] sm:max-w-[360px] lg:max-w-[400px] xl:max-w-[440px] w-full">
+            <div className="relative group max-w-[280px] sm:max-w-[320px] lg:max-w-[360px] xl:max-w-[380px] w-full">
               <div
                 className="relative aspect-[1008/947] w-full overflow-hidden rounded-2xl border border-[#C7A35A]/30 bg-[#101412] shadow-[0_20px_45px_rgba(0,0,0,0.85)]"
                 style={{ aspectRatio: '1008 / 947' }}
@@ -89,7 +89,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 aria-hidden="true"
                 loading="lazy"
                 decoding="async"
-                className="h-[105px] w-[100px] shrink-0 object-cover sm:w-[116px]"
+                className="h-[80px] w-[100px] shrink-0 object-cover sm:w-[116px]"
               />
               <span className="min-w-0 flex-1 px-4 py-3">
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.20em] text-[#C7A35A]">
@@ -107,7 +107,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
 
           {/* RIGHT SIDE: Clean Editorial Persona & Biography */}
-          <div className="lg:col-span-7 flex flex-col justify-center space-y-5 lg:space-y-6">
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-3 lg:space-y-4">
             
             {/* Small Label */}
             <div className="space-y-2">
@@ -125,8 +125,47 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </h1>
             </div>
 
-            {/* Short Professional Biography */}
-            <div className="space-y-3.5 text-sm sm:text-base leading-relaxed text-[#F4F1EA]/90 font-sans">
+            <div className="space-y-3">
+              <p className="text-sm sm:text-base leading-relaxed text-[#F4F1EA]/90">{currentLang === 'de' ? 'Ich verbinde Wissenschaft, Unternehmertum und industrielle Erfahrung mit Produktmanagement, digitaler Transformation und KI.' : currentLang === 'pl' ? 'Łączę naukę, przedsiębiorczość i doświadczenie przemysłowe z zarządzaniem produktami, transformacją cyfrową i AI.' : 'I connect science, entrepreneurship and industrial experience with product management, digital transformation and AI.'}</p>
+              <p className="text-sm font-medium leading-relaxed text-[#D6B15E]">{currentLang === 'de' ? 'Mein Fokus: intelligente technische und digitale Produkte, effiziente Prozesse und nachhaltiger wirtschaftlicher Mehrwert.' : currentLang === 'pl' ? 'Mój cel: inteligentne produkty techniczne i cyfrowe, efektywne procesy i trwała wartość biznesowa.' : 'My focus: intelligent technical and digital products, efficient processes and sustainable business value.'}</p>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  {n:'01',title:currentLang === 'de' ? 'M.Sc. Chemie' : currentLang === 'pl' ? 'Mgr chemii' : 'M.Sc. Chemistry',sub:'Scientific & Analytical Thinking'},
+                  {n:'02',title:currentLang === 'de' ? '12 Jahre Unternehmertum' : currentLang === 'pl' ? '12 lat przedsiębiorczości' : '12 years entrepreneurship',sub:'Leadership & Business Value'},
+                  {n:'03',title:currentLang === 'de' ? 'Prozessoptimierung' : currentLang === 'pl' ? 'Optymalizacja procesów' : 'Process Optimization',sub:'BPM · Digital Transformation'},
+                  {n:'04',title:'Product & AI Innovation',sub:'Discovery · Strategy · Agile'}
+                ].map(item => <article key={item.n} className="min-w-0 rounded-xl border border-[#C7A35A]/25 bg-[#101714] p-3 transition-colors hover:border-[#C7A35A]/70">
+                  <span className="text-[10px] font-mono text-[#C7A35A]">{item.n}</span>
+                  <h2 className="text-sm font-semibold text-[#F4F1EA]">{item.title}</h2>
+                  <p className="mt-1 text-[11px] leading-snug text-[#B9C4BD]">{item.sub}</p>
+                </article>)}
+              </div>
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#C7A35A]"><Link to="/certificates" className="hover:underline">PSPO I · PSM I ↗</Link><span>Sustainability · Circular Economy</span></div>
+            </div>
+
+            {/* Clean Accordion for Additional Personal Biography */}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => setShowMore(!showMore)}
+                aria-expanded={showMore}
+                className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#C7A35A] hover:text-[#F4F1EA] transition-colors focus:outline-none"
+              >
+                <span>
+                  {showMore
+                    ? (currentLang === 'de' ? 'Weniger anzeigen ↑' : currentLang === 'pl' ? 'Zwiń ↑' : 'Show less ↑')
+                    : (currentLang === 'de' ? 'Mehr über mich lesen ↓' : currentLang === 'pl' ? 'Więcej o mnie czytaj ↓' : 'Read more about me ↓')}
+                </span>
+                {showMore ? (
+                  <ChevronUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" />
+                )}
+              </button>
+
+              {showMore && (
+                <div className="mt-3.5 p-4 sm:p-5 rounded-xl border border-[#C7A35A]/20 bg-[#101412] text-xs sm:text-sm text-[#A9AEA9] leading-relaxed animate-fadeIn space-y-2.5">
+                  <div className="space-y-3.5 text-sm sm:text-base leading-relaxed text-[#F4F1EA]/90 font-sans">
               <p>
                 {currentLang === 'de' ? (
                   <>
@@ -202,28 +241,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 )}
               </p>
             </div>
-
-            {/* Clean Accordion for Additional Personal Biography */}
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => setShowMore(!showMore)}
-                className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#C7A35A] hover:text-[#F4F1EA] transition-colors focus:outline-none"
-              >
-                <span>
-                  {showMore
-                    ? (currentLang === 'de' ? 'Weniger anzeigen ↑' : currentLang === 'pl' ? 'Zwiń ↑' : 'Show less ↑')
-                    : (currentLang === 'de' ? 'Mehr über mich lesen ↓' : currentLang === 'pl' ? 'Więcej o mnie czytaj ↓' : 'Read more about me ↓')}
-                </span>
-                {showMore ? (
-                  <ChevronUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
-                ) : (
-                  <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" />
-                )}
-              </button>
-
-              {showMore && (
-                <div className="mt-3.5 p-4 sm:p-5 rounded-xl border border-[#C7A35A]/20 bg-[#101412] text-xs sm:text-sm text-[#A9AEA9] leading-relaxed animate-fadeIn space-y-2.5">
                   <p>
                     {currentLang === 'de' ? (
                       'Als Produktpersönlichkeit schaue ich stets über den Tellerrand einzelner Disziplinen. Ich habe gelernt, komplexe Sachverhalte schnell zu strukturieren, Hypothesen faktenbasiert zu überprüfen und Teams mit Klarheit und Empathie auf ein gemeinsames Ziel auszurichten.'
@@ -247,7 +264,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </div>
 
             {/* EXACTLY TWO CTAs AT BOTTOM */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-3">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <Link
                 to="/projects"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0F5C46] px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all hover:bg-[#148B78] uppercase"
