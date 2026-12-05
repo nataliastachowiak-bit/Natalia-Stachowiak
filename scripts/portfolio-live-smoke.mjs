@@ -1,0 +1,38 @@
+import { chromium, webkit } from 'playwright';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const root='https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/';
+await fs.mkdir('qa-portfolio',{recursive:true});
+const results=[];
+const routes=['','about','journey','projects','projects/aspm-ai','certificates','contact','book','privacy'];
+for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',chromium,390],['webkit',webkit,320]]){
+ const browser=await browserType.launch({headless:true});
+ const ctx=await browser.newContext({viewport:{width,height:900},locale:'de-DE'});
+ const page=await ctx.newPage();
+ for(const route of routes){
+  const name=engine+'-'+width+'-'+(route.replaceAll('/','-')||'home');
+  const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
+  try{
+   const response=await page.goto(root+(route?route+'/':'')+'?qa='+Date.now(),{waitUntil:'domcontentloaded'});
+   assert.ok(response?.ok(),'HTTP status '+response?.status());
+   await page.locator('h1').first().waitFor({state:'visible',timeout:20000});
+   await page.evaluate(async()=>{for(const img of document.images)img.loading='eager';await Promise.race([Promise.allSettled([...document.images].map(i=>i.decode())),new Promise(r=>setTimeout(r,7000))]);});
+   const info=await page.evaluate(()=>({title:document.title,overflow:document.documentElement.scrollWidth>innerWidth+3,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getClientRects().length).map(i=>i.currentSrc||i.src),description:document.querySelector('meta[name="description"]')?.content||'',navigationMs:Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd||0)}));
+   assert.ok(!info.overflow,'horizontal overflow');
+   assert.deepEqual(info.broken,[],'broken visible images');
+   assert.deepEqual(errors,[],'JavaScript errors');
+   assert.ok(info.title&&info.description,'missing SEO title/description');
+   if(!route){const img=page.locator('#aspm-ai img').first();await img.waitFor();assert.ok((await img.getAttribute('src')).includes('13_28_08.webp'),'new ASPM artwork not referenced');await page.locator('#how-i-work-heading').waitFor();}
+   if(route==='certificates'&&width<=480){assert.equal(await page.locator('.edition-shelf-albums').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1,'mobile records not stacked');}
+   if(route==='journey'){await page.locator('.journey-waypoint').first().click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});}
+   if(route==='contact'){assert.ok(await page.locator('a[href^="mailto:"]').count());assert.ok(await page.locator('a[href^="tel:"]').count());}
+   await page.screenshot({path:'qa-portfolio/'+name+'.png',fullPage:false});
+   results.push({name,pass:true,...info});console.log('PASS | '+name);
+  }catch(e){results.push({name,pass:false,error:String(e)});console.log('FAIL | '+name+' | '+e);await page.screenshot({path:'qa-portfolio/'+name+'-failure.png'}).catch(()=>{});}
+  finally{page.off('pageerror',listener);}
+ }
+ await browser.close();
+}
+await fs.writeFile('qa-portfolio/report.json',JSON.stringify(results,null,2));
+console.log('RESULT: '+results.filter(x=>x.pass).length+'/'+results.length);
+if(results.some(x=>!x.pass))process.exitCode=1;
