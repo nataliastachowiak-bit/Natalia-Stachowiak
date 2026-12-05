@@ -10,7 +10,7 @@ export const DEFAULT_MEDIA: MediaAssets = {
   streetLifeImage: LOCKED_ASSETS.streetLifeImage,
   streetLifeVideo: '',
   streetLifeVideoUrl: '',
-  streetLifeAppUrl: '',
+  streetLifeAppUrl: 'https://ai.studio/apps/d811fc9f-7089-4169-bbe1-3fb24cb0024c?fullscreenApplet=true',
   fanPulsePrototypeUrl: '',
   vinylImage: LOCKED_ASSETS.vinylImage,
   vinylAppUrl: '',
