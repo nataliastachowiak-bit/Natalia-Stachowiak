@@ -21,24 +21,24 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const email = 'wsb.natalia@gmail.com';
   const phone = '+49 176 66313051';
   const location = 'Bielefeld, Deutschland';
-  const linkedinUrl = mediaAssets.linkedinUrl || 'https://www.linkedin.com/LinkedIn · Natalia Stachowiak';
+  const linkedinUrl = mediaAssets.linkedinUrl || 'https://www.linkedin.com/in/natalia-stachowiak-0a8449306';
   const cvUrl = CV_FILE;
   const absoluteCvUrl = getAbsoluteAssetUrl(cvUrl);
   const [isCvPreviewOpen, setIsCvPreviewOpen] = useState(false);
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-8 sm:py-16 space-y-7 sm:space-y-10">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-4 sm:py-5 space-y-4 sm:space-y-5">
         {/* Ambient Subtle Glow */}
         <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-[#0F5C46]/15 blur-[160px]" />
 
         {/* Top Back to Portfolio */}
-        <div className="relative z-10 -mt-2 mb-4">
+        <div className="relative z-10 mb-0">
           <BackToPortfolio currentLang={currentLang} />
         </div>
 
         {/* 1. Large Editorial Headline */}
-        <div className="relative z-10 text-center space-y-3">
+        <div className="relative z-10 text-center space-y-2">
           <div className="inline-flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#C7A35A]" />
             <span className="font-sans text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-[#C7A35A] uppercase">
@@ -46,40 +46,40 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#F4F1EA]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#F4F1EA]">
             Let's create <span className="italic text-[#C7A35A]">impact together.</span>
           </h1>
 
-          <p className="font-sans text-sm sm:text-base text-[#A9AEA9] max-w-xl mx-auto leading-relaxed">
+          <p className="font-sans text-sm sm:text-base text-[#A9AEA9] max-w-3xl mx-auto leading-snug">
             {currentLang === 'de'
-              ? 'Ich suche Positionen im technischen oder digitalen Produktmanagement, als Product Owner oder Innovation Managerin – insbesondere in Industrie, Produktion und nachhaltiger Digitalisierung. Digitale Transformation, KI und Prozessoptimierung ergänzen mein Profil.'
+              ? 'Offen für Product Management, Product Owner und Innovation Management – mit Fokus auf Industrie, KI, digitale Transformation und Prozessoptimierung.'
               : currentLang === 'pl'
-              ? 'Szukam ról w zarządzaniu produktami technicznymi lub cyfrowymi, jako Product Owner lub Innovation Manager – szczególnie w przemyśle, produkcji i zrównoważonej cyfryzacji. Transformacja cyfrowa, AI i optymalizacja procesów uzupełniają mój profil.'
-              : 'Open to technical or digital Product Manager, Product Owner and Innovation Manager roles, particularly in industry, manufacturing and sustainable digitalisation. Digital transformation, AI and process optimisation complement my profile.'}
+              ? 'Otwarta na role Product Manager, Product Owner i Innovation Manager – przemysł, AI, transformacja cyfrowa i optymalizacja procesów.'
+              : 'Open to Product Management, Product Owner and Innovation Manager roles – focused on industry, AI, digital transformation and process optimization.'}
           </p>
         </div>
 
-        <section aria-label={currentLang==='de'?'Gesprächsthemen':currentLang==='pl'?'Tematy rozmów':'Conversation topics'} className="relative z-10 rounded-2xl border border-[#C7A35A]/25 bg-[#101714] p-5 sm:p-6">
+        <section aria-label={currentLang==='de'?'Gesprächsthemen':currentLang==='pl'?'Tematy rozmów':'Conversation topics'} className="relative z-10 rounded-2xl border border-[#C7A35A]/25 bg-[#101714] p-3 sm:p-4">
           <p className="text-center font-mono text-[11px] tracking-[.2em] text-[#C7A35A]">LET'S TALK ABOUT</p>
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
             {[
               ['Product & Innovation','Produktstrategie, Discovery und technische Produkte','Product strategy, discovery and technical products','Strategia produktu, discovery i produkty techniczne'],
               ['Digital Transformation','Prozessoptimierung, Digitalisierung und KI','Process optimization, digitalization and AI','Optymalizacja procesów, cyfryzacja i AI'],
               ['Industry & Sustainability','Industrie, Ressourcen und nachhaltige Innovation','Industry, resources and sustainable innovation','Przemysł, zasoby i zrównoważone innowacje']
-            ].map(item=><div key={item[0]} className="min-w-0 border-l border-[#C7A35A]/40 pl-4 py-2"><h2 className="font-serif text-lg text-[#F4F1EA]">{item[0]}</h2><p className="mt-1 text-xs leading-relaxed text-[#B9C4BD]">{item[currentLang==='de'?1:currentLang==='en'?2:3]}</p></div>)}
+            ].map(item=><div key={item[0]} className="min-w-0 border-l border-[#C7A35A]/40 pl-3 py-1"><h2 className="font-serif text-lg text-[#F4F1EA]">{item[0]}</h2><p className="mt-1 text-xs leading-relaxed text-[#B9C4BD]">{item[currentLang==='de'?1:currentLang==='en'?2:3]}</p></div>)}
           </div>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <div className="mt-2 flex flex-wrap justify-center gap-2">
             <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#C7A35A] px-5 py-2 font-semibold text-sm text-[#101714]"><Mail className="h-4 w-4" aria-hidden="true"/>{currentLang==='de'?'Gespräch starten':currentLang==='pl'?'Rozpocznij rozmowę':'Start a conversation'}</a>
 
           </div>
         </section>
 
         {/* 2. Clean Minimal Contact Cards */}
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {/* Email Card */}
-          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-5 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)]">
+          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-3 sm:p-4 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)]">
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-4">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-2">
                 <Mail className="h-4 w-4" />
               </div>
               <span className="font-sans text-[10px] font-bold tracking-widest text-[#C7A35A] uppercase block">
@@ -101,7 +101,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
             <a
               href={`mailto:${email}`}
-              className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#148B78] hover:text-[#C7A35A] transition-colors uppercase pt-3 border-t border-[#C7A35A]/15"
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#148B78] hover:text-[#C7A35A] transition-colors uppercase pt-2 border-t border-[#C7A35A]/15"
             >
               <span>{currentLang === 'de' ? 'E-Mail schreiben' : currentLang === 'pl' ? 'Napisz wiadomość' : 'Send an email'}</span>
               <Send className="h-3 w-3" />
@@ -109,9 +109,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           {/* LinkedIn Card */}
-          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-5 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)]">
+          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-3 sm:p-4 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)]">
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-4">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-2">
                 <Linkedin className="h-4 w-4" />
               </div>
               <span className="font-sans text-[10px] font-bold tracking-widest text-[#C7A35A] uppercase block">
@@ -137,7 +137,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               href={linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#148B78] hover:text-[#C7A35A] transition-colors uppercase pt-3 border-t border-[#C7A35A]/15"
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#148B78] hover:text-[#C7A35A] transition-colors uppercase pt-2 border-t border-[#C7A35A]/15"
             >
               <span>{currentLang === 'de' ? 'Profil öffnen' : currentLang === 'pl' ? 'Zobacz profil' : 'View Profile'}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -145,9 +145,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           {/* Location & Contact Details */}
-          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-5 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)] sm:col-span-2 lg:col-span-1">
+          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-3 sm:p-4 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)] sm:col-span-2 lg:col-span-1">
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-4">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-2">
                 <MapPin className="h-4 w-4" />
               </div>
               <span className="font-sans text-[10px] font-bold tracking-widest text-[#C7A35A] uppercase block">
@@ -160,24 +160,24 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <a href={`tel:${phone.replace(/\s/g,'')}`} className="inline-flex min-h-[44px] items-center gap-2 text-[#F4F1EA] hover:text-[#C7A35A]"><Phone className="h-4 w-4" aria-hidden="true"/>{phone}</a>
               </p>
             </div>
-            <div className="mt-6 pt-3 border-t border-[#C7A35A]/15 text-xs text-[#C7A35A]">
+            <div className="mt-2 pt-2 border-t border-[#C7A35A]/15 text-xs text-[#C7A35A]">
               {currentLang === 'de' ? 'Deutschlandweit / Remote / Hybrid' : currentLang === 'pl' ? 'Całe Niemcy / Zdalnie / Hybrydowo' : 'Germany-wide / Remote / Hybrid'}
             </div>
           </div>
         </div>
 
         {/* CV Download Strip */}
-        <div className="relative z-10 overflow-hidden rounded-2xl border border-[#C7A35A]/30 bg-gradient-to-br from-[#101412] via-[#0E1512] to-[#0A0D0B] p-6 sm:p-8 backdrop-blur-sm transition-all duration-300 hover:border-[#C7A35A]/50 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+        <div className="relative z-10 overflow-hidden rounded-2xl border border-[#C7A35A]/30 bg-gradient-to-br from-[#101412] via-[#0E1512] to-[#0A0D0B] p-3 sm:p-4 backdrop-blur-sm transition-all duration-300 hover:border-[#C7A35A]/50 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
           {/* Subtle Emerald Background Glow */}
           <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-[#0F5C46]/20 blur-3xl" />
 
-          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
             <div className="flex items-start gap-4 sm:gap-5 max-w-xl">
               <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] shadow-inner">
                 <FileText className="h-5 w-5" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#F4F1EA] tracking-wide">
+                <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#F4F1EA] tracking-wide">
                   {currentLang==='de'?'Lebenslauf':currentLang==='pl'?'Życiorys zawodowy':'Curriculum vitae'}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#A9AEA9] leading-relaxed">
