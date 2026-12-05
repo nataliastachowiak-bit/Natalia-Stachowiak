@@ -16,6 +16,7 @@ import { AudioPlayerWidget } from './components/AudioPlayerWidget';
 // This avoids loading the large certificate/PDF and case-study modules on mobile startup.
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
+import { HowIWorkPage } from './pages/HowIWorkPage';
 const ProjectsPage = React.lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
 const CaseStudyPage = React.lazy(() => import('./pages/CaseStudyPage').then(m => ({ default: m.CaseStudyPage })));
 const CircularTwinCaseStudyPage = React.lazy(() => import('./pages/CircularTwinCaseStudyPage').then(m => ({ default: m.CircularTwinCaseStudyPage })));
@@ -229,6 +230,7 @@ export default function App() {
               }
             />
 
+            <Route path="/how-i-work" element={<HowIWorkPage currentLang={currentLang}/>} />
             {/* 3. PROJECTS: Route /projects */}
             <Route
               path="/projects"
