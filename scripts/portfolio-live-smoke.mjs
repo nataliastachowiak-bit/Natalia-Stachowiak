@@ -35,7 +35,39 @@ for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',
    const geometry=await page.evaluate(()=>({viewportHeight:innerHeight,pageHeight:document.documentElement.scrollHeight,verticalOverflow:Math.max(0,document.documentElement.scrollHeight-innerHeight)}));
    Object.assign(info,geometry);console.log('HEIGHT | '+name+' | '+JSON.stringify(geometry));
    if(route==='certificates'&&width<=480){assert.equal(await page.locator('.edition-shelf-albums').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1,'mobile records not stacked');}
-   if(route==='journey'){await page.locator('.journey-waypoint').first().click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});}
+   if(route==='journey'){assert.equal(await page.locator('.journey-waypoint').count(),6);for(let n=0;n<6;n++){await page.locator('.journey-waypoint').nth(n).click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});}}
+   if(route.startsWith('projects/')){
+    const chapters=page.locator('details:has(> summary):has(> section)');
+    for(let i=0;i<await chapters.count();i++){
+      const chapter=chapters.nth(i),summary=chapter.locator(':scope > summary'),body=chapter.locator(':scope > section');
+      await summary.click();await body.waitFor({state:'visible',timeout:5000});
+      assert.ok(await body.innerText(),'empty chapter '+i);
+      await summary.click();await body.waitFor({state:'hidden',timeout:5000});
+    }
+    console.log('CHAPTERS | '+name+' | '+await chapters.count());
+   }
+   if(route==='projects'){
+    const detail=page.locator('details#resourceloop');
+    await detail.locator('summary').first().click();assert.notEqual(await detail.getAttribute('open'),null);
+    await detail.locator('summary').first().click();assert.equal(await detail.getAttribute('open'),null);
+    await page.locator('#resourceloop-product-tile a[href$="#resourceloop"]').first().click();
+    await detail.locator(':scope > div').waitFor({state:'visible',timeout:5000});
+    await detail.locator('summary').first().click();
+   }
+   if(route==='certificates'){
+    await page.locator('.edition-album-button').first().click();
+    await page.locator('.edition-details').waitFor({state:'visible'});
+    const cert=page.locator('.edition-cert-actions button').first();await cert.click();
+    await page.getByRole('dialog').waitFor({state:'visible'});
+    const dialog=page.getByRole('dialog');await dialog.getByRole('button',{name:/schließen|close|zamknij/i}).first().click();
+    await dialog.waitFor({state:'hidden'});
+   }
+   if(route==='about'){
+    const story=page.locator('button[aria-haspopup="dialog"]').first();await story.click();
+    const dialog=page.getByRole('dialog');await dialog.waitFor({state:'visible'});await page.keyboard.press('Escape');
+    if(await dialog.isVisible())await dialog.getByRole('button',{name:/schließen|close|zamknij/i}).first().click();
+    await dialog.waitFor({state:'hidden'});
+   }
    if(route==='contact'){assert.ok(await page.locator('a[href^="mailto:"]').count());assert.ok(await page.locator('a[href^="tel:"]').count());}
    if(width===1440){
     const urls=await page.locator('a[href]').evaluateAll(els=>[...new Set(els.map(a=>a.href).filter(h=>h.startsWith(location.origin+'/Natalia-Stachowiak/')&&!h.includes('#')))]);
