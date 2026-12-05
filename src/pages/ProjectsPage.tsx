@@ -25,7 +25,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   isReadOnly = false,
 }) => {
   const [selectedFilter, setSelectedFilter] = useState<ProjectFilter>('all');
-  const {hash}=useLocation();
+  const {hash,key:locationKey}=useLocation();
   const [resourceDetailsOpen,setResourceDetailsOpen]=useState(hash==='#resourceloop');
   const [resourceLoopExpanded, setResourceLoopExpanded] = useState<boolean>(false);
   const [selectedModalImage, setSelectedModalImage] = useState<{ src: string; title: string } | null>(null);
@@ -35,7 +35,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
     if(hash==='#resourceloop') setResourceDetailsOpen(true);
     const timer=window.setTimeout(()=>document.getElementById(hash.slice(1))?.scrollIntoView({block:'start'}),120);
     return ()=>window.clearTimeout(timer);
-  }, [hash]);
+  }, [hash,locationKey]);
   // Selected work projects (excluding personal book which has dedicated /book route)
   const priorityIds = ['environix', 'circulartwin-ai', 'gain', 'ecomargin-ai', 'ai-building-concept'];
   const priorityRank = (id: string) => { const index = priorityIds.indexOf(id); return index < 0 ? priorityIds.length : index; };
@@ -127,6 +127,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         </div>
 
         {/* Two equal, independent product tiles; ResourceLoop details follow separately. */}
+        <nav aria-label={currentLang==='de'?'Projektnavigation':currentLang==='pl'?'Nawigacja projektów':'Project navigation'} className="relative z-20 flex flex-wrap items-center gap-2 rounded-xl border border-[#C7A35A]/25 bg-[#101412] p-2 text-xs">
+          <button type="button" onClick={()=>{setResourceDetailsOpen(true);requestAnimationFrame(()=>document.getElementById('resourceloop')?.scrollIntoView({block:'start'}));}} className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ResourceLoop AI</button>
+          <Link to="/projects/aspm-ai" className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ASPM AI ♦</Link>
+          {caseStudies.map(p=><Link key={p.id} to={getProjectPath(p)} className="rounded-full border border-[#0F5C46]/50 px-3 py-2 text-[#F4F1EA] hover:border-[#C7A35A]">{p.name}</Link>)}
+        </nav>
         <AspmProductFeature currentLang={currentLang} />
 
         {/* FEATURED CASE STUDY: ResourceLoop AI – Circular Renovation */}
@@ -341,7 +346,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                       alt={p.name}
                       loading="lazy"
                       onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = getLockedAsset(p.mediaKey);
+                        const fallback=getLockedAsset(p.mediaKey); if(e.currentTarget.getAttribute('src')!==fallback) e.currentTarget.src=fallback;
                       }}
                       className={`h-full w-full ${p.id === 'du-bist-nicht-zu-viel' ? 'object-contain p-2' : 'object-cover object-center'} transition-transform duration-500 group-hover:scale-105`}
                     />
