@@ -9,7 +9,7 @@ export const PrivacyPage: React.FC<{ currentLang: Language }> = ({ currentLang }
     pl: ['Informacje o prywatności', 'Powrót do portfolio', 'Aktualizacja: listopad 2026. Informacje o portfolio zawodowym.', 'Administrator i kontakt', 'Natalia Stachowiak, Bielefeld. Kontakt w sprawie prywatności: wsb.natalia@gmail.com.', 'Hosting', 'Strona jest hostowana przez GitHub Pages. GitHub może przetwarzać dane dostępu, takie jak adres IP, data i informacje o przeglądarce.', 'Usługi i linki zewnętrzne', 'Czcionki pobierane są z Google Fonts. Przeglądarka może nawiązać połączenie z Google. Linki do LinkedIn, edX i Lovable otwierają strony zewnętrzne. Odrębny demonstrator A/B może używać narzędzi analitycznych.', 'Dane lokalne', 'Wybór języka może być zapisany lokalnie. Starsze wersje mogły zapisywać ustawienia mediów. Publiczne portfolio nie wymaga konta.', 'Twoje prawa', 'W zakresie przetwarzania danych przysługują prawa wynikające z RODO: dostęp, sprostowanie, usunięcie i skarga do organu nadzorczego.']
   }[currentLang];
   return (
-    <div className="mx-auto w-full max-w-4xl px-5 py-12 sm:py-16">
+    <div className="mx-auto w-full max-w-4xl px-5 py-4 sm:py-6">
       <Link to="/" className="text-sm text-[#C7A35A] hover:underline">{data[1]}</Link>
       <h1 className="mt-7 font-serif text-4xl text-[#F4F1EA]">{data[0]}</h1>
       <p className="mt-3 text-sm text-[#B9C4BD]">{data[2]}</p>
