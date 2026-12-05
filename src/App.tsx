@@ -15,7 +15,7 @@ import { AudioPlayerWidget } from './components/AudioPlayerWidget';
 // Keep the landing page immediately available; load other routes on demand.
 // This avoids loading the large certificate/PDF and case-study modules on mobile startup.
 import { HomePage } from './pages/HomePage';
-const AboutPage = React.lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
+import { AboutPage } from './pages/AboutPage';
 const ProjectsPage = React.lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
 const CaseStudyPage = React.lazy(() => import('./pages/CaseStudyPage').then(m => ({ default: m.CaseStudyPage })));
 const CircularTwinCaseStudyPage = React.lazy(() => import('./pages/CircularTwinCaseStudyPage').then(m => ({ default: m.CircularTwinCaseStudyPage })));
