@@ -507,7 +507,7 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-[#080A09] text-[#F4F1EA] selection:bg-[#0F5C46] selection:text-[#C7A35A] pb-20">
+      <div className="min-h-screen bg-[#080A09] text-[#F4F1EA] selection:bg-[#0F5C46] selection:text-[#C7A35A] pb-6">
         
         {/* ================================================================ */}
         {/* CASE STUDY HERO                                                  */}
@@ -569,7 +569,7 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
         {/* SECTION 01 — IDEA & VISION                                       */}
         {/* Large, uncropped, aspect ratio preserved, with clean caption     */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-8 sm:py-12 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-4 sm:py-5 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             
             <div className="flex items-center gap-3">
@@ -626,7 +626,7 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
         {/* SECTION 02 — FROM IDEA TO PRODUCT                                */}
         {/* Transition statement & minimal 6-stage product flow              */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-8 text-center">
             
             <div className="space-y-3 max-w-3xl mx-auto">
@@ -665,7 +665,7 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
         {/* SECTION 03 — HOW THE PRODUCT WORKS                               */}
         {/* Large uncropped visual & 6 consistent stages                     */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             
             <div className="flex items-center gap-3">
@@ -730,7 +730,7 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
         {/* SECTION 04 — PRODUCT EXPERIENCE                                  */}
         {/* Clean overview of the 7 core modules (compact, not huge cards)   */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             
             <div className="text-center space-y-1">
@@ -768,7 +768,7 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
         {/* SECTION 05 — MY ROLE                                             */}
         {/* Role tags, descriptive narrative and prominent decision quote    */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             
             <div className="flex items-center gap-2">
@@ -810,7 +810,7 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
         {/* SECTION 06 — PRODUCT THINKING                                    */}
         {/* Problem → Opportunity → Product → Value Hypothesis → Future      */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             
             <div className="text-center space-y-1">
