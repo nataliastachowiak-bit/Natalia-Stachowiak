@@ -21,7 +21,7 @@ export const BookPage: React.FC<BookPageProps> = ({ currentLang, mediaAssets }) 
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8 sm:py-14 space-y-12">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-5 space-y-5">
         {/* Subtle Ambient Background Accent */}
         <div className="pointer-events-none absolute top-20 right-1/4 h-96 w-96 rounded-full bg-[#0F5C46]/15 blur-[160px]" />
         <div className="pointer-events-none absolute bottom-20 left-1/4 h-80 w-80 rounded-full bg-[#C7A35A]/10 blur-[150px]" />
