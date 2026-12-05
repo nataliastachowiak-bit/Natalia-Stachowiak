@@ -331,7 +331,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             const fallbackImg = getLockedAsset(p.mediaKey);
             const imgSrc = mediaAssets[p.mediaKey as keyof MediaAssets] || fallbackImg;
             const stage = getProjectStage(p.id);
-            const productAccess=['gain','dine-ease','street-life','ai-building-concept','environix'].includes(p.id);
+            const productAccess=['gain','dine-ease','street-life','ai-building-concept','environix','circulartwin-ai'].includes(p.id);
             const productUrl=getProjectUrl(p.id,mediaAssets,p);
 
             return (
