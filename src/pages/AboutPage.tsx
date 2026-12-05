@@ -32,7 +32,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow flex flex-col justify-start px-5 sm:px-8 lg:px-12 max-w-6xl mx-auto py-4 sm:py-6">
+      <div className="relative w-full flex-grow flex flex-col justify-start px-5 sm:px-8 lg:px-12 max-w-6xl mx-auto py-3 sm:py-4">
         {/* Subtle Ambient Background Accent */}
         <div className="pointer-events-none absolute top-1/3 right-1/4 h-80 w-80 rounded-full bg-[#0F5C46]/12 blur-[140px]" />
         <div className="pointer-events-none absolute bottom-1/4 left-1/4 h-72 w-72 rounded-full bg-[#C7A35A]/10 blur-[130px]" />
@@ -42,7 +42,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <BackToPortfolio currentLang={currentLang} />
         </div>
 
-        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start rounded-3xl bg-gradient-to-br from-[#101714]/60 via-transparent to-[#063D2F]/15 p-4 sm:p-6 lg:p-8">
+        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start rounded-3xl bg-gradient-to-br from-[#101714]/60 via-transparent to-[#063D2F]/15 p-3 sm:p-4 lg:p-5">
           
           {/* LEFT SIDE: Exact Photograph (Untouched, Clean Editorial Frame) */}
           <div className="lg:col-span-5 flex flex-col items-center gap-4 lg:items-start">
