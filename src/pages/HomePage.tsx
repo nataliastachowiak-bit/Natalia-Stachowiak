@@ -6,6 +6,7 @@ import { LOCKED_ASSETS, HOME_MAIN_IMAGE, NATALIA_BUSINESS_PORTRAIT, getLockedAss
 import { PROJECTS } from '../data/portfolioData';
 import { getProjectPath } from '../utils/projectRoutes';
 import { PageTransition } from '../components/PageTransition';
+import { AspmProductFeature } from '../components/AspmProductFeature';
 import { downloadCvDocument } from '../utils/cvHelper';
 import { resolveAssetUrl } from '../utils/assetPath';
 
@@ -35,7 +36,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const useOptimizedPortrait = portraitSrc === NATALIA_BUSINESS_PORTRAIT;
   // Curate cross-industry examples: industrial B2B, consumer UX / experimentation and digital service design.
   // ResourceLoop AI is featured separately above this list.
-  const previewProjects = ['aspm-ai', 'environix', 'circulartwin-ai', 'gain']
+  const previewProjects = ['environix', 'circulartwin-ai', 'gain']
     .map((id) => PROJECTS.find((project) => project.id === id))
     .filter((project): project is ProjectData => Boolean(project));
 
@@ -291,6 +292,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             </Link>
           </div>
         </section>
+
+        {/* Independent product — sibling of ResourceLoop, not nested in its case study */}
+        <AspmProductFeature currentLang={currentLang} />
 
         {/* 2. SELECTED WORK PREVIEW */}
         <section className="relative z-10 border-t border-[#C7A35A]/15 pt-12">

@@ -6,6 +6,7 @@ import { PROJECTS } from '../data/portfolioData';
 import { getProjectPath } from '../utils/projectRoutes';
 import { getLockedAsset, PROJECT_CIRCULAR_AI_IMAGE, PROJECT_RESOURCELOOP_IMAGE } from '../data/assetRegistry';
 import { PageTransition } from '../components/PageTransition';
+import { AspmProductFeature } from '../components/AspmProductFeature';
 import { BackToPortfolio } from '../components/BackToPortfolio';
 
 interface ProjectsPageProps {
@@ -28,8 +29,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   const [selectedModalImage, setSelectedModalImage] = useState<{ src: string; title: string } | null>(null);
 
   useEffect(() => {
-    if (window.location.hash === '#resourceloop') {
-      const el = document.getElementById('resourceloop');
+    if (['#resourceloop', '#aspm-ai'].includes(window.location.hash)) {
+      const el = document.getElementById(window.location.hash.slice(1));
       if (el) {
         setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 120);
       }
@@ -37,9 +38,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   }, []);
 
   // Selected work projects (excluding personal book which has dedicated /book route)
-  const priorityIds = ['aspm-ai', 'environix', 'circulartwin-ai', 'gain', 'ecomargin-ai', 'ai-building-concept'];
+  const priorityIds = ['environix', 'circulartwin-ai', 'gain', 'ecomargin-ai', 'ai-building-concept'];
   const priorityRank = (id: string) => { const index = priorityIds.indexOf(id); return index < 0 ? priorityIds.length : index; };
-  const caseStudies = PROJECTS.filter((p) => p.id !== 'du-bist-nicht-zu-viel').sort((a, b) => priorityRank(a.id) - priorityRank(b.id));
+  const caseStudies = PROJECTS.filter((p) => p.id !== 'du-bist-nicht-zu-viel' && p.id !== 'aspm-ai').sort((a, b) => priorityRank(a.id) - priorityRank(b.id));
 
   // Classification helper to clearly distinguish concept work, prototypes, and implemented solutions
   const getProjectStage = (id: string): { type: 'prototype' | 'concept'; label: { de: string; en: string; pl: string }; color: string } => {
@@ -261,6 +262,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           </div>
         </section>
 
+        {/* Independent product: separate section after the closed ResourceLoop section */}
+        <AspmProductFeature currentLang={currentLang} />
+
+        <h2 className="relative z-10 font-serif text-2xl text-[#F4F1EA]">{currentLang === 'de' ? 'Weitere Projekte' : currentLang === 'pl' ? 'Pozostałe projekty' : 'Other projects'}</h2>
         {/* ============================================================ */}
         {/* FILTER BAR: Distinguish demonstrated prototypes from concepts; no production deployments claimed */}
         {/* ============================================================ */}
@@ -281,7 +286,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                   : 'bg-[#101412] text-[#A9AEA9] border border-[#0F5C46]/30 hover:text-[#F4F1EA]'
               }`}
             >
-              {currentLang === 'de' ? 'Alle Projekte' : currentLang === 'pl' ? 'Wszystkie projekty' : 'All Projects'} ({caseStudies.length})
+              {currentLang === 'de' ? 'Alle weiteren Projekte' : currentLang === 'pl' ? 'Wszystkie pozostałe projekty' : 'All other projects'} ({caseStudies.length})
             </button>
             <button
               type="button"

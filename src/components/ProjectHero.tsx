@@ -91,12 +91,12 @@ export const ProjectHero: React.FC<ProjectHeroProps> = ({
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C7A35A]/30 bg-[#101412] p-4 sm:p-5">
           <div>
             <span className="text-xs font-bold tracking-wider text-[#C7A35A] uppercase">
-              {project.pdfUrl
+              {project.id === 'aspm-ai' ? (currentLang === 'de' ? 'Produktstatus' : currentLang === 'pl' ? 'Status produktu' : 'Product status') : project.pdfUrl
                 ? (currentLang === 'de' ? 'Offizieller Projektbericht & Dokumentation:' : currentLang === 'pl' ? 'Oficjalny raport projektowy i dokumentacja:' : 'Official Project Report & Documentation:')
                 : (currentLang === 'de' ? 'Interaktiver Zugang & Live-App:' : currentLang === 'pl' ? 'Interaktywny dostęp i aplikacja na żywo:' : 'Interactive Access & Live App:')}
             </span>
             <p className="text-xs text-[#A9AEA9] mt-0.5">
-              {project.pdfUrl ? (
+              {project.id === 'aspm-ai' ? (currentLang === 'de' ? 'Technisch geprüfter Release-Kandidat; kein öffentlicher App-Zugang. Nutzerpilot und Marktvalidierung geplant.' : currentLang === 'pl' ? 'Technicznie przetestowana wersja; brak publicznego dostępu. Planowany pilotaż i walidacja.' : 'Technically tested release candidate; no public app access. User pilot and market validation planned.') : project.pdfUrl ? (
                 <>
                   {currentLang === 'de'
                     ? 'Vollständiger IHK-Projektbericht hinterlegt: '

@@ -112,7 +112,14 @@ const pageHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const mediaConfig = fs.readFileSync(path.join(root, 'src/data/mediaConfig.ts'), 'utf8');
 check('Safari: Google Fonts do not block initial stylesheet rendering', !/<link[^>]+href="https:\/\/fonts\.googleapis\.com[^>]*rel="stylesheet"/.test(pageHtml.replace(/<noscript>[\s\S]*?<\/noscript>/g, '')) && pageHtml.includes('as="style"') && pageHtml.includes("this.rel='stylesheet'"));
 check('Safari: Public homepage skips synchronous media localStorage reads', mediaConfig.includes("!isEditModeActive()") && mediaConfig.includes("return { ...DEFAULT_MEDIA, ...LOCKED_ASSETS }"));
+const homeFeature=fs.readFileSync(path.join(root,'src/pages/HomePage.tsx'),'utf8');
+const projectsFeature=fs.readFileSync(path.join(root,'src/pages/ProjectsPage.tsx'),'utf8');
+const aspmFeature=fs.readFileSync(path.join(root,'src/components/AspmProductFeature.tsx'),'utf8');
+check('ASPM AI has an independent section on both pages', [homeFeature,projectsFeature].every(s=>s.includes('<AspmProductFeature currentLang={currentLang} />')) && aspmFeature.includes('id="aspm-ai"') && aspmFeature.includes('to="/projects/aspm-ai"'));
+check('ASPM AI is not duplicated in the generic project grid', homeFeature.includes("const previewProjects = ['environix', 'circulartwin-ai', 'gain']") && projectsFeature.includes("p.id !== 'aspm-ai'"));
+check('ASPM AI is outside the ResourceLoop section', projectsFeature.indexOf('</section>',projectsFeature.indexOf('<section id="resourceloop"')) < projectsFeature.indexOf('<AspmProductFeature currentLang={currentLang} />'));
 fs.mkdirSync('qa-artifacts', {recursive:true});
 fs.writeFileSync('qa-artifacts/static-audit.json', JSON.stringify({results,failures}, null, 2));
 console.log('\nRESULT: ' + (results.length - failures.length) + '/' + results.length + ' checks passed');
 if (failures.length) process.exitCode = 1;
+
