@@ -11,6 +11,7 @@ const output = 'dist';
 const origin = 'https://nataliastachowiak-bit.github.io/Natalia-Stachowiak';
 const routes = [
   ['about', 'Über mich', 'Wissenschaftliche Analyse, unternehmerische Erfahrung und der Mensch hinter den Projekten.'],
+  ['how-i-work', 'How I Work · Enterprise Transformation', 'Product Discovery, Agile, Prozessoptimierung und Enterprise Transformation.'],
   ['journey', 'My Journey', 'Mein Weg von Wissenschaft und Wirtschaft zu Product Management, KI und Innovation.'],
   ['projects', 'Projekte', 'Digitale Produktkonzepte, Product Discovery, Prototypen und Innovation – darunter ResourceLoop AI.'],
   ['certificates', 'Zertifikate & Qualifikationen', 'Nachweise zu Scrum, Product Management, KI, Cloud und weiteren Qualifikationen.'],
