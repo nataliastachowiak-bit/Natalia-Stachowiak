@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Sparkles, Layers, ShieldCheck, Compass, Info, CheckCircle2, Eye, X } from 'lucide-react';
 import { Language, MediaAssets, ProjectData } from '../types';
+import { getProjectUrl, getProjectActionLabel } from '../data/mediaConfig';
 import { PROJECTS } from '../data/portfolioData';
 import { getProjectPath } from '../utils/projectRoutes';
 import { getLockedAsset, PROJECT_CIRCULAR_AI_IMAGE, PROJECT_RESOURCELOOP_IMAGE } from '../data/assetRegistry';
@@ -60,8 +61,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           },
           color: 'text-[#10B981] border-[#10B981]/40 bg-[#063F35]/30',
         };
-      case 'ai-building-concept':
       case 'gain':
+      case 'dine-ease':
+        return {type:'prototype',label:{de:'Web-App',en:'Web app',pl:'Aplikacja webowa'},color:'text-[#D6B15E] border-[#D6B15E]/40 bg-[#141A16]'};
+      case 'street-life':
+      case 'ai-building-concept':
         return {
           type: 'prototype',
           label: {
@@ -327,10 +331,12 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             const fallbackImg = getLockedAsset(p.mediaKey);
             const imgSrc = mediaAssets[p.mediaKey as keyof MediaAssets] || fallbackImg;
             const stage = getProjectStage(p.id);
+            const productAccess=['gain','dine-ease','street-life'].includes(p.id);
+            const productUrl=getProjectUrl(p.id,mediaAssets,p);
 
             return (
+              <article key={p.id} className="min-w-0 flex flex-col gap-2">
               <Link
-                key={p.id}
                 to={getProjectPath(p)}
                 aria-label={currentLang === 'de' ? 'Fallstudie ' + p.name : currentLang === 'pl' ? 'Studium ' + p.name : 'Case study ' + p.name}
                 className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A35A] rounded-2xl border border-[#0F5C46]/30 bg-[#101412] p-3 transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#141A16] flex flex-col justify-between shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
@@ -405,6 +411,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                   <ArrowRight className="h-4 w-4 text-[#C7A35A] transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </Link>
+              {productAccess && (productUrl ? <a href={productUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0F5C46] border border-[#C7A35A]/40 px-3 py-2 text-xs font-semibold text-[#F4F1EA]">{getProjectActionLabel(p.id,currentLang)} ↗</a> : <p className="text-xs px-2 text-[#A9AEA9]">{currentLang==='de'?'App-/Prototyp-Link noch nicht hinterlegt':currentLang==='pl'?'Link do aplikacji/prototypu nie został dodany':'App/prototype link not yet configured'}</p>)}
+              </article>
             );
           })}
         </div>
