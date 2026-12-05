@@ -634,12 +634,12 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
 
   return (
     <PageTransition>
-      <div className="relative min-h-[calc(100vh-4rem)] w-full overflow-x-hidden bg-[#080A09] text-[#F4F1EA] selection:bg-[#0F5C46] selection:text-[#D6B15E] flex flex-col justify-between">
+      <div className="relative  w-full overflow-x-hidden bg-[#080A09] text-[#F4F1EA] selection:bg-[#0F5C46] selection:text-[#D6B15E] flex flex-col justify-between">
         {/* Subtle, restrained ambient background elements — no harsh glow or neon bleed */}
         <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 h-72 w-[600px] rounded-full bg-[#0F5C46]/10 blur-[90px]" />
         <div className="pointer-events-none absolute bottom-10 right-10 h-64 w-64 rounded-full bg-[#D6B15E]/5 blur-[80px]" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 flex-grow flex flex-col justify-between space-y-6 sm:space-y-8">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex-grow flex flex-col justify-between space-y-3 sm:space-y-4">
           
           {/* ============================================================ */}
           {/* 1. TOP HEADER & UNIFIED UTILITY BAR (No duplicates)          */}
