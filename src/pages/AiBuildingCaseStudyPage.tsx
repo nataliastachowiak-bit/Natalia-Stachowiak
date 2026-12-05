@@ -626,7 +626,7 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
         {/* SECTION 02 — FROM IDEA TO PRODUCT                                */}
         {/* Transition statement & minimal 6-stage product flow              */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">02 · {currentLang==='de'?"Produktentwicklung":currentLang==='pl'?"Rozwój produktu":"Product development"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-8 text-center">
             
             <div className="space-y-3 max-w-3xl mx-auto">
@@ -659,13 +659,13 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
             </div>
 
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* SECTION 03 — HOW THE PRODUCT WORKS                               */}
         {/* Large uncropped visual & 6 consistent stages                     */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">03 · {currentLang==='de'?"Funktionsweise":currentLang==='pl'?"Jak działa":"How it works"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             
             <div className="flex items-center gap-3">
@@ -724,13 +724,13 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
             </div>
 
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* SECTION 04 — PRODUCT EXPERIENCE                                  */}
         {/* Clean overview of the 7 core modules (compact, not huge cards)   */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">04 · {currentLang==='de'?"Kernmodule":currentLang==='pl'?"Moduły":"Core modules"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             
             <div className="text-center space-y-1">
@@ -762,13 +762,13 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
             </div>
 
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* SECTION 05 — MY ROLE                                             */}
         {/* Role tags, descriptive narrative and prominent decision quote    */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">05 · {currentLang==='de'?"Meine Rolle":currentLang==='pl'?"Moja rola":"My role"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             
             <div className="flex items-center gap-2">
@@ -804,13 +804,13 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
             </div>
 
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* SECTION 06 — PRODUCT THINKING                                    */}
         {/* Problem → Opportunity → Product → Value Hypothesis → Future      */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">06 · {currentLang==='de'?"Produktstrategie":currentLang==='pl'?"Strategia":"Product strategy"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             
             <div className="text-center space-y-1">
@@ -844,12 +844,12 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
             </div>
 
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* FINAL CLOSING CTA SECTION                                        */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-14 pb-10 text-center space-y-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">07 · {currentLang==='de'?"Fazit":currentLang==='pl'?"Podsumowanie":"Conclusion"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-14 pb-10 text-center space-y-6 border-t border-[#C7A35A]/15">
           
           <div className="space-y-3">
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#F4F1EA] font-normal tracking-tight max-w-3xl mx-auto leading-tight">
@@ -877,7 +877,7 @@ export const AiBuildingCaseStudyPage: React.FC<AiBuildingCaseStudyPageProps> = (
             <p className="text-[11px] max-w-xl mx-auto leading-relaxed">{t.closingDisclaimer2}</p>
           </div>
 
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* PROJECT NAVIGATION FOOTER                                        */}
