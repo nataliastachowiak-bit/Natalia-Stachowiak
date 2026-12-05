@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const root='https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/';
 await fs.mkdir('qa-portfolio',{recursive:true});
 const results=[];
-const routes=['','about','journey','projects','projects/aspm-ai','certificates','contact','book','privacy'];
+const routes=['','about','journey','projects','projects/aspm-ai','certificates','contact','book','privacy','projects/circulartwin-ai','projects/ai-building-concept','projects/ecomargin-ai'];
 for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',chromium,390],['webkit',webkit,320]]){
  const browser=await browserType.launch({headless:true});
  const ctx=await browser.newContext({viewport:{width,height:900},locale:'de-DE'});
@@ -26,6 +26,12 @@ for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',
    if(route==='certificates'&&width<=480){assert.equal(await page.locator('.edition-shelf-albums').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1,'mobile records not stacked');}
    if(route==='journey'){await page.locator('.journey-waypoint').first().click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});}
    if(route==='contact'){assert.ok(await page.locator('a[href^="mailto:"]').count());assert.ok(await page.locator('a[href^="tel:"]').count());}
+   if(width===1440){
+    const urls=await page.locator('a[href]').evaluateAll(els=>[...new Set(els.map(a=>a.href).filter(h=>h.startsWith(location.origin+'/Natalia-Stachowiak/')&&!h.includes('#')))]);
+    const broken=[];
+    for(const url of urls){try{const res=await ctx.request.get(url,{timeout:15000});if(!res.ok())broken.push(url+' HTTP '+res.status());else if(/\.pdf(?:\?|$)/i.test(url)&&!(res.headers()['content-type']||'').includes('pdf'))broken.push(url+' unexpected PDF content type');}catch(e){broken.push(url+' '+String(e));}}
+    assert.deepEqual(broken,[],'broken internal links');
+   }
    await page.screenshot({path:'qa-portfolio/'+name+'.png',fullPage:false});
    results.push({name,pass:true,...info});console.log('PASS | '+name);
   }catch(e){results.push({name,pass:false,error:String(e)});console.log('FAIL | '+name+' | '+e);await page.screenshot({path:'qa-portfolio/'+name+'-failure.png'}).catch(()=>{});}
