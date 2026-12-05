@@ -6,7 +6,6 @@ import { LOCKED_ASSETS, HOME_MAIN_IMAGE, NATALIA_BUSINESS_PORTRAIT, getLockedAss
 import { PROJECTS } from '../data/portfolioData';
 import { getProjectPath } from '../utils/projectRoutes';
 import { PageTransition } from '../components/PageTransition';
-import { AspmProductFeature } from '../components/AspmProductFeature';
 import { downloadCvDocument } from '../utils/cvHelper';
 import { resolveAssetUrl } from '../utils/assetPath';
 
@@ -96,7 +95,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-5 space-y-6 sm:space-y-8">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-5 space-y-3 sm:space-y-4">
         {/* Subtle Ambient Background Accents */}
         <div className="pointer-events-none absolute top-20 left-1/4 -translate-x-1/2 h-96 w-96 rounded-full bg-[#0F5C46]/15 blur-[160px]" />
         <div className="pointer-events-none absolute top-40 right-1/4 h-96 w-96 rounded-full bg-[#C7A35A]/10 blur-[160px]" />
@@ -156,7 +155,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Right Column: Messaging & CTAs */}
-          <div className="lg:col-span-7 space-y-4 lg:order-1">
+          <div className="lg:col-span-7 space-y-3 lg:order-1">
             <div className="space-y-3">
               <div className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7A35A]" />
@@ -221,30 +220,15 @@ export const HomePage: React.FC<HomePageProps> = ({
         </section>
 
 
-        {/* Two independent product tiles, with separate destinations. */}
-        <AspmProductFeature currentLang={currentLang} />
-
-        <section aria-label={currentLang === 'de' ? 'Mein Kompetenzprofil' : currentLang === 'pl' ? 'Moje kompetencje' : 'My strengths'} className="relative z-10">
-          <h2 className="font-serif text-2xl sm:text-3xl text-[#F4F1EA] mb-5">
-            {currentLang === 'de' ? 'Drei Perspektiven. Ein Produktfokus.' : currentLang === 'pl' ? 'Trzy perspektywy. Jeden kierunek.' : 'Three perspectives. One product focus.'}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {[
-              { n: '01', title: ['Wissenschaftliche Analyse', 'Scientific analysis', 'Analiza naukowa'], body: ['Hypothesen prüfen, Datenlücken erkennen und Entscheidungen nachvollziehbar machen.', 'Test hypotheses, identify evidence gaps and make decisions traceable.', 'Weryfikowanie hipotez, identyfikacja brakujących danych i uzasadnianie decyzji.'] },
-              { n: '02', title: ['Unternehmerische Praxis', 'Entrepreneurial experience', 'Doświadczenie biznesowe'], body: ['Zwölf Jahre Führung eines Produktionsunternehmens: Verantwortung für Prioritäten, Mitarbeitende, Qualität und Wirtschaftlichkeit.', 'Twelve years leading a manufacturing business: responsibility for priorities, people, quality and commercial viability.', 'Dwanaście lat prowadzenia firmy produkcyjnej: odpowiedzialność za priorytety, zespół, jakość i rentowność.'] },
-              { n: '03', title: ['Produktstrategie & Innovation', 'Product strategy & innovation', 'Myślenie produktowe'], body: ['Kundenbedürfnisse, Machbarkeit und wirtschaftliche Ziele in Produktkonzepte und testbare MVPs übersetzen.', 'Connect customer needs, feasibility and business goals to product concepts and testable MVPs.', 'Łączenie potrzeb klientów, wykonalności i celów biznesowych w koncepcje produktów oraz testowalne MVP.'] }
-            ].map(s => {
-              const i = currentLang === 'de' ? 0 : currentLang === 'en' ? 1 : 2;
-              return <div key={s.n} className="rounded-2xl border border-[#C7A35A]/20 bg-[#101412] p-5">
-                <span className="text-xs font-semibold tracking-wider text-[#C7A35A]">{s.n}</span>
-                <h3 className="font-serif text-xl text-[#F4F1EA] mt-2 mb-2">{s.title[i]}</h3>
-                <p className="text-sm leading-relaxed text-[#B9C4BD]">{s.body[i]}</p>
-              </div>;
-            })}
-          </div>
-        </section>
-
-        {/* Independent learning and enterprise transformation — distinct from certified qualifications. */}
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {[
+            {title:'ResourceLoop AI',label:'Circular Building Renovation',to:'/projects#resourceloop'},
+            {title:'ASPM AI ♦',label:'From Discovery to Impact',to:'/projects/aspm-ai'}
+          ].map(p=><Link key={p.title} to={p.to} className="min-w-0 flex items-center justify-between gap-3 rounded-xl border border-[#C7A35A]/30 bg-[#101714] px-4 py-3 hover:border-[#C7A35A]"><div><h2 className="font-serif text-xl text-[#F4F1EA]">{p.title}</h2><p className="text-xs text-[#C7A35A]">{p.label}</p></div><ArrowRight className="h-5 w-5 shrink-0 text-[#C7A35A]" aria-hidden="true"/></Link>)}
+        </div>
+        <details className="relative z-10 rounded-xl border border-[#C7A35A]/20 bg-[#101412]">
+          <summary className="cursor-pointer px-4 py-3 text-sm text-[#C7A35A]">How I Work · Enterprise Transformation</summary>
+          <div className="space-y-4 p-3">
         <section id="enterprise-transformation" aria-labelledby="enterprise-heading" className="relative z-10 rounded-2xl border border-[#C7A35A]/30 bg-[#101412] p-5 sm:p-8">
           <div className="space-y-3 max-w-3xl mb-6">
             <p className="font-mono text-xs font-semibold tracking-wider uppercase text-[#C7A35A]">Enterprise Transformation · Business Operations</p>
@@ -304,98 +288,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </section>
 
-        {/* 2. SELECTED WORK PREVIEW */}
-        <section className="relative z-10 border-t border-[#C7A35A]/15 pt-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C7A35A]" />
-                <span className="font-sans text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-[#C7A35A] uppercase">
-                  {t.selectedWorkBadge}
-                </span>
-              </div>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F4F1EA] tracking-tight">
-                {t.selectedWorkTitle}
-              </h2>
-            </div>
 
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-wider text-[#C7A35A] hover:text-[#F4F1EA] transition-colors uppercase"
-            >
-              <span>{t.viewAll}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
           </div>
-
-          {/* Three cross-industry selected project cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {previewProjects.map((p) => {
-              const fallbackImg = getLockedAsset(p.mediaKey);
-              const imgSrc = mediaAssets[p.mediaKey as keyof MediaAssets] || fallbackImg;
-
-              return (
-                <Link
-                  key={p.id}
-                  to={getProjectPath(p)}
-                  aria-label={currentLang === 'de' ? 'Fallstudie ' + p.name : currentLang === 'pl' ? 'Studium ' + p.name : 'Case study ' + p.name}
-                  className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A35A] rounded-2xl border border-[#0F5C46]/30 bg-[#101412] p-4 transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#141A16] flex flex-col justify-between shadow-[0_6px_25px_rgba(0,0,0,0.5)]"
-                >
-                  <div>
-                    <div
-                      className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#C7A35A]/20 bg-[#080A09]"
-                      style={{ aspectRatio: '16 / 10' }}
-                    >
-                      <img
-                        src={imgSrc}
-                        alt={p.name}
-                        loading="lazy"
-                        decoding="async"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = fallbackImg;
-                        }}
-                        className={`h-full w-full ${p.id === 'du-bist-nicht-zu-viel' ? 'object-contain p-2' : 'object-cover object-center'} transition-transform duration-500 group-hover:scale-105`}
-                      />
-                      <div className="absolute top-2.5 left-2.5 rounded bg-[#080A09]/85 px-2 py-0.5 text-xs font-mono font-bold text-[#C7A35A] border border-[#C7A35A]/20">
-                        {p.number.startsWith('0') ? p.number : `0${p.number}`}
-                      </div>
-                    </div>
-
-                    <div className="mt-3.5">
-                      <h3 className="font-serif text-lg font-medium text-[#F4F1EA] group-hover:text-[#C7A35A] transition-colors truncate">
-                        {p.name}
-                      </h3>
-                      <p className="font-sans text-xs text-[#C7A35A] mt-0.5 line-clamp-2">
-                        {p.subtitle}
-                      </p>
-
-                      {/* Key Competencies Tags */}
-                      <div className="mt-2.5 flex flex-wrap gap-1">
-                        {p.tags.slice(0, 4).map((tag, idx) => (
-                          <span
-                            key={idx}
-                            className="rounded border border-[#0F5C46]/50 bg-[#063F35]/30 px-1.5 py-0.5 text-[11px] font-mono font-medium text-[#B9C4BD]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <p className="mt-2 text-sm text-[#A9AEA9] line-clamp-2 leading-relaxed">
-                        {p.description[currentLang] || p.description.de}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-[#C7A35A]/15 flex items-center justify-between text-xs font-semibold text-[#C7A35A] group-hover:text-[#F4F1EA] uppercase">
-                    <span>{t.viewCaseStudy}</span>
-                    <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+        </details>
 
       </div>
     </PageTransition>
