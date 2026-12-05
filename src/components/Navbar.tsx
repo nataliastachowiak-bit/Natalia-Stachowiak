@@ -32,6 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const desktopNavLinks = [
     { path: '/', label: t.home || 'Home', id: 'home' },
     { path: '/about', label: t.about || 'About', id: 'about' },
+    { path: '/how-i-work', label: 'How I Work', id: 'how-i-work' },
     { path: '/journey', label: t.journey || 'My Journey', id: 'journey' },
     { path: '/projects', label: t.projects || 'Projects', id: 'projects' },
     { path: '/certificates', label: t.certificates || 'Certificates', id: 'certificates' },
@@ -43,6 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const mobileNavLinks = [
     { path: '/', label: t.home || 'Home', id: 'home' },
     { path: '/about', label: t.about || 'About', id: 'about' },
+    { path: '/how-i-work', label: 'How I Work', id: 'how-i-work' },
     { path: '/journey', label: t.journey || 'My Journey', id: 'journey' },
     { path: '/projects', label: t.projects || 'Projects', id: 'projects' },
     { path: '/certificates', label: t.certificates || 'Certificates', id: 'certificates' },
