@@ -486,7 +486,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
         {/* ================================================================ */}
         {/* 3. PROBLEM / CHALLENGE                                            */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">02 · {currentLang==='de'?"Problem":currentLang==='pl'?"Problem":"Challenge"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <div>
               <span className="font-mono text-xs font-bold text-[#C7A35A] block mb-2">{content.challenge.tag}</span>
@@ -515,12 +515,12 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
               </div>
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* 4. PRODUCT CONCEPT & HYPOTHESIS                                  */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">03 · {currentLang==='de'?"Produktkonzept":currentLang==='pl'?"Koncepcja":"Product concept"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <span className="font-mono text-xs font-bold text-[#C7A35A] block">{content.hypothesis.tag}</span>
             
@@ -543,13 +543,13 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
               </div>
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* 5. IMAGE 2 — PRODUCT / FUNCTION ARCHITECTURE (8 MODULES)          */}
         {/* Uncropped, full width, height: auto, object-fit: contain         */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">04 · {currentLang==='de'?"Architektur":currentLang==='pl'?"Architektura":"Architecture"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-5">
             
             <div className="max-w-4xl mx-auto text-center space-y-1.5">
@@ -603,12 +603,12 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
             </div>
 
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* 6. PRODUCT INTELLIGENCE / AI & DECISION LOGIC                    */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">05 · {currentLang==='de'?"KI & Entscheidungslogik":currentLang==='pl'?"AI i decyzje":"AI & decision logic"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <div>
               <span className="font-mono text-xs font-bold text-[#C7A35A] block mb-2">{content.intelligence.tag}</span>
@@ -630,12 +630,12 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
               ))}
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* 7. BUSINESS & ENVIRONMENTAL VALUE                                */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">06 · {currentLang==='de'?"Wirtschaftlicher & ökologischer Nutzen":currentLang==='pl'?"Wartość biznesowa i środowiskowa":"Business & environmental value"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <div>
               <span className="font-mono text-xs font-bold text-[#C7A35A] block mb-2">{content.value.tag}</span>
@@ -656,12 +656,12 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
               ))}
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* 8. IMAGE 3 — CIRCULAR VALUE / APPLICATION IN LIFECYCLE           */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">07 · {currentLang==='de'?"Lebenszyklus":currentLang==='pl'?"Cykl życia":"Lifecycle"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-5">
             
             <div className="max-w-4xl mx-auto text-center space-y-1.5">
@@ -715,12 +715,12 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
             </div>
 
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* 9. PRODUCT MANAGEMENT LEARNINGS & METHODS                        */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">08 · {currentLang==='de'?"Methoden & Learnings":currentLang==='pl'?"Metody i wnioski":"Methods & learnings"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <span className="font-mono text-xs font-bold text-[#C7A35A] block">{content.learnings.tag}</span>
 
@@ -740,7 +740,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
               </div>
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ================================================================ */}
         {/* 10. PROJECT NAVIGATION FOOTER                                    */}
