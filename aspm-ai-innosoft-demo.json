@@ -1,0 +1,62 @@
+{
+  "type": "synthetic_demo",
+  "case": "InnoSoft Solutions – vereinfachtes fiktives Beispiel",
+  "goal": "Einarbeitungszeit senken",
+  "method": "Impact × Confidence / Effort, je 1–5, subjektive Annahmen",
+  "roadmap": [
+    {
+      "id": "P1",
+      "title": "Geführtes Onboarding",
+      "problem": "Zu viele Einführungsschritte",
+      "impact": 5,
+      "confidence": 4,
+      "effort": 2,
+      "horizon": "Now",
+      "score": 10
+    },
+    {
+      "id": "P2",
+      "title": "CSV-Import mit Prüfung",
+      "problem": "Doppelte Datenerfassung",
+      "impact": 5,
+      "confidence": 4,
+      "effort": 3,
+      "horizon": "Next",
+      "score": 6.666666666666667
+    },
+    {
+      "id": "P3",
+      "title": "Status-Dashboard",
+      "problem": "Fehlender Überblick",
+      "impact": 4,
+      "confidence": 3,
+      "effort": 2,
+      "horizon": "Later",
+      "score": 6
+    }
+  ],
+  "deferred": [
+    {
+      "id": "P4",
+      "title": "Individuelle Design-Themes",
+      "problem": "Zusätzliche Gestaltung",
+      "impact": 2,
+      "confidence": 2,
+      "effort": 3,
+      "reason": "Nicht ausgewählt; fachliche Begründung offen"
+    },
+    {
+      "id": "P5",
+      "title": "SSO-Integration",
+      "problem": "Späterer Enterprise-Bedarf",
+      "impact": 3,
+      "confidence": 2,
+      "effort": 5,
+      "reason": "Nicht ausgewählt; fachliche Begründung offen"
+    }
+  ],
+  "validation": {
+    "status": "not_tested",
+    "results": null
+  }
+}
