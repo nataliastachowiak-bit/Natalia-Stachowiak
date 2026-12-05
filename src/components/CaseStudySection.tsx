@@ -23,7 +23,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5 sm:space-y-6">
       
       {/* 1. CHALLENGE & CONTEXT */}
-      <section className="relative rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-6 sm:p-8">
+      <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">01 · {currentLang==='de'?"Kontext":currentLang==='pl'?"Kontekst":"Context"}</span></summary><section className="relative rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-6 sm:p-8">
         <div className="flex items-center gap-2 mb-3">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C7A35A]/15 text-[#C7A35A] font-serif text-xs font-bold">
             01
@@ -38,10 +38,10 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
         <p className="mt-3 font-sans text-sm sm:text-base leading-relaxed text-[#A9AEA9]">
           {getLangText(project.description)}
         </p>
-      </section>
+      </section></details>
 
       {/* 2. PROBLEM */}
-      <section className="relative border-l-2 border-[#C7A35A] pl-5 sm:pl-8">
+      <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">02 · {currentLang==='de'?"Problem":currentLang==='pl'?"Problem":"Problem"}</span></summary><section className="relative border-l-2 border-[#C7A35A] pl-5 sm:pl-8">
         <div className="flex items-center gap-2 mb-2">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C7A35A]/15 text-[#C7A35A] font-serif text-xs font-bold">
             02
@@ -56,11 +56,11 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
         <p className="font-sans text-sm sm:text-base leading-relaxed text-[#F4F1EA]">
           {getLangText(cs.problem)}
         </p>
-      </section>
+      </section></details>
 
       {/* 3. USER / BUSINESS NEED */}
       {cs.userNeeds && (
-        <section className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-6 sm:p-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">03 · {currentLang==='de'?"Nutzerbedarf":currentLang==='pl'?"Potrzeby użytkowników":"User needs"}</span></summary><section className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-6 sm:p-8">
           <div className="flex items-center gap-2 mb-3">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#148B78]/20 text-[#148B78] font-serif text-xs font-bold">
               03
@@ -75,12 +75,12 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
           <p className="font-sans text-sm sm:text-base leading-relaxed text-[#F4F1EA]">
             {getLangText(cs.userNeeds)}
           </p>
-        </section>
+        </section></details>
       )}
 
       {/* 4. PRODUCT APPROACH & HYPOTHESES */}
       {cs.hypothesesAndDecisions && (
-        <section className="rounded-2xl border border-[#C7A35A]/30 bg-[#101412] p-6 sm:p-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">04 · {currentLang==='de'?"Hypothesen":currentLang==='pl'?"Hipotezy":"Hypotheses"}</span></summary><section className="rounded-2xl border border-[#C7A35A]/30 bg-[#101412] p-6 sm:p-8">
           <div className="flex items-center gap-2 mb-3">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C7A35A]/15 text-[#C7A35A] font-serif text-xs font-bold">
               04
@@ -95,11 +95,11 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
           <p className="font-sans text-sm sm:text-base leading-relaxed text-[#F4F1EA]">
             {getLangText(cs.hypothesesAndDecisions)}
           </p>
-        </section>
+        </section></details>
       )}
 
       {/* 5. SOLUTION */}
-      <section className="relative rounded-2xl border border-[#0F5C46]/50 bg-[#101412] p-6 sm:p-8">
+      <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">05 · {currentLang==='de'?"Lösung":currentLang==='pl'?"Rozwiązanie":"Solution"}</span></summary><section className="relative rounded-2xl border border-[#0F5C46]/50 bg-[#101412] p-6 sm:p-8">
         <div className="flex items-center gap-2 mb-3">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#148B78]/20 text-[#148B78] font-serif text-xs font-bold">
             05
@@ -114,11 +114,11 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
         <p className="font-sans text-sm sm:text-base leading-relaxed text-[#F4F1EA]">
           {getLangText(cs.solution)}
         </p>
-      </section>
+      </section></details>
 
       {/* 6. PRODUCT FEATURES */}
       {cs.coreFeatures && cs.coreFeatures.length > 0 && (
-        <section className="space-y-4">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">06 · {currentLang==='de'?"Funktionen":currentLang==='pl'?"Funkcje":"Features"}</span></summary><section className="space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C7A35A]/15 text-[#C7A35A] font-serif text-xs font-bold">
               06
@@ -145,12 +145,12 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
               </div>
             ))}
           </div>
-        </section>
+        </section></details>
       )}
 
       {/* 7. PROCESS & METHODS */}
       {(cs.research || cs.jtbd || cs.painPoints || cs.howMightWe || cs.customerJourney) && (
-        <section className="space-y-6">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">07 · {currentLang==='de'?"Research & Methoden":currentLang==='pl'?"Badania i metody":"Research & methods"}</span></summary><section className="space-y-6">
           <div className="flex items-center gap-2 mb-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C7A35A]/15 text-[#C7A35A] font-serif text-xs font-bold">
               07
@@ -243,12 +243,12 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
               </div>
             </div>
           )}
-        </section>
+        </section></details>
       )}
 
       {/* 8. PROTOTYPE & VALIDATION */}
       {(cs.prototype || cs.usabilityTesting || cs.mvp) && (
-        <section className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-6 sm:p-8 space-y-4">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">08 · {currentLang==='de'?"Prototyp & Validierung":currentLang==='pl'?"Prototyp i walidacja":"Prototype & validation"}</span></summary><section className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-6 sm:p-8 space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#148B78]/20 text-[#148B78] font-serif text-xs font-bold">
               08
@@ -289,11 +289,11 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
               </p>
             </div>
           )}
-        </section>
+        </section></details>
       )}
 
       {/* 9. LEARNINGS & OUTCOME */}
-      <section className="space-y-6">
+      <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">09 · {currentLang==='de'?"Ergebnisse & Learnings":currentLang==='pl'?"Wyniki i wnioski":"Outcomes & learnings"}</span></summary><section className="space-y-6">
         <div className="flex items-center gap-2 mb-2">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C7A35A]/15 text-[#C7A35A] font-serif text-xs font-bold">
             09
@@ -342,7 +342,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
             </p>
           </div>
         )}
-      </section>
+      </section></details>
 
     </div>
   );
