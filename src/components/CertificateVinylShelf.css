@@ -104,3 +104,25 @@
  .edition-album-art,.edition-album-vinyl {transition:none;}
  .edition-album-button:hover .edition-album-art,.edition-album-button:focus-visible .edition-album-art {transform:none;}
 }
+
+/* Mobile: preserve the album artwork while stacking the collection vertically. */
+@media (max-width: 767px) {
+ .edition-shelf-scroll {overflow:visible;scroll-snap-type:none;overscroll-behavior-x:auto;padding:12px 4px 16px;}
+ .edition-shelf-albums {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0;gap:18px 12px;}
+ .edition-album {width:100%;min-width:0;}
+ .edition-album-caption {min-height:0;padding:9px 2px 0;}
+ .edition-album-main-title {font-size:clamp(14px,4vw,22px);}
+ .edition-shelf-controls {display:none;}
+ .edition-shelf-plank {display:none;}
+ .edition-album-button:hover .edition-album-art {transform:none;}
+ .edition-details-grid {grid-template-columns:1fr;}
+}
+@media (max-width: 480px) {
+ .edition-shelf-albums {grid-template-columns:1fr;gap:22px;}
+ .edition-album {max-width:340px;margin-inline:auto;}
+ .edition-album-main-title {font-size:clamp(22px,6vw,32px);}
+ .edition-album-topline,.edition-album-bottomline {font-size:10px;}
+ .edition-album-caption {padding-top:10px;}
+ .edition-album-category {font-size:14px;min-height:0;}
+ .edition-album-count {font-size:12px;}
+}
