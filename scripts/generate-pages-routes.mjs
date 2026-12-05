@@ -34,6 +34,7 @@ const routes = [
   ['projects/dine-ease', 'DineEase', 'Digitale Produktkonzeption und Nutzererlebnis.'],
   ['projects/dineease', 'DineEase', 'Digitale Produktkonzeption und Nutzererlebnis.'],
   ['projects/du-bist-nicht-zu-viel', 'Du bist nicht zu viel', 'Das Buch von Natalia Stachowiak.'],
+  ['projects/aspm-ai', 'ASPM AI — Powered by NACE', 'Eigenständiges digitales Produkt für geführtes Projekt- und Produktmanagement. Technischer Release-Kandidat und geplante Marktvalidierung.'],
   ['projects/resourceloop-ai', 'ResourceLoop AI', 'Scan-to-Decision für zirkuläre Gebäudesanierung – KI-gestützter Demonstrator.'],
   ['projects/resourceloop', 'ResourceLoop AI', 'Scan-to-Decision für zirkuläre Gebäudesanierung – KI-gestützter Demonstrator.'],
 ];

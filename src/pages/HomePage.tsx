@@ -35,7 +35,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const useOptimizedPortrait = portraitSrc === NATALIA_BUSINESS_PORTRAIT;
   // Curate cross-industry examples: industrial B2B, consumer UX / experimentation and digital service design.
   // ResourceLoop AI is featured separately above this list.
-  const previewProjects = ['environix', 'circulartwin-ai', 'gain']
+  const previewProjects = ['aspm-ai', 'environix', 'circulartwin-ai', 'gain']
     .map((id) => PROJECTS.find((project) => project.id === id))
     .filter((project): project is ProjectData => Boolean(project));
 

@@ -37,13 +37,19 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   }, []);
 
   // Selected work projects (excluding personal book which has dedicated /book route)
-  const priorityIds = ['environix', 'circulartwin-ai', 'gain', 'ecomargin-ai', 'ai-building-concept'];
+  const priorityIds = ['aspm-ai', 'environix', 'circulartwin-ai', 'gain', 'ecomargin-ai', 'ai-building-concept'];
   const priorityRank = (id: string) => { const index = priorityIds.indexOf(id); return index < 0 ? priorityIds.length : index; };
   const caseStudies = PROJECTS.filter((p) => p.id !== 'du-bist-nicht-zu-viel').sort((a, b) => priorityRank(a.id) - priorityRank(b.id));
 
   // Classification helper to clearly distinguish concept work, prototypes, and implemented solutions
   const getProjectStage = (id: string): { type: 'prototype' | 'concept'; label: { de: string; en: string; pl: string }; color: string } => {
     switch (id) {
+      case 'aspm-ai':
+        return {
+          type: 'prototype',
+          label: { de: 'Technischer Release-Kandidat', en: 'Technical Release Candidate', pl: 'Techniczny kandydat do wydania' },
+          color: 'text-[#10B981] border-[#10B981]/40 bg-[#063F35]/30',
+        };
       case 'environix':
         return {
           type: 'prototype',

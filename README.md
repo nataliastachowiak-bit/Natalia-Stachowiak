@@ -66,6 +66,14 @@ All enterprise integrations are post-MVP backlog ideas, not implemented or valid
 
 **[Explore ResourceLoop AI](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/projects#resourceloop)** · [Open the Scan-to-Decision demonstrator](https://scan-to-sure-decision.lovable.app/)
 
+## Independent product — ASPM AI (powered by NACE)
+
+ASPM AI is a separate full-stack product for guided project and product management. Its shared workflow connects research, evidence, prioritisation, delivery, validation and reporting. NACE recommends next steps from saved project status; ResourceLoop AI is a separate product and reference case.
+
+**Technical release candidate (4 December 2026, `2cf4fdc`):** 81/81 automated tests and 12/12 browser checks passed. User pilot EXP-01 (target 5–7 volunteers), market validation and a potential subscription SaaS business model are planned. No confirmed public deployment, real pilot outcomes or revenue claimed.
+
+[Explore ASPM AI case study](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/projects/aspm-ai)
+
 ## Other selected projects
 
 | Project | Product focus |

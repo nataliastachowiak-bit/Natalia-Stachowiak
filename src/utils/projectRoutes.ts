@@ -91,6 +91,7 @@ export const CASE_STUDY_SEQUENCE = [
   'vinyl',
   'dine-ease',
   'ecomargin-ai',
+  'aspm-ai',
 ];
 
 export function getPreviousProject(currentId: string): ProjectData {

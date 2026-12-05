@@ -80,7 +80,7 @@ const directRoutes = [
   'projects/circulartwin-ai', 'projects/ai-building-concept',
   'projects/ecomargin-ai', 'projects/environix', 'projects/gain',
   'projects/streetlife', 'projects/vinyl-ai', 'projects/dine-ease',
-  'projects/du-bist-nicht-zu-viel', 'projects/resourceloop-ai',
+  'projects/du-bist-nicht-zu-viel', 'projects/resourceloop-ai', 'projects/aspm-ai',
 ];
 for (const route of directRoutes) {
   const entry = path.join(root, 'dist', route, 'index.html');

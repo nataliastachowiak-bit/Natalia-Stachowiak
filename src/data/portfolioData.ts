@@ -4,6 +4,158 @@ import { PUBLISHED_CERTIFICATE_PDFS } from './certificateAvailability';
 // The filename mapping below is the source of truth for public certificate links.
 
 export const PROJECTS: ProjectData[] = [
+{
+  "id": "aspm-ai",
+  "number": "09",
+  "name": "ASPM AI",
+  "title": "ASPM AI — Powered by NACE",
+  "subtitle": "From Research to Decision · AI Product & Project Management",
+  "description": {
+    "de": "Eigenständig entwickeltes digitales Produkt für geführtes Projekt- und Produktmanagement: NACE analysiert den Projektstand und verbindet Research, Entscheidungen, Roadmaps und Ergebnisnachweise. Technisch geprüfter Release-Kandidat; Nutzerpilot und SaaS-Modell werden validiert.",
+    "en": "An independently developed digital product for guided project and product management: NACE analyses project status and connects research, decisions, roadmaps and documented outcomes. Technically tested release candidate; user pilot and SaaS model await validation.",
+    "pl": "Samodzielnie rozwijany produkt cyfrowy do zarządzania projektami i produktami: NACE analizuje stan projektu i łączy badania, decyzje, roadmapy oraz dokumentację wyników. Technicznie przetestowany kandydat do wydania; pilotaż i model SaaS czekają na walidację."
+  },
+  "tags": [
+    "AI Product Management",
+    "Full-Stack",
+    "Product Discovery",
+    "SaaS Strategy"
+  ],
+  "mediaKey": "aspmAiCover",
+  "projectTypeBadge": {
+    "de": "Eigenständiges Produkt · Technischer Release-Kandidat",
+    "en": "Independent product · Technical release candidate",
+    "pl": "Niezależny produkt · techniczny kandydat do wydania"
+  },
+  "caseStudy": {
+    "problem": {
+      "de": "Problemhypothese: Produkt- und Projektteams arbeiten häufig mit getrennten Dokumenten, Tabellen und Roadmap-Tools. Methodische Orientierung, Datenübertragung und die Nachvollziehbarkeit von Entscheidungen können dadurch zusätzlichen Aufwand erzeugen. Das Ausmaß des Problems ist noch zu validieren.",
+      "en": "Problem hypothesis: product and project teams work across separate documents, spreadsheets and roadmap tools. Method guidance, data transfer and decision traceability may create extra effort. The extent of this problem still needs validation.",
+      "pl": "Hipoteza problemu: zespoły pracują w rozproszonych dokumentach, arkuszach i narzędziach roadmap. Wybór metod, przenoszenie danych i uzasadnianie decyzji mogą zwiększać nakład pracy. Skala problemu wymaga walidacji."
+    },
+    "userNeeds": {
+      "de": "Zielgruppen-Hypothese: Product Manager, Project Manager, kleinere Teams und Teilnehmende beruflicher Weiterbildungen benötigen einen geführten Arbeitsprozess, verlässliche Quellen und exportierbare Ergebnisse.",
+      "en": "Target audience hypothesis: product managers, project managers, smaller teams and professional learners need guided workflows, reliable sources and exportable outputs.",
+      "pl": "Hipoteza grupy docelowej: menedżerowie produktów i projektów, małe zespoły oraz uczestnicy szkoleń potrzebują uporządkowanego procesu, wiarygodnych źródeł i eksportu wyników."
+    },
+    "hypothesesAndDecisions": {
+      "de": "Produktentscheidung: eine Plattform mit gemeinsamem Funktionskern und getrennten Projektdaten. NACE unterstützt die nächsten Schritte auf Basis des gespeicherten Projektstands. ResourceLoop AI bleibt ein eigenständiges Industrieprodukt und dient als Referenzfall in ASPM AI. InnoSoft Solutions ist eine fiktive Fallstudie. Synthetische Tests bleiben von realen Erkenntnissen getrennt.",
+      "en": "Product decision: one platform with a shared functional core and isolated project data. NACE recommends next steps based on saved project status. ResourceLoop AI remains an independent industrial product and serves as a reference case in ASPM AI. InnoSoft Solutions is a fictional case study. Synthetic tests are separated from real evidence.",
+      "pl": "Decyzja produktowa: jedna platforma ze wspólnym rdzeniem funkcjonalnym i odrębnymi danymi projektów. NACE proponuje kolejne kroki na podstawie zapisanego stanu projektu. ResourceLoop AI pozostaje niezależnym produktem przemysłowym i jest przypadkiem referencyjnym w ASPM AI. InnoSoft Solutions to fikcyjne studium przypadku. Dane syntetyczne są oddzielone od rzeczywistych badań."
+    },
+    "solution": {
+      "de": "React/Vite und TypeScript im Frontend, Express REST API und SQLite im Backend. Ein gemeinsamer Workflow verbindet Projektplanung, Discovery, Priorisierung, Umsetzung, Validierung und Präsentation. NACE liefert regelbasierte Empfehlungen; optionale generative Entwürfe sind als Vorschläge gekennzeichnet und benötigen menschliche Prüfung. Datenimport und Export verbinden die Arbeitsumgebung mit bestehenden Tools, ohne unbestätigte Live-Integrationen zu behaupten.",
+      "en": "React/Vite and TypeScript frontend, Express REST API and SQLite backend. A shared workflow connects planning, discovery, prioritisation, delivery, validation and presentation. NACE provides rule-based recommendations; optional generative drafts require human review. Imports and exports connect workflows with existing tools without claiming unverified live integrations.",
+      "pl": "Frontend React/Vite i TypeScript, backend Express REST API i SQLite. Wspólny proces łączy planowanie, discovery, priorytetyzację, realizację, walidację i prezentację. NACE oferuje rekomendacje oparte na regułach; opcjonalne propozycje generatywne wymagają oceny człowieka. Import i eksport wspierają współpracę z istniejącymi narzędziami, bez deklarowania niepotwierdzonych integracji."
+    },
+    "customerJourney": [
+      {
+        "step": "01 Project",
+        "desc": {
+          "de": "Ziel, Projektart, Meilensteine und Arbeitsplan festlegen.",
+          "en": "Define goals, project type, milestones and work plan.",
+          "pl": "Ustalenie celu, rodzaju projektu, kamieni milowych i planu."
+        }
+      },
+      {
+        "step": "02 Discover",
+        "desc": {
+          "de": "Research, Formulare und geprüfte Evidenz erfassen.",
+          "en": "Capture research, forms and reviewed evidence.",
+          "pl": "Zbieranie badań, formularzy i sprawdzonych dowodów."
+        }
+      },
+      {
+        "step": "03 Decide",
+        "desc": {
+          "de": "Opportunities, P/O-Statements und Prioritäten strukturieren.",
+          "en": "Structure opportunities, problem statements and priorities.",
+          "pl": "Strukturyzowanie szans, problemów i priorytetów."
+        }
+      },
+      {
+        "step": "04 Deliver",
+        "desc": {
+          "de": "Roadmap, Aufgaben und Projektfortschritt steuern.",
+          "en": "Manage roadmaps, tasks and project progress.",
+          "pl": "Zarządzanie roadmapą, zadaniami i postępem."
+        }
+      },
+      {
+        "step": "05 Validate",
+        "desc": {
+          "de": "Hypothesen und Ergebnisse prüfen; fehlende Daten sichtbar machen.",
+          "en": "Review hypotheses and results; flag missing data.",
+          "pl": "Weryfikacja hipotez i wyników, wskazywanie braków danych."
+        }
+      },
+      {
+        "step": "06 Present",
+        "desc": {
+          "de": "Entscheidungen und Ergebnisse nachvollziehbar exportieren.",
+          "en": "Export decisions and outputs with traceability.",
+          "pl": "Eksport decyzji i wyników z zachowaniem identyfikowalności."
+        }
+      }
+    ],
+    "coreFeatures": [
+      {
+        "title": "01 · NACE Project Intelligence",
+        "desc": {
+          "de": "Projektstatus, offene Nachweise und priorisierte nächste Schritte; keine automatische Freigabe.",
+          "en": "Project status, missing evidence and prioritised next actions; no automatic approvals.",
+          "pl": "Stan projektu, brakujące dowody i priorytety kolejnych działań; bez automatycznych zatwierdzeń."
+        }
+      },
+      {
+        "title": "02 · Form & Evidence Studio",
+        "desc": {
+          "de": "Formularentwurf, Freigabe, freiwillige Teilnahme, Ergebnissammlung und quellengebundene Research-Synthese.",
+          "en": "Form drafting, approval, voluntary participation, result collection and source-bound research synthesis.",
+          "pl": "Tworzenie i zatwierdzanie formularzy, dobrowolny udział, zbieranie odpowiedzi oraz synteza powiązana ze źródłami."
+        }
+      },
+      {
+        "title": "03 · Strategy & Delivery",
+        "desc": {
+          "de": "Projektkompass, Discovery, Priorisierung, Roadmap, Aufgaben, KPIs und Exporte in Excel, JSON und PDF.",
+          "en": "Project compass, discovery, prioritisation, roadmap, tasks, KPIs and Excel, JSON and PDF exports.",
+          "pl": "Kompas projektu, discovery, priorytetyzacja, roadmapa, zadania, KPI oraz eksport Excel, JSON i PDF."
+        }
+      }
+    ],
+    "prototype": {
+      "de": "Technischer Release-Kandidat vom 04.12.2026 (Commit 2cf4fdc): 81/81 automatisierte Tests und 12/12 Browserprüfungen erfolgreich; Lint und Build bestanden. Die Tests umfassen u. a. IHK Journey, Formularprozess, Evidence Studio und ResourceLoop-Navigation. Der Quellcode ist privat; eine öffentliche Live-App wird noch nicht angeboten.",
+      "en": "Technical release candidate dated 4 December 2026 (commit 2cf4fdc): 81/81 automated tests and 12/12 browser checks passed, including lint and build. Tested flows include IHK Journey, forms, Evidence Studio and ResourceLoop navigation. Source code is private; no public live app is offered yet.",
+      "pl": "Techniczny kandydat do wydania z 4.12.2026 (commit 2cf4fdc): 81/81 testów automatycznych i 12/12 testów przeglądarkowych zaliczonych, lint i build poprawne. Testy obejmują m.in. IHK Journey, formularze, Evidence Studio oraz nawigację ResourceLoop. Kod jest prywatny; publiczna aplikacja nie jest jeszcze udostępniona."
+    },
+    "usabilityTesting": {
+      "de": "EXP-01 ist vorbereitet: 5–7 freiwillige Teilnehmende als Ziel; Vergleich gleicher Aufgaben in Excel/Miro und ASPM AI. Messgrößen: Zeit, Aufgabenerfolg, Fehler, Toolwechsel und Nutzenbewertung. Reale Pilotmesswerte und Marktvalidierung liegen noch nicht vor.",
+      "en": "EXP-01 is prepared: target of 5–7 volunteers; matched tasks in Excel/Miro and ASPM AI. Metrics include time, task success, errors, tool switches and perceived value. Real pilot measurements and market validation are not yet available.",
+      "pl": "EXP-01 przygotowano dla 5–7 chętnych uczestników: porównanie tych samych zadań w Excel/Miro i ASPM AI. Metryki: czas, sukces zadania, błędy, zmiany narzędzi i ocena użyteczności. Brak rzeczywistych wyników pilotażu i walidacji rynkowej."
+    },
+    "mvp": {
+      "de": "Business Validation Roadmap 2027: Q1 Nutzerpilot, Q2 Nutzen und Wiederverwendung messen, Q3 Zahlungsbereitschaft und mögliche Team-/Bildungslizenzen prüfen, Q4 Go/No-Go zur weiteren Investition. Potenzielles SaaS-Abonnement ist eine Geschäftsmodell-Hypothese, kein bestehendes Umsatzmodell.",
+      "en": "Business Validation Roadmap 2027: Q1 user pilot, Q2 measure value and repeat use, Q3 test willingness to pay and possible team/education licences, Q4 go/no-go for investment. A SaaS subscription is a business model hypothesis, not existing revenue.",
+      "pl": "Business Validation Roadmap 2027: Q1 pilotaż, Q2 pomiar wartości i ponownego użycia, Q3 badanie gotowości do płacenia i licencji zespołowych/edukacyjnych, Q4 decyzja go/no-go. Abonament SaaS to hipoteza modelu biznesowego, nie istniejący przychód."
+    },
+    "successMetrics": {
+      "de": "Zielhypothesen: ≥30 % kürzere Bearbeitungszeit, ≥90 % korrekte Pflichtartefakte, ≥80 % Aufgabenerfolg ohne Hilfe und ≥4/5 Nutzenbewertung. Keine Ist-Werte, keine bestätigte Zahlungsbereitschaft, kein nachgewiesener Product-Market Fit.",
+      "en": "Target hypotheses: ≥30% less task time, ≥90% correct required artefacts, ≥80% unaided task success and ≥4/5 value rating. No measured outcomes, confirmed willingness to pay or demonstrated product-market fit.",
+      "pl": "Hipotezy celów: ≥30% krótszy czas pracy, ≥90% poprawnych artefaktów, ≥80% sukcesu bez pomocy i ≥4/5 oceny wartości. Brak wyników rzeczywistych, potwierdzonej gotowości do płacenia i product-market fit."
+    },
+    "learnings": {
+      "de": "Technische Qualität ist nicht gleich Nutzerwert. Deshalb wird der geprüfte Funktionskern stabil gehalten, bevor neue Funktionen oder Hostingkosten hinzukommen. Entscheidungen über Pilot, Preise und Skalierung folgen tatsächlicher Evidenz.",
+      "en": "Technical quality does not equal user value. The tested core is kept stable before adding features or hosting costs. Pilot, pricing and scaling decisions follow actual evidence.",
+      "pl": "Jakość techniczna nie oznacza wartości dla użytkownika. Przetestowany rdzeń pozostaje stabilny przed dodaniem funkcji i kosztów hostingu. Decyzje o pilotażu, cenie i skalowaniu opierają się na rzeczywistych dowodach."
+    },
+    "transparencyNote": {
+      "de": "Eigenständige Produktentwicklung 2026. Technische Abnahme des genannten Integrationsstands bestätigt; produktiver Zugang und organisatorischer Datenschutz nicht unabhängig verifiziert. Kein öffentlicher Pilot, keine nachgewiesenen Markterfolge und keine DSGVO-Zertifizierung behauptet. ResourceLoop AI ist ein separates IHK-Projekt.",
+      "en": "Independent product development, 2026. Technical checks confirmed for the specified integration snapshot; production access and organisational privacy approval are not independently verified. No public pilot, proven market success or GDPR certification claimed. ResourceLoop AI is a separate IHK project.",
+      "pl": "Niezależny projekt produktowy 2026. Potwierdzone testy techniczne wskazanej wersji integracyjnej; dostęp produkcyjny i organizacyjna ochrona danych nie zostały niezależnie zweryfikowane. Bez deklaracji publicznego pilotażu, sukcesu rynkowego lub certyfikacji RODO. ResourceLoop AI to osobny projekt IHK."
+    }
+  }
+},
   {
     id: 'environix',
     number: '01',

@@ -44,7 +44,10 @@ export const ECOMARGIN_PROBLEM = resolveAssetUrl('/assets/ecomargin_problem.svg'
 export const ECOMARGIN_FLOW = resolveAssetUrl('/assets/ecomargin_flow.svg');
 export const ECOMARGIN_PROTOTYPE = resolveAssetUrl('/assets/ecomargin_prototype.svg');
 
+export const PROJECT_ASPM_AI_IMAGE = resolveAssetUrl('/assets/aspm_ai_cover.svg');
+
 export const LOCKED_ASSETS = {
+  aspmAiCover: PROJECT_ASPM_AI_IMAGE,
   // Canonical Identifiers
   homeMainImage: HOME_MAIN_IMAGE,
   aboutImage: ABOUT_IMAGE,
