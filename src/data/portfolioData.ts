@@ -9,7 +9,7 @@ export const PROJECTS: ProjectData[] = [
   "number": "09",
   "name": "ASPM AI",
   "title": "ASPM AI — Powered by NACE",
-  "subtitle": "From Research to Decision · AI Product & Project Management",
+  "subtitle": "From Discovery to Impact · AI Product & Project Management",
   "description": {
     "de": "Eigenständig entwickeltes digitales Produkt für geführtes Projekt- und Produktmanagement: NACE analysiert den Projektstand und verbindet Research, Entscheidungen, Roadmaps und Ergebnisnachweise. Technisch geprüfter Release-Kandidat; Nutzerpilot und SaaS-Modell werden validiert.",
     "en": "An independently developed digital product for guided project and product management: NACE analyses project status and connects research, decisions, roadmaps and documented outcomes. Technically tested release candidate; user pilot and SaaS model await validation.",

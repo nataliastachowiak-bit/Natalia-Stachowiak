@@ -2,35 +2,46 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Language } from '../types';
-import { PROJECT_ASPM_AI_IMAGE } from '../data/assetRegistry';
+import { PROJECT_ASPM_AI_IMAGE, PROJECT_RESOURCELOOP_IMAGE } from '../data/assetRegistry';
 
 const copy = {
-  de: { eyebrow:'Eigenständiges digitales Produkt', title:'KI-gestütztes Projekt- & Produktmanagement', desc:'ASPM AI verbindet Research, Projektplanung, Priorisierung, Roadmaps und nachvollziehbare Ergebnisse. NACE analysiert den Projektstand und empfiehlt konkrete nächste Schritte.', stage:'Technischer Release-Kandidat · 04.12.2026', pilot:'Nutzerpilot und Marktvalidierung geplant', business:'SaaS-Geschäftsmodell als Hypothese', cta:'ASPM AI · eigene Fallstudie ansehen', tests:'Automatisierte Tests', browser:'Browserprüfungen', note:'Unabhängige Produktentwicklung – kein Teil des IHK-Projekts ResourceLoop AI. Noch keine öffentliche Live-App oder bestätigte Marktergebnisse.' },
-  en: { eyebrow:'Independent digital product', title:'AI-powered project & product management', desc:'ASPM AI connects research, planning, prioritisation, roadmaps and documented outcomes. NACE analyses project status and recommends next actions.', stage:'Technical release candidate · 4 December 2026', pilot:'User pilot and market validation planned', business:'Potential SaaS business model', cta:'ASPM AI · explore dedicated case study', tests:'Automated tests', browser:'Browser checks', note:'Independent product development, not part of the ResourceLoop AI IHK project. No public live app or confirmed market outcomes yet.' },
-  pl: { eyebrow:'Niezależny produkt cyfrowy', title:'Zarządzanie projektami i produktami z AI', desc:'ASPM AI łączy badania, planowanie, priorytetyzację, roadmapy i dokumentację wyników. NACE analizuje stan projektu i proponuje kolejne działania.', stage:'Techniczny kandydat do wydania · 4.12.2026', pilot:'Planowany pilotaż i walidacja rynkowa', business:'Potencjalny model biznesowy SaaS', cta:'ASPM AI · osobne studium przypadku', tests:'Testy automatyczne', browser:'Testy przeglądarkowe', note:'Niezależny produkt, nie jest częścią projektu IHK ResourceLoop AI. Brak publicznej aplikacji i potwierdzonych wyników rynkowych.' }
+  de: {
+    heading:'Meine aktuellen Produkte', intro:'Zwei eigenständige Produktentwicklungen mit unterschiedlichen Zielgruppen und Zielen.',
+    resource:{kind:'IHK-Abschlussprojekt · Industrial Innovation', subtitle:'Scan-to-Decision für zirkuläre Gebäudesanierung', description:'Technische, ökologische und wirtschaftliche Sanierungsoptionen nachvollziehbar vergleichen.', status:'Konzept & Demonstrator · Validierung offen', cta:'ResourceLoop AI · Fallstudie'},
+    aspm:{kind:'Eigenständiges digitales Produkt', subtitle:'From Discovery to Impact', description:'KI-gestütztes Projekt- und Produktmanagement mit NACE: von Discovery und Evidenz bis Roadmap und Validierung.', status:'Technischer Release-Kandidat · 81/81 Tests · 12/12 Browser · Nutzerpilot und SaaS-Modell geplant', cta:'ASPM AI · Fallstudie'}
+  },
+  en: {
+    heading:'My current products', intro:'Two independent product developments with different audiences and objectives.',
+    resource:{kind:'IHK project · Industrial Innovation', subtitle:'Scan-to-Decision for Circular Building Renovation', description:'Compare technical, environmental and economic renovation options with traceability.', status:'Concept & demonstrator · validation pending', cta:'ResourceLoop AI · case study'},
+    aspm:{kind:'Independent digital product', subtitle:'From Discovery to Impact', description:'AI-powered project and product management with NACE, connecting discovery and evidence to roadmaps and validation.', status:'Technical release candidate · 81/81 tests · 12/12 browser checks · pilot and SaaS model planned', cta:'ASPM AI · case study'}
+  },
+  pl: {
+    heading:'Moje aktualne produkty', intro:'Dwa niezależne produkty, różne grupy docelowe i cele.',
+    resource:{kind:'Projekt IHK · Industrial Innovation', subtitle:'Scan-to-Decision dla cyrkularnej renowacji budynków', description:'Przejrzyste porównanie technicznych, środowiskowych i ekonomicznych wariantów renowacji.', status:'Koncepcja i demonstrator · walidacja otwarta', cta:'ResourceLoop AI · studium przypadku'},
+    aspm:{kind:'Niezależny produkt cyfrowy', subtitle:'From Discovery to Impact', description:'Zarządzanie projektami i produktami z NACE: od discovery i dowodów po roadmapy i walidację.', status:'Techniczny kandydat do wydania · 81/81 testów · 12/12 testów przeglądarkowych · planowany pilotaż i model SaaS', cta:'ASPM AI · studium przypadku'}
+  }
 };
-
 export const AspmProductFeature: React.FC<{currentLang: Language}> = ({currentLang}) => {
   const t = copy[currentLang];
-  return <section id="aspm-ai" aria-labelledby="aspm-product-heading" className="scroll-mt-24 relative z-10 rounded-2xl border border-[#C7A35A]/50 bg-gradient-to-br from-[#101714] via-[#101412] to-[#063D2F]/40 p-5 sm:p-8 shadow-[0_12px_35px_rgba(0,0,0,0.35)]">
-    <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8">
-      <div className="lg:col-span-7 min-w-0 space-y-4">
-        <p className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#D6B15E]">{t.eyebrow}</p>
-        <div><h2 id="aspm-product-heading" className="font-serif text-3xl sm:text-4xl text-[#F4F1EA]">ASPM AI <span className="text-[#C7A35A]" aria-hidden="true">♦</span></h2><p className="mt-1 text-sm font-medium text-[#D6B15E]">Powered by NACE · From Research to Decision</p></div>
-        <h3 className="text-lg font-medium text-[#F4F1EA]">{t.title}</h3>
-        <p className="text-sm leading-relaxed text-[#D1D5DB]">{t.desc}</p>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-[#0F5C46]/60 bg-[#080A09]/75 p-3"><strong className="block text-2xl font-mono text-[#D6B15E]">81/81</strong><span className="text-xs text-[#D1D5DB]">{t.tests}</span></div>
-          <div className="rounded-xl border border-[#0F5C46]/60 bg-[#080A09]/75 p-3"><strong className="block text-2xl font-mono text-[#D6B15E]">12/12</strong><span className="text-xs text-[#D1D5DB]">{t.browser}</span></div>
+  const products = [
+    {id:'resourceloop-product-tile', title:'ResourceLoop AI', image:PROJECT_RESOURCELOOP_IMAGE, to:'/projects#resourceloop', ...t.resource},
+    {id:'aspm-ai', title:'ASPM AI ♦', image:PROJECT_ASPM_AI_IMAGE, to:'/projects/aspm-ai', ...t.aspm}
+  ];
+  return <section aria-labelledby="featured-products-heading" className="relative z-10 space-y-5">
+    <div><p className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#C7A35A]">Product Portfolio · Featured Products</p><h2 id="featured-products-heading" className="mt-2 font-serif text-2xl sm:text-3xl text-[#F4F1EA]">{t.heading}</h2><p className="mt-2 text-sm leading-relaxed text-[#A9AEA9]">{t.intro}</p></div>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+      {products.map(p=><article key={p.id} id={p.id} className="scroll-mt-24 min-w-0 flex flex-col rounded-2xl overflow-hidden border border-[#C7A35A]/40 bg-[#101412] shadow-[0_12px_35px_rgba(0,0,0,0.35)]">
+        <Link to={p.to} aria-label={p.cta} className="block bg-[#080A09] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">
+          <img src={p.image} alt={p.title + ' · Product Overview'} loading="lazy" className="block w-full aspect-[16/10] object-contain"/>
+        </Link>
+        <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+          <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#D6B15E]">{p.kind}</p>
+          <div><h3 className="font-serif text-2xl sm:text-3xl text-[#F4F1EA]">{p.title}</h3><p className="mt-1 text-sm font-medium text-[#D6B15E]">{p.subtitle}</p></div>
+          <p className="text-sm leading-relaxed text-[#D1D5DB]">{p.description}</p>
+          <p className="text-xs leading-relaxed text-[#A9AEA9]">{p.status}</p>
+          <Link to={p.to} className="mt-auto inline-flex min-h-[46px] items-center justify-between gap-2 rounded-lg border border-[#C7A35A]/35 bg-[#0F5C46]/50 px-4 py-3 text-xs font-semibold text-[#F4F1EA] hover:bg-[#148B78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">{p.cta}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true"/></Link>
         </div>
-        <p className="text-xs text-[#A9AEA9]">{t.stage}</p>
-        <div className="flex flex-wrap gap-2">{[t.pilot,t.business].map(item=><span key={item} className="rounded-lg border border-[#C7A35A]/30 px-3 py-1.5 text-xs text-[#EAD8B1]">{item}</span>)}</div>
-        <p className="text-xs leading-relaxed text-[#A9AEA9]">{t.note}</p>
-        <Link to="/projects/aspm-ai" className="inline-flex min-h-[46px] max-w-full items-center gap-2 rounded-full bg-[#0F5C46] px-5 py-3 text-xs font-semibold text-[#F4F1EA] hover:bg-[#148B78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">{t.cta}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true"/></Link>
-      </div>
-      <Link to="/projects/aspm-ai" aria-label={t.cta} className="lg:col-span-5 min-w-0 rounded-xl overflow-hidden border border-[#C7A35A]/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">
-        <img src={PROJECT_ASPM_AI_IMAGE} alt="ASPM AI — Powered by NACE · Product Overview" width="1200" height="760" loading="lazy" className="block w-full h-auto"/>
-      </Link>
+      </article>)}
     </div>
   </section>;
 };

@@ -115,9 +115,9 @@ check('Safari: Public homepage skips synchronous media localStorage reads', medi
 const homeFeature=fs.readFileSync(path.join(root,'src/pages/HomePage.tsx'),'utf8');
 const projectsFeature=fs.readFileSync(path.join(root,'src/pages/ProjectsPage.tsx'),'utf8');
 const aspmFeature=fs.readFileSync(path.join(root,'src/components/AspmProductFeature.tsx'),'utf8');
-check('ASPM AI has an independent section on both pages', [homeFeature,projectsFeature].every(s=>s.includes('<AspmProductFeature currentLang={currentLang} />')) && aspmFeature.includes('id="aspm-ai"') && aspmFeature.includes('to="/projects/aspm-ai"'));
+check('Both products have separate tiles and destinations on home and projects', [homeFeature,projectsFeature].every(s=>s.includes('<AspmProductFeature currentLang={currentLang} />')) && aspmFeature.includes("id:'aspm-ai'") && aspmFeature.includes("id:'resourceloop-product-tile'") && aspmFeature.includes("to:'/projects/aspm-ai'") && aspmFeature.includes("to:'/projects#resourceloop'") && aspmFeature.includes('md:grid-cols-2'));
 check('ASPM AI is not duplicated in the generic project grid', homeFeature.includes("const previewProjects = ['environix', 'circulartwin-ai', 'gain']") && projectsFeature.includes("p.id !== 'aspm-ai'"));
-check('ASPM AI is outside the ResourceLoop section', projectsFeature.indexOf('</section>',projectsFeature.indexOf('<section id="resourceloop"')) < projectsFeature.indexOf('<AspmProductFeature currentLang={currentLang} />'));
+check('ASPM AI tile is outside and before the ResourceLoop detail section', projectsFeature.indexOf('<AspmProductFeature currentLang={currentLang} />') < projectsFeature.indexOf('<section id="resourceloop"'));
 fs.mkdirSync('qa-artifacts', {recursive:true});
 fs.writeFileSync('qa-artifacts/static-audit.json', JSON.stringify({results,failures}, null, 2));
 console.log('\nRESULT: ' + (results.length - failures.length) + '/' + results.length + ' checks passed');

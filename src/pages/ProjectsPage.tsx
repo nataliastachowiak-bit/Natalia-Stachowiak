@@ -127,6 +127,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           </div>
         </div>
 
+        {/* Two equal, independent product tiles; ResourceLoop details follow separately. */}
+        <AspmProductFeature currentLang={currentLang} />
+
         {/* FEATURED CASE STUDY: ResourceLoop AI – Circular Renovation */}
         <section id="resourceloop" className="scroll-mt-24 relative z-10 rounded-2xl border border-[#C7A35A]/50 bg-gradient-to-b from-[#0F5C46]/20 via-[#101412] to-[#080A09] p-6 sm:p-8 shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -261,9 +264,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             <p className="text-xs text-[#A9AEA9]">{currentLang === 'de' ? 'Reihenfolge und Freigaben sind Planungshypothesen. Keine verbindlichen Termine, keine produktiven Integrationen, kein zweites Produkt.' : currentLang === 'pl' ? 'Kolejność i akceptacje są założeniami planistycznymi. Bez wiążących terminów, wdrożeń produkcyjnych i drugiego produktu.' : 'Sequence and approvals are planning hypotheses. No committed dates, production integrations or second product.'}</p>
           </div>
         </section>
-
-        {/* Independent product: separate section after the closed ResourceLoop section */}
-        <AspmProductFeature currentLang={currentLang} />
 
         <h2 className="relative z-10 font-serif text-2xl text-[#F4F1EA]">{currentLang === 'de' ? 'Weitere Projekte' : currentLang === 'pl' ? 'Pozostałe projekty' : 'Other projects'}</h2>
         {/* ============================================================ */}
