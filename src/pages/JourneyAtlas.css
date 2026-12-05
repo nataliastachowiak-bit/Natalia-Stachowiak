@@ -63,3 +63,20 @@
   .journey-waypoint:hover,.journey-waypoint:focus-visible {transform:none;}
   .journey-waypoint:hover .journey-waypoint-bottom svg {transform:none;}
 }
+
+/* Compact desktop atlas; preserve route and all six accessible stations. */
+@media (min-width:981px) {
+ .journey-atlas {padding:10px 20px 12px;}
+ .journey-atlas-top {padding-bottom:8px;margin-bottom:10px;}
+ .journey-atlas-description {margin-top:3px;line-height:1.35;}
+ .journey-map-grid {row-gap:42px;column-gap:18px;}
+ .journey-map-route {top:calc(50% - 21px);height:42px;}
+ .journey-waypoint {min-height:140px;padding:10px 14px;}
+ .journey-waypoint-marker,.journey-waypoint-icon {width:26px;height:26px;}
+ .journey-waypoint-action {margin-top:5px;}
+ .journey-waypoint-heading {font-size:clamp(17px,1.4vw,20px);margin-top:3px;}
+ .journey-waypoint-subtitle {margin-top:3px;}
+ .journey-waypoint-strength {font-size:11px;line-height:1.3;}
+ .journey-waypoint-bottom {padding-top:5px;}
+ .journey-atlas-footer {margin-top:8px;}
+}
