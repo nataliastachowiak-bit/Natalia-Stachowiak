@@ -96,16 +96,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-6 sm:py-9 space-y-12 sm:space-y-16">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-5 space-y-6 sm:space-y-8">
         {/* Subtle Ambient Background Accents */}
         <div className="pointer-events-none absolute top-20 left-1/4 -translate-x-1/2 h-96 w-96 rounded-full bg-[#0F5C46]/15 blur-[160px]" />
         <div className="pointer-events-none absolute top-40 right-1/4 h-96 w-96 rounded-full bg-[#C7A35A]/10 blur-[160px]" />
 
         {/* 1. HERO SECTION: Image Left, Messaging Right */}
-        <section className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center rounded-3xl border border-[#C7A35A]/15 bg-gradient-to-br from-[#101714] via-[#080A09] to-[#063D2F]/20 p-5 sm:p-8 lg:p-10">
+        <section className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center rounded-3xl border border-[#C7A35A]/15 bg-gradient-to-br from-[#101714] via-[#080A09] to-[#063D2F]/20 p-4 sm:p-5 lg:p-6">
           {/* Left Column: Original Portrait */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end lg:order-2">
-            <div className="relative group max-w-[240px] sm:max-w-[300px] lg:max-w-[400px] w-full">
+            <div className="relative group max-w-[240px] sm:max-w-[300px] lg:max-w-[300px] w-full">
               {/* Elegant Frame with subtle gold accent */}
               <div
                 className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#C7A35A]/40 bg-[#101412] shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
@@ -305,7 +305,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </section>
 
         {/* 2. SELECTED WORK PREVIEW */}
-        <section className="relative z-10 border-t border-[#C7A35A]/15 pt-12">
+        <section className="relative z-10 border-t border-[#C7A35A]/15 pt-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
