@@ -369,7 +369,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-[#080A09] text-[#F4F1EA] selection:bg-[#0F5C46] selection:text-[#C7A35A] pb-20">
+      <div className="min-h-screen bg-[#080A09] text-[#F4F1EA] selection:bg-[#0F5C46] selection:text-[#C7A35A] pb-6">
         
         {/* ================================================================ */}
         {/* 1. HERO / INTRODUCTION                                           */}
@@ -486,7 +486,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
         {/* ================================================================ */}
         {/* 3. PROBLEM / CHALLENGE                                            */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <div>
               <span className="font-mono text-xs font-bold text-[#C7A35A] block mb-2">{content.challenge.tag}</span>
@@ -520,7 +520,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
         {/* ================================================================ */}
         {/* 4. PRODUCT CONCEPT & HYPOTHESIS                                  */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <span className="font-mono text-xs font-bold text-[#C7A35A] block">{content.hypothesis.tag}</span>
             
@@ -549,7 +549,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
         {/* 5. IMAGE 2 — PRODUCT / FUNCTION ARCHITECTURE (8 MODULES)          */}
         {/* Uncropped, full width, height: auto, object-fit: contain         */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-5">
             
             <div className="max-w-4xl mx-auto text-center space-y-1.5">
@@ -608,7 +608,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
         {/* ================================================================ */}
         {/* 6. PRODUCT INTELLIGENCE / AI & DECISION LOGIC                    */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <div>
               <span className="font-mono text-xs font-bold text-[#C7A35A] block mb-2">{content.intelligence.tag}</span>
@@ -635,7 +635,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
         {/* ================================================================ */}
         {/* 7. BUSINESS & ENVIRONMENTAL VALUE                                */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <div>
               <span className="font-mono text-xs font-bold text-[#C7A35A] block mb-2">{content.value.tag}</span>
@@ -661,7 +661,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
         {/* ================================================================ */}
         {/* 8. IMAGE 3 — CIRCULAR VALUE / APPLICATION IN LIFECYCLE           */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-5">
             
             <div className="max-w-4xl mx-auto text-center space-y-1.5">
@@ -720,7 +720,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
         {/* ================================================================ */}
         {/* 9. PRODUCT MANAGEMENT LEARNINGS & METHODS                        */}
         {/* ================================================================ */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-10 sm:py-14 border-t border-[#C7A35A]/15">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15">
           <div className="space-y-6">
             <span className="font-mono text-xs font-bold text-[#C7A35A] block">{content.learnings.tag}</span>
 
