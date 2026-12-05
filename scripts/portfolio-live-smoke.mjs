@@ -5,9 +5,9 @@ const root='https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/';
 await fs.mkdir('qa-portfolio',{recursive:true});
 const results=[];
 const routes=['','about','journey','projects','projects/aspm-ai','certificates','contact','book','privacy','projects/circulartwin-ai','projects/ai-building-concept','projects/ecomargin-ai'];
-for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',chromium,390],['webkit',webkit,320]]){
+for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',chromium,1366],['chromium',chromium,390],['webkit',webkit,320]]){
  const browser=await browserType.launch({headless:true});
- const ctx=await browser.newContext({viewport:{width,height:900},locale:'de-DE'});
+ const ctx=await browser.newContext({viewport:{width,height:width===1366?768:900},locale:'de-DE'});
  const page=await ctx.newPage();
  for(const route of routes){
   const name=engine+'-'+width+'-'+(route.replaceAll('/','-')||'home');
@@ -22,7 +22,18 @@ for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',
    assert.deepEqual(info.broken,[],'broken visible images');
    assert.deepEqual(errors,[],'JavaScript errors');
    assert.ok(info.title&&info.description,'missing SEO title/description');
-   if(!route){const img=page.locator('#aspm-ai img').first();await img.waitFor();assert.ok((await img.getAttribute('src')).includes('13_28_08.webp'),'new ASPM artwork not referenced');await page.locator('#how-i-work-heading').waitFor();}
+   if(!route){
+    await page.locator('a[href$="/projects/aspm-ai"]').filter({hasText:'ASPM AI'}).first().waitFor();
+    await page.locator('a[href$="/projects#resourceloop"]').filter({hasText:'ResourceLoop AI'}).first().waitFor();
+    const details=page.locator('details').filter({has:page.locator('#how-i-work-heading')});
+    assert.equal(await details.getAttribute('open'),null,'methodology should be collapsed initially');
+    await details.locator('summary').click();await page.locator('#how-i-work-heading').waitFor();
+    await details.locator('summary').click();
+   }
+   if(route==='projects'){const img=page.locator('#aspm-ai img').first();await img.waitFor();assert.ok((await img.getAttribute('src')).includes('13_28_08.webp'),'new ASPM artwork not referenced');}
+   if(route==='book'){const cover=page.locator('img[alt*="Original Buchcover"]');await cover.waitFor();assert.ok(await cover.evaluate(i=>i.complete&&i.naturalWidth>0),'book cover failed');const qr=page.locator('img[alt*="QR-Code"]');await qr.waitFor();assert.ok(await qr.evaluate(i=>i.complete&&i.naturalWidth>0),'book QR failed');assert.ok(await page.locator('a[href="https://www.instagram.com/frau_en_power2026/"]').count(),'Instagram link missing');}
+   const geometry=await page.evaluate(()=>({viewportHeight:innerHeight,pageHeight:document.documentElement.scrollHeight,verticalOverflow:Math.max(0,document.documentElement.scrollHeight-innerHeight)}));
+   Object.assign(info,geometry);console.log('HEIGHT | '+name+' | '+JSON.stringify(geometry));
    if(route==='certificates'&&width<=480){assert.equal(await page.locator('.edition-shelf-albums').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1,'mobile records not stacked');}
    if(route==='journey'){await page.locator('.journey-waypoint').first().click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});}
    if(route==='contact'){assert.ok(await page.locator('a[href^="mailto:"]').count());assert.ok(await page.locator('a[href^="tel:"]').count());}
