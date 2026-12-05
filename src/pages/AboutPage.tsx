@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, Brain, Lightbulb, Compass } from 'lucide-react';
 import { Language, MediaAssets } from '../types';
 import { LOCKED_ASSETS, ABOUT_IMAGE } from '../data/assetRegistry';
 import { PageTransition } from '../components/PageTransition';
@@ -42,7 +42,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <BackToPortfolio currentLang={currentLang} />
         </div>
 
-        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start rounded-3xl border border-[#C7A35A]/15 bg-gradient-to-br from-[#101714] via-[#080A09] to-[#063D2F]/20 p-4 sm:p-6 lg:p-8">
+        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start rounded-3xl bg-gradient-to-br from-[#101714]/60 via-transparent to-[#063D2F]/15 p-4 sm:p-6 lg:p-8">
           
           {/* LEFT SIDE: Exact Photograph (Untouched, Clean Editorial Frame) */}
           <div className="lg:col-span-5 flex flex-col items-center gap-4 lg:items-start">
@@ -114,33 +114,31 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C7A35A]" />
                 <span className="font-sans text-[11px] font-semibold tracking-[0.25em] text-[#C7A35A] uppercase">
-                  {currentLang === 'de' ? 'ÜBER MICH' : currentLang === 'pl' ? 'O MNIE' : 'ABOUT ME'}
+                  THE MIND BEHIND THE PRODUCTS
                 </span>
               </div>
 
               {/* Large Editorial Headline */}
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#F4F1EA] leading-[1.15]">
-                Different experiences. <br />
-                <span className="italic text-[#C7A35A]">One direction.</span>
+                Curiosity drives me. <br />
+                <span className="italic text-[#C7A35A]">Impact inspires me.</span>
               </h1>
             </div>
 
-            <div className="space-y-3">
-              <p className="text-sm sm:text-base leading-relaxed text-[#F4F1EA]/90">{currentLang === 'de' ? 'Ich verbinde Wissenschaft, Unternehmertum und industrielle Erfahrung mit Produktmanagement, digitaler Transformation und KI.' : currentLang === 'pl' ? 'Łączę naukę, przedsiębiorczość i doświadczenie przemysłowe z zarządzaniem produktami, transformacją cyfrową i AI.' : 'I connect science, entrepreneurship and industrial experience with product management, digital transformation and AI.'}</p>
-              <p className="text-sm font-medium leading-relaxed text-[#D6B15E]">{currentLang === 'de' ? 'Mein Fokus: intelligente technische und digitale Produkte, effiziente Prozesse und nachhaltiger wirtschaftlicher Mehrwert.' : currentLang === 'pl' ? 'Mój cel: inteligentne produkty techniczne i cyfrowe, efektywne procesy i trwała wartość biznesowa.' : 'My focus: intelligent technical and digital products, efficient processes and sustainable business value.'}</p>
-              <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-4">
+              <p className="text-sm sm:text-base leading-relaxed text-[#F4F1EA]/90">{currentLang === 'de' ? 'Mich begeistert es, Zusammenhänge zu erkennen, Bestehendes zu hinterfragen und aus komplexen Herausforderungen neue Möglichkeiten zu entwickeln.' : currentLang === 'pl' ? 'Fascynuje mnie odkrywanie powiązań, kwestionowanie utartych schematów i dostrzeganie nowych możliwości w złożonych wyzwaniach.' : 'I love discovering connections, questioning assumptions and finding new possibilities in complex challenges.'}</p>
+              <p className="text-sm sm:text-base leading-relaxed text-[#B9C4BD]">{currentLang === 'de' ? 'Ich denke analytisch, handle unternehmerisch und verbinde Kreativität mit Struktur. Technologie ist für mich kein Selbstzweck, sondern ein Werkzeug für sinnvolle Veränderung.' : currentLang === 'pl' ? 'Myślę analitycznie, działam przedsiębiorczo i łączę kreatywność ze strukturą. Technologia jest dla mnie narzędziem sensownej zmiany, a nie celem samym w sobie.' : 'I think analytically, act with an entrepreneurial mindset and connect creativity with structure. Technology is not an end in itself, but a tool for meaningful change.'}</p>
+              <div className="grid grid-cols-3 gap-2 border-y border-[#C7A35A]/25 py-4">
                 {[
-                  {n:'01',title:currentLang === 'de' ? 'M.Sc. Chemie' : currentLang === 'pl' ? 'Mgr chemii' : 'M.Sc. Chemistry',sub:'Scientific & Analytical Thinking'},
-                  {n:'02',title:currentLang === 'de' ? '12 Jahre Unternehmertum' : currentLang === 'pl' ? '12 lat przedsiębiorczości' : '12 years entrepreneurship',sub:'Leadership & Business Value'},
-                  {n:'03',title:currentLang === 'de' ? 'Prozessoptimierung' : currentLang === 'pl' ? 'Optymalizacja procesów' : 'Process Optimization',sub:'BPM · Digital Transformation'},
-                  {n:'04',title:'Product & AI Innovation',sub:'Discovery · Strategy · Agile'}
-                ].map(item => <article key={item.n} className="min-w-0 rounded-xl border border-[#C7A35A]/25 bg-[#101714] p-3 transition-colors hover:border-[#C7A35A]/70">
-                  <span className="text-[10px] font-mono text-[#C7A35A]">{item.n}</span>
-                  <h2 className="text-sm font-semibold text-[#F4F1EA]">{item.title}</h2>
-                  <p className="mt-1 text-[11px] leading-snug text-[#B9C4BD]">{item.sub}</p>
-                </article>)}
+                  {icon:Brain,title:'Think deeper.',sub:currentLang === 'de' ? 'Verstehen' : currentLang === 'pl' ? 'Zrozumieć' : 'Understand'},
+                  {icon:Lightbulb,title:'Think different.',sub:currentLang === 'de' ? 'Hinterfragen' : currentLang === 'pl' ? 'Kwestionować' : 'Question'},
+                  {icon:Compass,title:'Create value.',sub:currentLang === 'de' ? 'Gestalten' : currentLang === 'pl' ? 'Tworzyć' : 'Create'}
+                ].map(({icon:Icon,title,sub}) => <div key={title} className="min-w-0 flex flex-col items-center text-center gap-2">
+                  <Icon className="h-6 w-6 text-[#C7A35A]" aria-hidden="true"/>
+                  <h2 className="font-serif text-base sm:text-xl leading-tight text-[#F4F1EA]">{title}</h2>
+                  <span className="text-[11px] text-[#B9C4BD]">{sub}</span>
+                </div>)}
               </div>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#C7A35A]"><Link to="/certificates" className="hover:underline">PSPO I · PSM I ↗</Link><span>Sustainability · Circular Economy</span></div>
             </div>
 
             {/* Clean Accordion for Additional Personal Biography */}
