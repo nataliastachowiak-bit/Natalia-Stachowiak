@@ -8,17 +8,17 @@ const copy = {
   de: {
     heading:'Meine aktuellen Produkte', intro:'Zwei eigenständige Produktentwicklungen mit unterschiedlichen Zielgruppen und Zielen.',
     resource:{kind:'IHK-Abschlussprojekt · Industrial Innovation', subtitle:'Scan-to-Decision für zirkuläre Gebäudesanierung', description:'Technische, ökologische und wirtschaftliche Sanierungsoptionen nachvollziehbar vergleichen.', status:'Konzept & Demonstrator · Validierung offen', cta:'ResourceLoop AI · Fallstudie'},
-    aspm:{kind:'Eigenständiges digitales Produkt', subtitle:'From Discovery to Impact', description:'KI-gestütztes Projekt- und Produktmanagement mit NACE: von Discovery und Evidenz bis Roadmap und Validierung.', status:'Technischer Release-Kandidat · 81/81 Tests · 12/12 Browser · Nutzerpilot und SaaS-Modell geplant', cta:'ASPM AI · Fallstudie'}
+    aspm:{kind:'Eigenständiges digitales Produkt', subtitle:'From Discovery to Impact', description:'KI-gestütztes Projekt- und Produktmanagement mit NACE: von Discovery und Evidenz bis Roadmap und Validierung.', status:'Technischer Release-Kandidat · 82/82 Tests · 13/13 Browser · Nutzerpilot und SaaS-Modell geplant', cta:'ASPM AI · Fallstudie'}
   },
   en: {
     heading:'My current products', intro:'Two independent product developments with different audiences and objectives.',
     resource:{kind:'IHK project · Industrial Innovation', subtitle:'Scan-to-Decision for Circular Building Renovation', description:'Compare technical, environmental and economic renovation options with traceability.', status:'Concept & demonstrator · validation pending', cta:'ResourceLoop AI · case study'},
-    aspm:{kind:'Independent digital product', subtitle:'From Discovery to Impact', description:'AI-powered project and product management with NACE, connecting discovery and evidence to roadmaps and validation.', status:'Technical release candidate · 81/81 tests · 12/12 browser checks · pilot and SaaS model planned', cta:'ASPM AI · case study'}
+    aspm:{kind:'Independent digital product', subtitle:'From Discovery to Impact', description:'AI-powered project and product management with NACE, connecting discovery and evidence to roadmaps and validation.', status:'Technical release candidate · 82/82 tests · 13/13 browser checks · pilot and SaaS model planned', cta:'ASPM AI · case study'}
   },
   pl: {
     heading:'Moje aktualne produkty', intro:'Dwa niezależne produkty, różne grupy docelowe i cele.',
     resource:{kind:'Projekt IHK · Industrial Innovation', subtitle:'Scan-to-Decision dla cyrkularnej renowacji budynków', description:'Przejrzyste porównanie technicznych, środowiskowych i ekonomicznych wariantów renowacji.', status:'Koncepcja i demonstrator · walidacja otwarta', cta:'ResourceLoop AI · studium przypadku'},
-    aspm:{kind:'Niezależny produkt cyfrowy', subtitle:'From Discovery to Impact', description:'Zarządzanie projektami i produktami z NACE: od discovery i dowodów po roadmapy i walidację.', status:'Techniczny kandydat do wydania · 81/81 testów · 12/12 testów przeglądarkowych · planowany pilotaż i model SaaS', cta:'ASPM AI · studium przypadku'}
+    aspm:{kind:'Niezależny produkt cyfrowy', subtitle:'From Discovery to Impact', description:'Zarządzanie projektami i produktami z NACE: od discovery i dowodów po roadmapy i walidację.', status:'Techniczny kandydat do wydania · 82/82 testów · 13/13 testów przeglądarkowych · planowany pilotaż i model SaaS', cta:'ASPM AI · studium przypadku'}
   }
 };
 export const AspmProductFeature: React.FC<{currentLang: Language}> = ({currentLang}) => {
@@ -40,6 +40,7 @@ export const AspmProductFeature: React.FC<{currentLang: Language}> = ({currentLa
           <p className="text-sm leading-relaxed text-[#D1D5DB]">{p.description}</p>
           <p className="text-xs leading-relaxed text-[#A9AEA9]">{p.status}</p>
           <Link to={p.to} className="mt-auto inline-flex min-h-[46px] items-center justify-between gap-2 rounded-lg border border-[#C7A35A]/35 bg-[#0F5C46]/50 px-4 py-3 text-xs font-semibold text-[#F4F1EA] hover:bg-[#148B78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">{p.cta}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true"/></Link>
+          {p.id==='aspm-ai' && <a href={import.meta.env.BASE_URL+'aspm-ai-demo/'} className="inline-flex min-h-[46px] items-center justify-between rounded-lg bg-[#C6A45A] px-4 py-3 text-xs font-bold text-[#101714]">{currentLang==='de'?'Interaktive Demo starten (DE)':currentLang==='pl'?'Uruchom interaktywne demo (DE)':'Launch interactive demo (DE)'}<ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>}
         </div>
       </article>)}
     </div>

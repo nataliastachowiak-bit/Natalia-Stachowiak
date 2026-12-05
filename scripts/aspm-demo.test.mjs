@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {examples,rank,score,report} from '../public/aspm-ai-demo/model.mjs';
+test('synthetic ranking and export',()=>{assert.equal(score(examples[0]),10);const ids=rank(examples).slice(0,3).map(x=>x.id);assert.deepEqual(ids,['P1','P2','P3']);const r=report(examples,ids,'Demo');assert.equal(r.roadmap.length,3);assert.equal(r.deferred.length,2);assert.equal(r.validation.results,null);assert.equal(r.type,'synthetic_demo')});
+test('changed assumptions alter ranking',()=>{const a=examples.map(x=>({...x}));Object.assign(a[4],{impact:5,confidence:5,effort:1});assert.equal(rank(a)[0].id,'P5');assert.equal(examples[4].impact,3)});
