@@ -28,8 +28,8 @@ export const ProjectHero: React.FC<ProjectHeroProps> = ({
 }) => {
   const fallbackImg = getLockedAsset(project.mediaKey);
   const currentImg = mediaAssets[project.mediaKey as keyof MediaAssets] || fallbackImg;
-  const projectUrl = getProjectUrl(project.id, mediaAssets, project);
-  const actionLabel = getProjectActionLabel(project.id, currentLang);
+  const projectUrl = project.id === 'aspm-ai' ? import.meta.env.BASE_URL + 'aspm-ai-demo/' : getProjectUrl(project.id, mediaAssets, project);
+  const actionLabel = project.id === 'aspm-ai' ? (currentLang === 'de' ? 'Interaktive Demo starten (DE)' : currentLang === 'pl' ? 'Uruchom interaktywne demo (DE)' : 'Launch interactive demo (DE)') : getProjectActionLabel(project.id, currentLang);
   const badgeText = project.projectTypeBadge?.[currentLang] || project.projectTypeBadge?.de;
 
   return (
@@ -96,7 +96,7 @@ export const ProjectHero: React.FC<ProjectHeroProps> = ({
                 : (currentLang === 'de' ? 'Interaktiver Zugang & Live-App:' : currentLang === 'pl' ? 'Interaktywny dostęp i aplikacja na żywo:' : 'Interactive Access & Live App:')}
             </span>
             <p className="text-xs text-[#A9AEA9] mt-0.5">
-              {project.id === 'aspm-ai' ? (currentLang === 'de' ? 'Technisch geprüfter Release-Kandidat; kein öffentlicher App-Zugang. Nutzerpilot und Marktvalidierung geplant.' : currentLang === 'pl' ? 'Technicznie przetestowana wersja; brak publicznego dostępu. Planowany pilotaż i walidacja.' : 'Technically tested release candidate; no public app access. User pilot and market validation planned.') : project.pdfUrl ? (
+              {project.id === 'aspm-ai' ? (currentLang === 'de' ? 'Interaktive InnoSoft-Fallstudie mit fiktiven Finanzproduktdaten. Ohne Anmeldung. Vollprodukt bleibt privat.' : currentLang === 'pl' ? 'Interaktywne studium przypadku InnoSoft z fikcyjnymi danymi. Bez logowania. Pełny produkt pozostaje prywatny.' : 'Interactive InnoSoft case study using fictional financial product data. No sign-in. Full product remains private.') : project.pdfUrl ? (
                 <>
                   {currentLang === 'de'
                     ? 'Vollständiger IHK-Projektbericht hinterlegt: '

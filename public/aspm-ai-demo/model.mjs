@@ -1,11 +1,11 @@
-export const goals=['Einarbeitungszeit senken','Medienbrüche reduzieren','Projekttransparenz erhöhen'];
-export const examples=[
-{id:'P1',title:'Geführtes Onboarding',problem:'Zu viele Einführungsschritte',impact:5,confidence:4,effort:2},
-{id:'P2',title:'CSV-Import mit Prüfung',problem:'Doppelte Datenerfassung',impact:5,confidence:4,effort:3},
-{id:'P3',title:'Status-Dashboard',problem:'Fehlender Überblick',impact:4,confidence:3,effort:2},
-{id:'P4',title:'Individuelle Design-Themes',problem:'Zusätzliche Gestaltung',impact:2,confidence:2,effort:3},
-{id:'P5',title:'SSO-Integration',problem:'Späterer Enterprise-Bedarf',impact:3,confidence:2,effort:5}];
-export const score=x=>x.impact*x.confidence/x.effort;
+// Condensed fictional educational scenario; planning inputs from InnoSoft master, 02.12.2026.
+export const vision='Zentraler Ort für das tägliche Management privater Finanzen in Deutschland.';
+export const goals=['Kundennutzen und Bindung verbessern','Bankpartnerschaften und Wachstum stärken','Vertrauen und Skalierbarkeit sichern'];
+export const levels=[1,2,3,5,8,13];
+export const examples=[["RM-06","Sicherheit und Datenschutz","Audit und Vertrauen; Pflicht-Gate",8,13,13,8,"NOW"],["RM-13","Ausgabenkategorisierung","Fehlerhafte und fehlende Kategorien",13,8,8,3,"NOW"],["RM-02","Integration Großbank A","Zeitkritisches Partnerfenster",13,13,5,13,"NOW"],["RM-10","Erweiterte Reporting-Funktionen","Kündigungsfeedback; UI validieren",8,5,5,8,"NEXT"],["RM-08","Softwarearchitektur","Skalierungsrisiko",8,8,13,8,"NOW"],["RM-01","Budgetierungstool","Unzufriedenheit mit Kernfunktion",8,5,3,5,"NOW"],["RM-11","Multi-Plattform-Kompatibilität","Android und QA-Gate",8,8,8,5,"NOW"],["RM-03","Integration Bank B","Partnerfenster und Kapazität",8,8,3,13,"NOW"],["RM-05","Integration Bank D","Standardisierte Integration",5,5,5,5,"NEXT"],["RM-07","Marketingkampagne","CMS und QA vor Kampagne",5,3,2,3,"NEXT"],["RM-09","Coinbase-Integration","Begrenzter MVP nach Datenfreigabe",5,3,3,3,"LATER"],["RM-12","Finanzratgeber-Funktionen","Lizenz- und Haftungsfragen offen",5,3,2,8,null],["RM-14","Steuerberatungsservices","Nachfrage und Wirtschaftlichkeit offen",3,2,1,8,null],["RM-04","Integration Bank C","Sonder-API ohne Wiederverwendung",3,2,1,13,null]].map(([id,title,problem,bv,tc,rr,size,horizon])=>({id,title,problem,bv,tc,rr,size,horizon}));
+export const defaultSelected=examples.filter(x=>x.horizon).map(x=>x.id);
+export const score=x=>(x.bv+x.tc+x.rr)/x.size;
 export const rank=a=>[...a].sort((x,y)=>score(y)-score(x)||x.id.localeCompare(y.id));
 export const split=(a,s)=>({yes:rank(a).filter(x=>s.includes(x.id)),no:rank(a).filter(x=>!s.includes(x.id))});
-export function report(items,selected,goal){const {yes,no}=split(items,selected);return {type:'synthetic_demo',case:'InnoSoft Solutions – vereinfachtes fiktives Beispiel',goal,method:'Impact × Confidence / Effort, je 1–5, subjektive Annahmen',roadmap:yes.map((x,i)=>({...x,horizon:['Now','Next','Later'][i],score:score(x)})),deferred:no.map(x=>({...x,reason:'Nicht ausgewählt; fachliche Begründung offen'})),validation:{status:'not_tested',results:null}}}
+export const horizon=x=>x.horizon||'LATER';
+export function report(items,selected,goal){const {yes,no}=split(items,selected);return {type:'synthetic_demo',case:'InnoSoft Solutions – digitales Finanzprodukt',vision,goal,scenario:{activeUsers:285000,premiumUsers:15000},source:'InnoSoft Master, 02.12.2026; didaktisch gekürzt',method:'WSJF = (Business Value + Time Criticality + Risk Reduction/OE) / relative Job Size; PM-/KI-Planungsannahmen',roadmap:yes.map(x=>({...x,horizon:horizon(x),score:score(x),status:'conditional'})),deferred:no.map(x=>({...x,reason:x.horizon?'In Demo zurückgestellt':x.problem})),validation:{status:'not_tested',results:null}}}
