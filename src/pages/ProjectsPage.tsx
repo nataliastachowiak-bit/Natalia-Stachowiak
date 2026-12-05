@@ -93,7 +93,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8 sm:py-12 space-y-10 sm:space-y-12">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-5 space-y-5 sm:space-y-6">
         {/* Subtle Ambient Background Accent */}
         <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-[#0F5C46]/15 blur-[160px]" />
 
