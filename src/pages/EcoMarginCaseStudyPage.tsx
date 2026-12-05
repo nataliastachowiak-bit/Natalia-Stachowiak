@@ -936,7 +936,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 01 — THE CHALLENGE                                                        */}
         {/* Small losses. Big impact. Fragmented data silos. DATA ≠ DECISION          */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">02 · {currentLang==='de'?"Problem":currentLang==='pl'?"Problem":"Challenge"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-3">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.challengeTag}
@@ -1000,13 +1000,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               {content.challengeHighlightDesc}
             </p>
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 02 — CORE PRODUCT QUESTION                                                */}
         {/* Strong breakout visual separator                                          */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">03 · {currentLang==='de'?"Daten & Entscheidungen":currentLang==='pl'?"Dane i decyzje":"Data & decisions"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6">
           <div className="rounded-3xl border-2 border-[#10B981]/40 bg-[#0A110D] p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
             <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-40 w-80 rounded-full bg-[#10B981]/15 blur-[80px]" />
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#10B981] uppercase block mb-3">
@@ -1016,13 +1016,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               {content.questionQuote}
             </blockquote>
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 03 — PRODUCT DISCOVERY & USER RESEARCH                                    */}
         {/* Discovery process + Research focus                                        */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-10">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">04 · {currentLang==='de'?"Discovery":currentLang==='pl'?"Discovery":"Discovery"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-10">
           <div className="space-y-3">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.discoveryTag}
@@ -1105,13 +1105,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               </div>
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 04 — THE INSIGHT                                                          */}
         {/* Evidence -> Insight -> Product Decision                                   */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">05 · {currentLang==='de'?"Erkenntnisse":currentLang==='pl'?"Wnioski":"Insights"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.insightTag}
@@ -1156,13 +1156,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               </div>
             ))}
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 05 — PRODUCT OPPORTUNITY                                                  */}
         {/* Not another dashboard. A decision system.                                 */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-6">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">06 · {currentLang==='de'?"Opportunity":currentLang==='pl'?"Szansa":"Opportunity"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-6">
           <div className="space-y-3">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.opportunityTag}
@@ -1190,13 +1190,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               ))}
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 06 — HOW ECOMARGIN WORKS (MAIN VISUAL)                                     */}
         {/* Detect -> Understand -> Simulate -> Experiment -> Measure -> Learn         */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-10">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">07 · {currentLang==='de'?"Workflow":currentLang==='pl'?"Proces":"Workflow"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-10">
           <div className="space-y-2 text-center max-w-3xl mx-auto">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#10B981] uppercase block">
               {content.workflowTag}
@@ -1305,13 +1305,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               <span>{content.expandVisual}</span>
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 07 — EXAMPLE DECISION (ILLUSTRATIVE SCENARIO)                             */}
         {/* Clearly labeled as illustrative, not validated business claim             */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">08 · {currentLang==='de'?"Anwendungsbeispiel":currentLang==='pl'?"Przykład":"Example"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase">
@@ -1348,13 +1348,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               ))}
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 08 — BUSINESS + RESOURCE VALUE                                            */}
         {/* One decision. Two perspectives.                                           */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">09 · {currentLang==='de'?"Nutzen":currentLang==='pl'?"Wartość":"Value"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2 text-center max-w-3xl mx-auto">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.valueTag}
@@ -1404,13 +1404,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               </ul>
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 09 — RESPONSIBLE AI                                                       */}
         {/* AI should support decisions — not pretend certainty.                      */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">10 · {currentLang==='de'?"Verantwortungsvolle KI":currentLang==='pl'?"Odpowiedzialna AI":"Responsible AI"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#10B981] uppercase block">
               {content.responsibleTag}
@@ -1438,13 +1438,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               </div>
             ))}
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 10 — MY ROLE                                                              */}
         {/* Editorial layout of Product Management responsibilities                   */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">11 · {currentLang==='de'?"Meine Rolle":currentLang==='pl'?"Moja rola":"My role"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.roleTag}
@@ -1468,13 +1468,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               ))}
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 11 — WHAT MAKES THIS PROJECT PERSONAL                                     */}
         {/* Science + Environmental Expertise + Product Management = EcoMargin AI     */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">12 · {currentLang==='de'?"Persönlicher Hintergrund":currentLang==='pl'?"Doświadczenie":"Personal background"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2 text-center max-w-3xl mx-auto">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.personalTag}
@@ -1541,13 +1541,13 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               </span>
             </div>
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* 12 — NEXT VALIDATION                                                      */}
         {/* Honest, mature Product Management validation questions                    */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
+        <details className="group mx-auto w-[calc(100%-2rem)] max-w-6xl rounded-xl border border-[#C7A35A]/25 bg-[#101412] my-3"><summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]"><span className="ml-2">13 · {currentLang==='de'?"Validierung & nächste Schritte":currentLang==='pl'?"Walidacja i kolejne kroki":"Validation & next steps"}</span></summary><section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.nextTag}
@@ -1571,7 +1571,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
               </div>
             ))}
           </div>
-        </section>
+        </section></details>
 
         {/* ========================================================================= */}
         {/* FINAL STATEMENT & NAVIGATION                                              */}
