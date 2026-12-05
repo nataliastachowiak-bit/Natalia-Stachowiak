@@ -33,7 +33,7 @@ export const ProjectHero: React.FC<ProjectHeroProps> = ({
   const badgeText = project.projectTypeBadge?.[currentLang] || project.projectTypeBadge?.de;
 
   return (
-    <div className="relative border-b border-[#C7A35A]/15 bg-[#080A09] pt-8 pb-12 sm:pb-16">
+    <div className="relative border-b border-[#C7A35A]/15 bg-[#080A09] pt-4 pb-5 sm:pb-6">
       {/* Background Ambient Glow */}
       <div className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 h-80 w-[600px] rounded-full bg-[#0F5C46]/15 blur-[140px]" />
 
