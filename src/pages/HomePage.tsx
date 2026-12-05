@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Upload, Download } from 'lucide-react';
+import { ArrowRight, Upload, Download, Layers, Workflow, Sparkles } from 'lucide-react';
 import { Language, MediaAssets, ProjectData } from '../types';
 import { LOCKED_ASSETS, HOME_MAIN_IMAGE, NATALIA_BUSINESS_PORTRAIT, getLockedAsset } from '../data/assetRegistry';
 import { PROJECTS } from '../data/portfolioData';
@@ -44,9 +44,9 @@ export const HomePage: React.FC<HomePageProps> = ({
     de: {
       subLocation: 'Bielefeld · Produktmanagement & Innovation',
       badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
-      headlinePart1: 'Turning problems',
-      headlinePart2: 'into products.',
-      description: 'Ich verbinde zwölf Jahre unternehmerische Führungserfahrung, naturwissenschaftliche Expertise und industrielle Praxis mit Produktmanagement, digitaler Transformation und KI. Mein Fokus liegt auf wirtschaftlich tragfähigen, kundenorientierten und nachhaltigen technischen und digitalen Produkten.',
+      headlinePart1: 'Turning complexity',
+      headlinePart2: 'into intelligent products.',
+      description: 'Ich verbinde Wissenschaft, Unternehmertum und Technologie, um technische und digitale Produkte zu entwickeln, Prozesse zu optimieren und KI in wirtschaftlichen Nutzen zu übersetzen.',
       ctaWork: 'MEINE PROJEKTE ENTDECKEN →',
       ctaAbout: 'ÜBER MICH',
       selectedWorkBadge: 'AUSGEWÄHLTE PRODUKTE',
@@ -61,9 +61,9 @@ export const HomePage: React.FC<HomePageProps> = ({
     en: {
       subLocation: 'Bielefeld · Product Management & Innovation',
       badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
-      headlinePart1: 'Turning problems',
-      headlinePart2: 'into products.',
-      description: 'I combine twelve years of entrepreneurial leadership, scientific expertise and industrial experience with product management, digital transformation and AI. My focus is on commercially viable, customer-oriented and sustainable technical and digital products.',
+      headlinePart1: 'Turning complexity',
+      headlinePart2: 'into intelligent products.',
+      description: 'I connect science, entrepreneurship and technology to develop technical and digital products, optimise processes and translate AI into business value.',
       ctaWork: 'VIEW MY WORK →',
       ctaAbout: 'ABOUT ME',
       selectedWorkBadge: 'SELECTED PRODUCTS',
@@ -78,9 +78,9 @@ export const HomePage: React.FC<HomePageProps> = ({
     pl: {
       subLocation: 'Bielefeld · Zarządzanie Produktami i Innowacje',
       badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
-      headlinePart1: 'Turning problems',
-      headlinePart2: 'into products.',
-      description: 'Łączę dwanaście lat prowadzenia firmy, wiedzę naukową i doświadczenie przemysłowe z zarządzaniem produktami, transformacją cyfrową i AI. Koncentruję się na rentownych, zorientowanych na klienta i zrównoważonych produktach technicznych oraz cyfrowych.',
+      headlinePart1: 'Turning complexity',
+      headlinePart2: 'into intelligent products.',
+      description: 'Łączę naukę, przedsiębiorczość i technologię, aby rozwijać produkty techniczne i cyfrowe, optymalizować procesy i przekładać AI na wartość biznesową.',
       ctaWork: 'ODKRYJ MOJE PROJEKTY →',
       ctaAbout: 'O MNIE',
       selectedWorkBadge: 'WYBRANE PRODUKTY',
@@ -96,16 +96,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8 sm:py-14 space-y-16 sm:space-y-24">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-6 sm:py-9 space-y-12 sm:space-y-16">
         {/* Subtle Ambient Background Accents */}
         <div className="pointer-events-none absolute top-20 left-1/4 -translate-x-1/2 h-96 w-96 rounded-full bg-[#0F5C46]/15 blur-[160px]" />
         <div className="pointer-events-none absolute top-40 right-1/4 h-96 w-96 rounded-full bg-[#C7A35A]/10 blur-[160px]" />
 
         {/* 1. HERO SECTION: Image Left, Messaging Right */}
-        <section className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <section className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center rounded-3xl border border-[#C7A35A]/15 bg-gradient-to-br from-[#101714] via-[#080A09] to-[#063D2F]/20 p-5 sm:p-8 lg:p-10">
           {/* Left Column: Original Portrait */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-start">
-            <div className="relative group max-w-[280px] sm:max-w-[320px] lg:max-w-[360px] w-full">
+          <div className="lg:col-span-5 flex justify-center lg:justify-end lg:order-2">
+            <div className="relative group max-w-[240px] sm:max-w-[300px] lg:max-w-[400px] w-full">
               {/* Elegant Frame with subtle gold accent */}
               <div
                 className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#C7A35A]/40 bg-[#101412] shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
@@ -156,7 +156,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Right Column: Messaging & CTAs */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-4 lg:order-1">
             <div className="space-y-3">
               <div className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7A35A]" />
@@ -166,7 +166,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-[#F4F1EA] leading-[1.05]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#F4F1EA] leading-[1.05]">
                 {t.headlinePart1} <br />
                 <span className="italic text-[#C7A35A]">{t.headlinePart2}</span>
               </h1>
@@ -175,45 +175,43 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="font-sans text-sm sm:text-base leading-relaxed text-[#A9AEA9] max-w-xl">
               {t.description}
             </p>
-            <p className="text-sm font-medium leading-relaxed text-[#D6B15E]">{currentLang === 'de' ? 'Berufsziel: Product Managerin (technische, digitale & KI-Produkte) · Product Owner · Innovation Managerin' : currentLang === 'pl' ? 'Cel zawodowy: Product Manager (produkty techniczne, cyfrowe i AI) · Product Owner · Innovation Manager' : 'Target roles: Product Manager (technical, digital & AI products) · Product Owner · Innovation Manager'}</p>
-
-
-            {/* Agile methods support both technical and digital product management. */}
-            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-              <span className="rounded-lg border border-[#0F5C46]/50 bg-[#0F5C46]/15 px-3 py-2 font-medium text-[#D1D5DB]">
-                Agile Product Development · Scrum
-              </span>
-              <Link to="/certificates"
-                aria-label={currentLang === 'de' ? 'Scrum-Zertifikate PSPO I und PSM I ansehen' : currentLang === 'pl' ? 'Zobacz certyfikaty Scrum PSPO I i PSM I' : 'View Scrum credentials PSPO I and PSM I'}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#C7A35A]/35 px-3 py-2 font-medium text-[#C7A35A] hover:border-[#C7A35A] hover:bg-[#C7A35A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A35A]">
-                <span>PSPO I · PSM I (Scrum.org)</span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              </Link>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {[
+                {icon: Layers, title:'Product Management', detail: currentLang === 'de' ? 'Strategie · Discovery · MVP' : currentLang === 'pl' ? 'Strategia · Discovery · MVP' : 'Strategy · Discovery · MVP'},
+                {icon: Workflow, title: currentLang === 'de' ? 'Prozessoptimierung' : currentLang === 'pl' ? 'Optymalizacja procesów' : 'Process Optimization', detail:'BPM · Digital Transformation'},
+                {icon: Sparkles, title:'AI & Innovation', detail: currentLang === 'de' ? 'KI · Automatisierung' : currentLang === 'pl' ? 'AI · Automatyzacja' : 'AI · Automation'}
+              ].map(({icon: Icon,title,detail}) => <div key={title} className="rounded-xl border border-[#C7A35A]/20 bg-[#101714] p-3 transition-colors hover:border-[#C7A35A]/60">
+                <Icon className="h-5 w-5 text-[#C7A35A] mb-2" aria-hidden="true"/>
+                <h2 className="text-sm font-semibold text-[#F4F1EA]">{title}</h2><p className="mt-1 text-[11px] leading-relaxed text-[#B9C4BD]">{detail}</p>
+              </div>)}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-lg border border-[#C7A35A]/30 bg-[#C7A35A]/10 px-3 py-2 text-xs sm:text-sm font-medium tracking-wide text-[#C7A35A]">
-                Sustainability · Circular Economy
-              </span>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#D6B15E]">
+              <span>{currentLang === 'de' ? '12 Jahre Unternehmertum' : currentLang === 'pl' ? '12 lat przedsiębiorczości' : '12 years entrepreneurship'}</span>
+              <span>M.Sc. · {currentLang === 'de' ? 'Chemie' : currentLang === 'pl' ? 'Chemia' : 'Chemistry'}</span>
+              <Link to="/certificates" className="hover:underline focus-visible:ring-2 focus-visible:ring-[#C7A35A]">PSPO I · PSM I ↗</Link>
+              <span>Sustainability · Circular Economy</span>
             </div>
+            <p className="text-xs leading-relaxed text-[#B9C4BD]">{currentLang === 'de' ? 'Berufsziel: Product Managerin (technische, digitale & KI-Produkte) · Product Owner · Innovation Managerin' : currentLang === 'pl' ? 'Cel zawodowy: Product Manager (produkty techniczne, cyfrowe i AI) · Product Owner · Innovation Manager' : 'Target roles: Product Manager (technical, digital & AI products) · Product Owner · Innovation Manager'}</p>
+
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <Link
                 to="/projects"
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[#0F5C46] px-7 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all duration-300 hover:bg-[#148B78] hover:shadow-[0_0_20px_rgba(15,92,70,0.4)] uppercase"
+                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[#0F5C46] px-4 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all duration-300 hover:bg-[#148B78] hover:shadow-[0_0_20px_rgba(15,92,70,0.4)] uppercase"
               >
                 <span>{t.ctaWork}</span>
               </Link>
 
               <Link
                 to="/about"
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[#C7A35A]/50 bg-transparent px-7 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#101412] uppercase"
+                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[#C7A35A]/50 bg-transparent px-4 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#101412] uppercase"
               >
                 <span>{t.ctaAbout}</span>
               </Link>
               <button
                 type="button"
                 onClick={() => void downloadCvDocument()}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#C7A35A]/50 bg-transparent px-6 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] hover:border-[#C7A35A] hover:bg-[#101412] uppercase transition-colors"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#C7A35A]/50 bg-transparent px-4 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] hover:border-[#C7A35A] hover:bg-[#101412] uppercase transition-colors"
               >
                 <Download className="h-4 w-4 text-[#C7A35A]" />
                 <span>{currentLang === 'de' ? 'Lebenslauf herunterladen' : currentLang === 'pl' ? 'Pobierz CV' : 'Download CV'}</span>
@@ -222,6 +220,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </section>
 
+
+        {/* Two independent product tiles, with separate destinations. */}
+        <AspmProductFeature currentLang={currentLang} />
 
         <section aria-label={currentLang === 'de' ? 'Mein Kompetenzprofil' : currentLang === 'pl' ? 'Moje kompetencje' : 'My strengths'} className="relative z-10">
           <h2 className="font-serif text-2xl sm:text-3xl text-[#F4F1EA] mb-5">
@@ -276,8 +277,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </section>
 
-        {/* Two independent product tiles, with separate destinations. */}
-        <AspmProductFeature currentLang={currentLang} />
+
 
         {/* 2. SELECTED WORK PREVIEW */}
         <section className="relative z-10 border-t border-[#C7A35A]/15 pt-12">
