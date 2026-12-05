@@ -44,7 +44,7 @@ await check('Roadmap 7/3/1 and 3 excluded initiatives',async()=>{
  await expectText(page.locator('#screen'),'Bewusst außerhalb der Roadmap');await page.screenshot({path:'qa-aspm/04-roadmap.png',fullPage:true});await page.locator('[data-mode="months"]').click();assert.equal(await page.locator('.timeline tbody tr').count(),11);assert.equal(await page.locator('.timeline tbody tr:first-child td').count(),12);
 });
 await check('JSON export retains context and untested status',async()=>{
- await page.locator('#next').click();assert.equal(await page.locator('a[href="presentation.html"]').count(),1);assert.equal(await page.locator('a[href*="1GW4zmQ4ZP_cpl9mwoTy1A4K9Vs4n7qmE"]').count(),1);const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#next').click()]);const file=await download.path();const r=JSON.parse(await fs.readFile(file,'utf8'));
+ await page.locator('#next').click();assert.equal(await page.locator('.hero a[href="presentation.html"]').count(),1);assert.equal(await page.locator('#screen a[href="presentation.html"]').count(),1);assert.equal(await page.locator('a[href*="1GW4zmQ4ZP_cpl9mwoTy1A4K9Vs4n7qmE"]').count(),1);const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#next').click()]);const file=await download.path();const r=JSON.parse(await fs.readFile(file,'utf8'));
  assert.equal(r.case,'InnoSoft Solutions – digitales Finanzprodukt');assert.equal(r.goal,'Vertrauen und Skalierbarkeit sichern');assert.equal(r.roadmap.length,11);assert.equal(r.deferred.length,3);assert.equal(r.validation.results,null);assert.equal(r.validation.status,'not_tested');
 });
 await check('Reset and mobile layout 390 and 320 px',async()=>{
