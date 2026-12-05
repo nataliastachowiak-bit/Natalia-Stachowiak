@@ -832,7 +832,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-[#080A09] text-[#F4F1EA] selection:bg-[#0F5C46] selection:text-[#C7A35A] pb-20">
+      <div className="min-h-screen bg-[#080A09] text-[#F4F1EA] selection:bg-[#0F5C46] selection:text-[#C7A35A] pb-6">
         
         {/* ========================================================================= */}
         {/* HERO SECTION                                                             */}
@@ -936,7 +936,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 01 — THE CHALLENGE                                                        */}
         {/* Small losses. Big impact. Fragmented data silos. DATA ≠ DECISION          */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-8">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-3">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.challengeTag}
@@ -1006,7 +1006,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 02 — CORE PRODUCT QUESTION                                                */}
         {/* Strong breakout visual separator                                          */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-10 sm:py-14">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6">
           <div className="rounded-3xl border-2 border-[#10B981]/40 bg-[#0A110D] p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
             <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-40 w-80 rounded-full bg-[#10B981]/15 blur-[80px]" />
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#10B981] uppercase block mb-3">
@@ -1022,7 +1022,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 03 — PRODUCT DISCOVERY & USER RESEARCH                                    */}
         {/* Discovery process + Research focus                                        */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-10">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-10">
           <div className="space-y-3">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.discoveryTag}
@@ -1111,7 +1111,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 04 — THE INSIGHT                                                          */}
         {/* Evidence -> Insight -> Product Decision                                   */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-8">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.insightTag}
@@ -1162,7 +1162,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 05 — PRODUCT OPPORTUNITY                                                  */}
         {/* Not another dashboard. A decision system.                                 */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-6">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-6">
           <div className="space-y-3">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.opportunityTag}
@@ -1196,7 +1196,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 06 — HOW ECOMARGIN WORKS (MAIN VISUAL)                                     */}
         {/* Detect -> Understand -> Simulate -> Experiment -> Measure -> Learn         */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-10">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-10">
           <div className="space-y-2 text-center max-w-3xl mx-auto">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#10B981] uppercase block">
               {content.workflowTag}
@@ -1311,7 +1311,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 07 — EXAMPLE DECISION (ILLUSTRATIVE SCENARIO)                             */}
         {/* Clearly labeled as illustrative, not validated business claim             */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-8">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase">
@@ -1354,7 +1354,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 08 — BUSINESS + RESOURCE VALUE                                            */}
         {/* One decision. Two perspectives.                                           */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-8">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2 text-center max-w-3xl mx-auto">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.valueTag}
@@ -1410,7 +1410,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 09 — RESPONSIBLE AI                                                       */}
         {/* AI should support decisions — not pretend certainty.                      */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-8">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#10B981] uppercase block">
               {content.responsibleTag}
@@ -1444,7 +1444,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 10 — MY ROLE                                                              */}
         {/* Editorial layout of Product Management responsibilities                   */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-8">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.roleTag}
@@ -1474,7 +1474,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 11 — WHAT MAKES THIS PROJECT PERSONAL                                     */}
         {/* Science + Environmental Expertise + Product Management = EcoMargin AI     */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-8">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2 text-center max-w-3xl mx-auto">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.personalTag}
@@ -1547,7 +1547,7 @@ export const EcoMarginCaseStudyPage: React.FC<EcoMarginCaseStudyPageProps> = ({
         {/* 12 — NEXT VALIDATION                                                      */}
         {/* Honest, mature Product Management validation questions                    */}
         {/* ========================================================================= */}
-        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#C7A35A]/15 space-y-8">
+        <section className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-5 sm:py-6 border-t border-[#C7A35A]/15 space-y-8">
           <div className="space-y-2">
             <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#C7A35A] uppercase block">
               {content.nextTag}
