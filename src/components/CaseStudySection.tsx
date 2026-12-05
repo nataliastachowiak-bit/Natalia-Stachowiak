@@ -20,7 +20,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ project, cur
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 sm:space-y-16">
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5 sm:space-y-6">
       
       {/* 1. CHALLENGE & CONTEXT */}
       <section className="relative rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-6 sm:p-8">
