@@ -70,7 +70,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#C7A35A] px-5 py-2 font-semibold text-sm text-[#101714]"><Mail className="h-4 w-4" aria-hidden="true"/>{currentLang==='de'?'Gespräch starten':currentLang==='pl'?'Rozpocznij rozmowę':'Start a conversation'}</a>
-            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C7A35A]/50 px-5 py-2 text-sm text-[#F4F1EA]"><Linkedin className="h-4 w-4" aria-hidden="true"/>LinkedIn</a>
+
           </div>
         </section>
 
