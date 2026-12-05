@@ -51,9 +51,9 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
         const rect = event.currentTarget.getBoundingClientRect();
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
       }}
-      className="fixed left-1/2 top-1/2 m-0 w-[calc(100vw-1.5rem)] max-w-[980px] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl sm:rounded-3xl border border-[#C7A35A]/50 bg-[#080A09] p-0 text-[#F4F1EA] shadow-[0_24px_90px_rgba(0,0,0,0.9)] backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      className="fixed left-1/2 top-1/2 m-0 w-[calc(100vw-1.5rem)] max-w-[880px] max-h-[86dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl sm:rounded-3xl border border-[#C7A35A]/50 bg-[#080A09] p-0 text-[#F4F1EA] shadow-[0_24px_90px_rgba(0,0,0,0.9)] backdrop:bg-black/80 backdrop:backdrop-blur-sm"
     >
-      <div className="sticky top-0 z-20 flex min-h-14 items-center justify-between border-b border-[#C7A35A]/20 bg-[#080A09]/95 px-5 py-3 backdrop-blur-md sm:px-9">
+      <div className="sticky top-0 z-20 flex min-h-12 items-center justify-between border-b border-[#C7A35A]/20 bg-[#080A09]/95 px-5 py-3 backdrop-blur-md sm:px-9">
         <span className="text-[10px] font-semibold tracking-[0.24em] text-[#C7A35A] uppercase">
           {currentLang === 'de' ? 'EINBLICKE ABSEITS DES LEBENSLAUFS' : currentLang === 'pl' ? 'POZA ŻYCIORYSEM' : 'BEYOND THE RESUME'}
         </span>
@@ -67,17 +67,17 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
         </button>
       </div>
         {/* PERSONAL STORY: deliberately separate from the professional biography above */}
-        <section aria-labelledby="personal-story-title" className="px-5 pb-5 pt-5 sm:px-8 sm:pb-7 sm:pt-6">
-          <div className="mb-5 sm:mb-6 max-w-3xl">
+        <section aria-labelledby="personal-story-title" className="px-4 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-4">
+          <div className="mb-3 max-w-3xl">
             <p className="text-[11px] font-semibold tracking-[0.25em] text-[#C7A35A] uppercase mb-3">
               {currentLang === 'de' ? 'PERSÖNLICH' : currentLang === 'pl' ? 'OSOBIŚCIE' : 'PERSONAL'}
             </p>
-            <h2 id="personal-story-title" className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F4F1EA] leading-tight">
+            <h2 id="personal-story-title" className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#F4F1EA] leading-tight">
               {currentLang === 'de' ? 'Der Mensch hinter den Projekten' : currentLang === 'pl' ? 'Człowiek stojący za projektami' : 'The person behind the projects'}
             </h2>
           </div>
 
-          <section aria-labelledby="personal-music-title" className="mb-6 overflow-hidden rounded-2xl border border-[#C7A35A]/35 bg-[#101412] p-4 sm:p-5">
+          <section aria-labelledby="personal-music-title" className="mb-3 overflow-hidden rounded-2xl border border-[#C7A35A]/35 bg-[#101412] p-3 sm:p-4">
             <div className="flex flex-wrap items-center gap-4">
               <div aria-hidden="true" className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#C7A35A]/50 bg-[#080A09]">
                 <Disc3 className="h-14 w-14 text-[#C7A35A]" strokeWidth={0.75} />
@@ -103,8 +103,8 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
           {/* Loose souvenirs above the story; keeps all paragraphs unobstructed. */}
           <TravelMagnets placement="top" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
-            <div className="lg:col-span-7 space-y-3 sm:space-y-4 text-sm sm:text-base text-[#F4F1EA]/85 leading-[1.7] font-sans text-left sm:text-justify [hyphens:auto]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-5 items-start">
+            <div className="lg:col-span-7 space-y-2 sm:space-y-3 text-sm text-[#F4F1EA]/85 leading-[1.55] font-sans text-left sm:text-justify [hyphens:auto]">
               <p className="font-serif italic text-xl sm:text-2xl leading-snug text-[#C7A35A]">
                 {currentLang === 'de'
                   ? '„Wege entstehen dadurch, dass man sie geht.“'
@@ -117,27 +117,21 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
               </p>
               {(
                 currentLang === 'de' ? [
-                  'Vor sieben Jahren habe ich meine Heimat Polen verlassen und bin nach Deutschland gekommen. Ein neues Land, eine neue Sprache, eine andere Kultur und neue Perspektiven. Ich habe mir hier ein neues Leben aufgebaut – mit Neugier, Entschlossenheit und dem Vertrauen in meine eigenen Entscheidungen. Viele Herausforderungen musste ich selbst lösen. Nicht jede Entscheidung war einfach, aber auch diese Erfahrungen gehören zu meinem Weg.',
-                  'Ich bin Mama, Autorin, leidenschaftliche Reisende und ein Mensch, der seinen eigenen Weg geht. Zu meinem Leben gehört auch mein französischer Bulldoggenrüde, der mich mit seinem unverwechselbaren Charakter immer wieder zum Lächeln bringt.',
-                  'Reisen bedeutet für mich Freiheit und Inspiration. Mit dem Auto habe ich bereits fast ganz Europa erkundet. Auch Dubai, die Dominikanische Republik und Sansibar zählen zu meinen unvergesslichen Reiseerlebnissen. Doch mein Herz gehört einem Ort, an den ich immer wieder zurückkehre: Chalkidiki in Griechenland. Das kristallklare Wasser, das in der Sonne golden glitzert, die kleinen Buchten und die besondere Leichtigkeit machen diesen Ort für mich zu einem zweiten Zuhause.',
-                  'Mich fasziniert die Psychologie – warum Menschen denken, fühlen und handeln, wie sie es tun. Diese Neugier hat auch meine kreative Seite geprägt. In meinem Buch „Du bist nicht zu viel“ beschäftige ich mich mit Beziehungen, Selbstwert und der Frage, wie wir uns selbst treu bleiben.',
-                  'Eine weitere Leidenschaft ist die Fotografie. Ich liebe es, besondere Augenblicke, Stimmungen und kleine Details festzuhalten, die im Alltag oft unbemerkt bleiben. Für mich ist ein Foto nicht nur ein Bild, sondern eine Erinnerung und manchmal eine ganze Geschichte.',
-                  'Mein Kreis ist klein, aber bewusst gewählt. Drei enge Freundinnen und meine Familie sind die Menschen, die mir wirklich am Herzen liegen. Mir geht es nicht darum, möglichst viele Menschen um mich zu haben, sondern die richtigen.',
-                ] : currentLang === 'pl' ? [
-                  'Siedem lat temu opuściłam Polskę i przeprowadziłam się do Niemiec. Nowy kraj, nowy język, inna kultura i nowe perspektywy. Zbudowałam tu nowe życie – z ciekawością, determinacją i zaufaniem do własnych decyzji. Wiele wyzwań musiałam rozwiązywać samodzielnie. Nie każda decyzja była łatwa, ale te doświadczenia również są częścią mojej drogi.',
-                  'Jestem mamą, autorką książki, miłośniczką podróży i osobą, która idzie własną drogą. Towarzyszy mi też mój buldog francuski, którego wyjątkowy charakter nieustannie wywołuje uśmiech.',
-                  'Podróże dają mi wolność i inspirację. Samochodem przemierzyłam niemal całą Europę; odwiedziłam również Dubaj, Dominikanę i Zanzibar. Jednak moje serce należy do miejsca, do którego zawsze wracam: Chalkidiki w Grecji. Krystaliczna woda połyskująca złotem w słońcu, małe zatoki i niepowtarzalna lekkość sprawiają, że czuję się tam jak w drugim domu.',
-                  'Fascynuje mnie psychologia – to, dlaczego ludzie myślą, czują i działają w określony sposób. Ta ciekawość towarzyszyła mi także podczas pisania książki „Du bist nicht zu viel” o relacjach, poczuciu własnej wartości i pozostawaniu wierną sobie.',
-                  'Kolejną moją pasją jest fotografia. Lubię zatrzymywać w kadrach chwile, nastroje i drobne szczegóły, które łatwo przeoczyć. Zdjęcie jest dla mnie nie tylko obrazem, lecz także wspomnieniem – czasem całą opowieścią.',
-                  'Mój krąg bliskich jest niewielki, ale wybieram go świadomie. Trzy bliskie przyjaciółki i rodzina to ludzie, których naprawdę noszę w sercu. Nie liczy się dla mnie liczba znajomych, lecz jakość relacji.',
-                ] : [
-                  'Seven years ago, I left my home in Poland and moved to Germany. A new country, a new language, a different culture and fresh perspectives. I built a new life here with curiosity, determination and trust in my own decisions. I have had to solve many challenges on my own. Not every decision was easy, but those experiences are part of my journey too.',
-                  'I am a mother, an author, a passionate traveller and someone who follows her own path. My French bulldog is part of that life too, and his unmistakable personality never fails to make me smile.',
-                  'Travel means freedom and inspiration to me. I have explored almost all of Europe by car, and my journeys have also taken me to Dubai, the Dominican Republic and Zanzibar. Yet my heart belongs to a place I return to again and again: Chalkidiki in Greece. Crystal-clear water sparkling gold in the sun, secluded coves and a sense of lightness make it feel like a second home.',
-                  'Psychology fascinates me – why people think, feel and act as they do. That curiosity has shaped my creative side as well. In my book “Du bist nicht zu viel”, I explore relationships, self-worth and staying true to yourself.',
-                  'Photography is another passion of mine. I love capturing fleeting moments, moods and little details that often go unnoticed. To me, a photograph is more than an image: it is a memory, and sometimes an entire story.',
-                  'I keep my circle small, by choice. My three close friends and my family are the people I hold dear. For me, it is not about having the most people around me, but about having the right ones.',
-                ]
+  "2019 habe ich Polen verlassen und mir in Deutschland ein neues Leben aufgebaut. Mut, Neugier und Vertrauen in meine Entscheidungen begleiten mich auf diesem Weg.",
+  "Ich bin Mama, Autorin und leidenschaftliche Reisende. Mein französischer Bulldoggenrüde gehört ebenso zu meinem Leben wie meine Familie und drei enge Freundinnen.",
+  "Reisen bedeutet für mich Freiheit. Ich habe fast ganz Europa mit dem Auto erkundet, Dubai, die Dominikanische Republik und Sansibar besucht. Chalkidiki in Griechenland bleibt mein zweites Zuhause.",
+  "Psychologie und Fotografie faszinieren mich. In meinem Buch „Du bist nicht zu viel“ schreibe ich über Beziehungen, Selbstwert und Authentizität. Mit meiner Kamera halte ich Momente fest, die bleiben."
+] : currentLang === 'pl' ? [
+  "W 2019 roku opuściłam Polskę i zbudowałam nowe życie w Niemczech. Towarzyszą mi odwaga, ciekawość i zaufanie do własnych decyzji.",
+  "Jestem mamą, autorką i miłośniczką podróży. Mój buldog francuski, rodzina i trzy bliskie przyjaciółki są ważną częścią mojego życia.",
+  "Podróże dają mi wolność. Samochodem zwiedziłam niemal całą Europę, odwiedziłam Dubaj, Dominikanę i Zanzibar. Chalkidiki w Grecji pozostaje moim drugim domem.",
+  "Fascynują mnie psychologia i fotografia. W książce „Du bist nicht zu viel” piszę o relacjach, poczuciu własnej wartości i autentyczności. Aparatem zatrzymuję chwile, które pozostają w pamięci."
+] : [
+  "In 2019, I left Poland and built a new life in Germany. Courage, curiosity and trust in my own decisions guide my journey.",
+  "I am a mother, an author and a passionate traveller. My French bulldog, family and three close friends are an important part of my life.",
+  "Travel means freedom to me. I have explored almost all of Europe by car and visited Dubai, the Dominican Republic and Zanzibar. Chalkidiki in Greece remains my second home.",
+  "Psychology and photography fascinate me. My book “Du bist nicht zu viel” explores relationships, self-worth and authenticity. With my camera, I capture moments worth remembering."
+]
               ).map((paragraph, index) => <p key={index} className="text-pretty">{paragraph}</p>)}
               <p className="font-serif text-lg sm:text-xl italic leading-snug text-[#C7A35A] pt-1">
                 {currentLang === 'de'
@@ -152,7 +146,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
             </div>
             {/* An editorial travel scrapbook with authentic photographs and no cropped camel. */}
             <div className="lg:col-span-5 relative px-1 pt-2 pb-2 sm:px-2 lg:pt-3">
-              <div className="relative mx-auto max-w-[420px]">
+              <div className="relative mx-auto max-w-[320px]">
                 <div className="flex items-center justify-end gap-2 pb-3 text-[#C7A35A]/75">
                   <span className="text-[10px] font-semibold tracking-[0.2em] uppercase">
                     {currentLang === 'de' ? 'MEINE REISEERINNERUNGEN' : currentLang === 'pl' ? 'MOJE WSPOMNIENIA' : 'TRAVEL MEMORIES'}
