@@ -10,7 +10,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ currentLang }) => {
   return (
-    <footer className="w-full border-t border-[#C7A35A]/15 bg-[#080A09] py-2.5 px-4 sm:px-6 lg:px-8 text-xs text-[#A9AEA9] shrink-0">
+    <footer className="w-full border-t border-[#C7A35A]/15 bg-[#080A09] py-1.5 px-4 sm:px-6 lg:px-8 text-xs text-[#A9AEA9] shrink-0">
       <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-[11px]">
           <span className="font-serif font-medium text-[#F4F1EA] tracking-wider">NATALIA STACHOWIAK</span>
