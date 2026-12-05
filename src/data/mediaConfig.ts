@@ -22,6 +22,7 @@ export const DEFAULT_MEDIA: MediaAssets = {
   environixAppUrl: 'https://ai.studio/apps/044b2856-5805-4816-81ca-30e7e20fa3dd?fullscreenApplet=true',
   bookCover: LOCKED_ASSETS.bookCover,
   instagramQr: LOCKED_ASSETS.instagramQr,
+  'project_link_circulartwin-ai': 'https://aistudio.google.com/apps/243adf39-222a-4590-8a12-02dac837452a?showPreview=true&showAssistant=true',
   circularTwinImage: LOCKED_ASSETS.circularTwinImage,
   circularTwinCover: LOCKED_ASSETS.circularTwinCover,
   circularTwinVision: LOCKED_ASSETS.circularTwinVision,
@@ -106,6 +107,8 @@ export function getProjectUrl(projectId: string, assets: MediaAssets, project?: 
  */
 export function getProjectActionLabel(projectId: string, lang: 'de' | 'en' | 'pl' = 'de'): string {
   switch (projectId) {
+    case 'circulartwin-ai':
+      return lang === 'pl' ? 'TESTUJ PROTOTYP' : lang === 'en' ? 'TRY PROTOTYPE' : 'PROTOTYP TESTEN';
     case 'gain':
       return lang === 'pl' ? 'OTWÓRZ GAIN APP' : lang === 'en' ? 'OPEN GAIN APP' : 'GAIN APP ÖFFNEN';
     case 'street-life':
