@@ -28,7 +28,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-4 sm:py-5 space-y-4 sm:space-y-5">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-3 sm:py-3 space-y-3">
         {/* Ambient Subtle Glow */}
         <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-[#0F5C46]/15 blur-[160px]" />
 
@@ -46,7 +46,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#F4F1EA]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#F4F1EA]">
             Let's create <span className="italic text-[#C7A35A]">impact together.</span>
           </h1>
 
@@ -59,27 +59,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </p>
         </div>
 
-        <section aria-label={currentLang==='de'?'Gesprächsthemen':currentLang==='pl'?'Tematy rozmów':'Conversation topics'} className="relative z-10 rounded-2xl border border-[#C7A35A]/25 bg-[#101714] p-3 sm:p-4">
-          <p className="text-center font-mono text-[11px] tracking-[.2em] text-[#C7A35A]">LET'S TALK ABOUT</p>
-          <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            {[
-              ['Product & Innovation','Produktstrategie, Discovery und technische Produkte','Product strategy, discovery and technical products','Strategia produktu, discovery i produkty techniczne'],
-              ['Digital Transformation','Prozessoptimierung, Digitalisierung und KI','Process optimization, digitalization and AI','Optymalizacja procesów, cyfryzacja i AI'],
-              ['Industry & Sustainability','Industrie, Ressourcen und nachhaltige Innovation','Industry, resources and sustainable innovation','Przemysł, zasoby i zrównoważone innowacje']
-            ].map(item=><div key={item[0]} className="min-w-0 border-l border-[#C7A35A]/40 pl-3 py-1"><h2 className="font-serif text-lg text-[#F4F1EA]">{item[0]}</h2><p className="mt-1 text-xs leading-relaxed text-[#B9C4BD]">{item[currentLang==='de'?1:currentLang==='en'?2:3]}</p></div>)}
-          </div>
-          <div className="mt-2 flex flex-wrap justify-center gap-2">
-            <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#C7A35A] px-5 py-2 font-semibold text-sm text-[#101714]"><Mail className="h-4 w-4" aria-hidden="true"/>{currentLang==='de'?'Gespräch starten':currentLang==='pl'?'Rozpocznij rozmowę':'Start a conversation'}</a>
-
-          </div>
-        </section>
+        <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-[#C7A35A] py-1">
+          <span>Product & Innovation</span><span>Digital Transformation & AI</span><span>Industry & Sustainability</span>
+        </div>
 
         {/* 2. Clean Minimal Contact Cards */}
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {/* Email Card */}
-          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-3 sm:p-4 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)]">
+          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-3 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)]">
             <div>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-2">
+              <div className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-1">
                 <Mail className="h-4 w-4" />
               </div>
               <span className="font-sans text-[10px] font-bold tracking-widest text-[#C7A35A] uppercase block">
@@ -109,9 +98,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           {/* LinkedIn Card */}
-          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-3 sm:p-4 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)]">
+          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-3 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)]">
             <div>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-2">
+              <div className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-1">
                 <Linkedin className="h-4 w-4" />
               </div>
               <span className="font-sans text-[10px] font-bold tracking-widest text-[#C7A35A] uppercase block">
@@ -145,9 +134,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           {/* Location & Contact Details */}
-          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-3 sm:p-4 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)] sm:col-span-2 lg:col-span-1">
+          <div className="rounded-2xl border border-[#0F5C46]/40 bg-[#101412] p-3 flex flex-col justify-between hover:border-[#C7A35A] transition-all shadow-[0_4px_25px_rgba(0,0,0,0.5)] sm:col-span-2 lg:col-span-1">
             <div>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-2">
+              <div className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#080A09] border border-[#0F5C46]/50 text-[#C7A35A] mb-1">
                 <MapPin className="h-4 w-4" />
               </div>
               <span className="font-sans text-[10px] font-bold tracking-widest text-[#C7A35A] uppercase block">
@@ -167,7 +156,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         </div>
 
         {/* CV Download Strip */}
-        <div className="relative z-10 overflow-hidden rounded-2xl border border-[#C7A35A]/30 bg-gradient-to-br from-[#101412] via-[#0E1512] to-[#0A0D0B] p-3 sm:p-4 backdrop-blur-sm transition-all duration-300 hover:border-[#C7A35A]/50 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+        <div className="relative z-10 overflow-hidden rounded-2xl border border-[#C7A35A]/30 bg-gradient-to-br from-[#101412] via-[#0E1512] to-[#0A0D0B] p-3 backdrop-blur-sm transition-all duration-300 hover:border-[#C7A35A]/50 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
           {/* Subtle Emerald Background Glow */}
           <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-[#0F5C46]/20 blur-3xl" />
 
