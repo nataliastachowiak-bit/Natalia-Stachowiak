@@ -21,14 +21,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const email = 'wsb.natalia@gmail.com';
   const phone = '+49 176 66313051';
   const location = 'Bielefeld, Deutschland';
-  const linkedinUrl = mediaAssets.linkedinUrl || 'https://www.linkedin.com/in/natalia-stachowiak-0a8449306';
+  const linkedinUrl = mediaAssets.linkedinUrl || 'https://www.linkedin.com/LinkedIn · Natalia Stachowiak';
   const cvUrl = CV_FILE;
   const absoluteCvUrl = getAbsoluteAssetUrl(cvUrl);
   const [isCvPreviewOpen, setIsCvPreviewOpen] = useState(false);
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-8 sm:py-16 space-y-12 sm:space-y-16">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-8 sm:py-16 space-y-7 sm:space-y-10">
         {/* Ambient Subtle Glow */}
         <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-[#0F5C46]/15 blur-[160px]" />
 
@@ -47,7 +47,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#F4F1EA]">
-            LET'S CONNECT.
+            Let's create <span className="italic text-[#C7A35A]">impact together.</span>
           </h1>
 
           <p className="font-sans text-sm sm:text-base text-[#A9AEA9] max-w-xl mx-auto leading-relaxed">
@@ -58,6 +58,21 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               : 'Open to technical or digital Product Manager, Product Owner and Innovation Manager roles, particularly in industry, manufacturing and sustainable digitalisation. Digital transformation, AI and process optimisation complement my profile.'}
           </p>
         </div>
+
+        <section aria-label={currentLang==='de'?'Gesprächsthemen':currentLang==='pl'?'Tematy rozmów':'Conversation topics'} className="relative z-10 rounded-2xl border border-[#C7A35A]/25 bg-[#101714] p-5 sm:p-6">
+          <p className="text-center font-mono text-[11px] tracking-[.2em] text-[#C7A35A]">LET'S TALK ABOUT</p>
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              ['Product & Innovation','Produktstrategie, Discovery und technische Produkte','Product strategy, discovery and technical products','Strategia produktu, discovery i produkty techniczne'],
+              ['Digital Transformation','Prozessoptimierung, Digitalisierung und KI','Process optimization, digitalization and AI','Optymalizacja procesów, cyfryzacja i AI'],
+              ['Industry & Sustainability','Industrie, Ressourcen und nachhaltige Innovation','Industry, resources and sustainable innovation','Przemysł, zasoby i zrównoważone innowacje']
+            ].map(item=><div key={item[0]} className="min-w-0 border-l border-[#C7A35A]/40 pl-4 py-2"><h2 className="font-serif text-lg text-[#F4F1EA]">{item[0]}</h2><p className="mt-1 text-xs leading-relaxed text-[#B9C4BD]">{item[currentLang==='de'?1:currentLang==='en'?2:3]}</p></div>)}
+          </div>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#C7A35A] px-5 py-2 font-semibold text-sm text-[#101714]"><Mail className="h-4 w-4" aria-hidden="true"/>{currentLang==='de'?'Gespräch starten':currentLang==='pl'?'Rozpocznij rozmowę':'Start a conversation'}</a>
+            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C7A35A]/50 px-5 py-2 text-sm text-[#F4F1EA]"><Linkedin className="h-4 w-4" aria-hidden="true"/>LinkedIn</a>
+          </div>
+        </section>
 
         {/* 2. Clean Minimal Contact Cards */}
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -72,7 +87,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </span>
               <a
                 href={`mailto:${email}`}
-                className="font-serif text-base sm:text-lg font-medium text-[#F4F1EA] hover:text-[#C7A35A] transition-colors truncate block mt-1"
+                className="font-serif text-base sm:text-lg font-medium text-[#F4F1EA] hover:text-[#C7A35A] transition-colors break-all block mt-1"
               >
                 {email}
               </a>
@@ -106,7 +121,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-serif text-base sm:text-lg font-medium text-[#F4F1EA] hover:text-[#C7A35A] transition-colors truncate block mt-1"
+                className="font-serif text-base sm:text-lg font-medium text-[#F4F1EA] hover:text-[#C7A35A] transition-colors break-all block mt-1"
               >
                 in/natalia-stachowiak-0a8449306
               </a>
@@ -142,7 +157,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 {location}
               </div>
               <p className="text-xs text-[#A9AEA9] mt-1.5">
-                {phone}
+                <a href={`tel:${phone.replace(/\s/g,'')}`} className="inline-flex min-h-[44px] items-center gap-2 text-[#F4F1EA] hover:text-[#C7A35A]"><Phone className="h-4 w-4" aria-hidden="true"/>{phone}</a>
               </p>
             </div>
             <div className="mt-6 pt-3 border-t border-[#C7A35A]/15 text-xs text-[#C7A35A]">
@@ -163,10 +178,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
               <div className="space-y-1.5">
                 <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#F4F1EA] tracking-wide">
-                  Lebenslauf
+                  {currentLang==='de'?'Lebenslauf':currentLang==='pl'?'Życiorys zawodowy':'Curriculum vitae'}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#A9AEA9] leading-relaxed">
-                  Kompakter Überblick über meinen beruflichen Weg, Qualifikationen und ausgewählte Projekte.
+                  {currentLang==='de'?'Kompakter Überblick über meinen beruflichen Weg, Qualifikationen und ausgewählte Projekte.':currentLang==='pl'?'Zwięzły przegląd doświadczenia, kwalifikacji i wybranych projektów.':'A concise overview of my career, qualifications and selected projects.'}
                 </p>
               </div>
             </div>
@@ -182,7 +197,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#C7A35A] bg-[#0F5C46] px-6 py-2.5 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] shadow-lg transition-all duration-200 hover:bg-[#148B78] hover:shadow-[0_0_20px_rgba(15,92,70,0.4)] uppercase cursor-pointer"
               >
                 <Download className="h-4 w-4 text-[#C7A35A]" />
-                <span>CV herunterladen</span>
+                <span>{currentLang==='de'?'CV herunterladen':currentLang==='pl'?'Pobierz CV':'Download CV'}</span>
               </a>
 
               <a
@@ -196,7 +211,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#C7A35A]/35 bg-transparent px-5 py-2.5 font-sans text-xs font-medium tracking-wider text-[#F4F1EA] transition-all duration-200 hover:border-[#C7A35A] hover:bg-[#101412] hover:text-[#C7A35A] uppercase cursor-pointer"
               >
                 <ExternalLink className="h-3.5 w-3.5 text-[#C7A35A]" />
-                <span>Vorschau ansehen</span>
+                <span>{currentLang==='de'?'Vorschau ansehen':currentLang==='pl'?'Podgląd CV':'Preview CV'}</span>
               </a>
             </div>
           </div>
