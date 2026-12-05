@@ -25,10 +25,9 @@ for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',
    if(!route){
     await page.locator('a[href$="/projects/aspm-ai"]').filter({hasText:'ASPM AI'}).first().waitFor();
     await page.locator('a[href$="/projects#resourceloop"]').filter({hasText:'ResourceLoop AI'}).first().waitFor();
-    const details=page.locator('details').filter({has:page.locator('#how-i-work-heading')});
-    assert.equal(await details.getAttribute('open'),null,'methodology should be collapsed initially');
-    await details.locator('summary').click();await page.locator('#how-i-work-heading').waitFor();
-    await details.locator('summary').click();
+    assert.equal(await page.locator('#how-i-work-heading').count(),0,'duplicate methodology on home');
+    await page.locator('main a[href$="/how-i-work"]').first().waitFor();
+    assert.ok(await page.locator('main a[href$="/projects#resourceloop"]').first().innerText(),'featured case missing');
    }
    if(route==='projects'){const img=page.locator('#aspm-ai img').first();await img.waitFor();assert.ok((await img.getAttribute('src')).includes('13_28_08.webp'),'new ASPM artwork not referenced');}
    if(route==='book'){const cover=page.locator('img[alt*="Original Buchcover"]');await cover.waitFor();assert.ok(await cover.evaluate(i=>i.complete&&i.naturalWidth>0),'book cover failed');const qr=page.locator('img[alt*="QR-Code"]');await qr.waitFor();assert.ok(await qr.evaluate(i=>i.complete&&i.naturalWidth>0),'book QR failed');assert.ok(await page.locator('a[href="https://www.instagram.com/frau_en_power2026/"]').count(),'Instagram link missing');}
