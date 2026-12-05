@@ -279,6 +279,31 @@ export const HomePage: React.FC<HomePageProps> = ({
 
 
 
+        <section aria-labelledby="how-i-work-heading" className="relative z-10 rounded-2xl border border-[#C7A35A]/30 bg-gradient-to-br from-[#101714] to-[#063D2F]/30 p-5 sm:p-8">
+          <p className="text-[11px] font-mono font-semibold tracking-[.22em] text-[#C7A35A]">HOW I WORK</p>
+          <h2 id="how-i-work-heading" className="mt-2 font-serif text-3xl sm:text-4xl text-[#F4F1EA]">From Complexity to <span className="italic text-[#C7A35A]">Impact.</span></h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#B9C4BD]">{currentLang==='de'?'Mein Arbeitsprinzip verbindet wissenschaftliche Evidenz, Nutzerbedürfnisse, wirtschaftliche Verantwortung und Technologie. Ergebnisse werden überprüft, nicht vorausgesetzt.':currentLang==='pl'?'Łączę dowody naukowe, potrzeby użytkowników, odpowiedzialność biznesową i technologię. Wyniki weryfikuję, zamiast je zakładać.':'My approach connects scientific evidence, user needs, commercial responsibility and technology. Outcomes are tested, not assumed.'}</p>
+          <ol className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {[
+              {title:'Discover',de:'Problem und Nutzer verstehen',en:'Understand the problem and users',pl:'Zrozumieć problem i użytkowników',method:'Interviews · Discovery',output:['Problem Statement','Problem statement','Opis problemu']},
+              {title:'Analyze',de:'Daten, Prozesse und Risiken untersuchen',en:'Examine data, processes and risks',pl:'Analizować dane, procesy i ryzyka',method:'Evidence · Process Mapping',output:['Evidenz & Prozessbild','Evidence & process map','Dowody i mapa procesu']},
+              {title:'Decide',de:'Optionen und Nutzen abwägen',en:'Compare options and value',pl:'Porównać opcje i wartość',method:'Prioritization · Trade-offs',output:['Roadmap & Entscheidung','Roadmap & decision','Roadmapa i decyzja']},
+              {title:'Build',de:'Kleine, testbare Lösungen entwickeln',en:'Build small, testable solutions',pl:'Tworzyć małe, testowalne rozwiązania',method:'MVP · Agile · AI',output:['Prototyp','Prototype','Prototyp']},
+              {title:'Validate',de:'Hypothesen prüfen und iterieren',en:'Test hypotheses and iterate',pl:'Testować hipotezy i iterować',method:'User Testing · KPIs',output:['Lernen & nächste Entscheidung','Learning & next decision','Wnioski i następna decyzja']}
+            ].map((step,i)=><li key={step.title} className="min-w-0 flex flex-col gap-2 rounded-xl border border-[#C7A35A]/25 bg-[#080A09] p-4">
+              <span className="flex items-center justify-between text-xs font-mono text-[#C7A35A]"><span>0{i+1}</span><ArrowRight className="h-4 w-4" aria-hidden="true"/></span>
+              <h3 className="font-serif text-xl text-[#F4F1EA]">{step.title}</h3>
+              <p className="text-sm leading-relaxed text-[#B9C4BD]">{step[currentLang]}</p>
+              <p className="mt-auto text-[11px] text-[#C7A35A]">{step.method}</p>
+              <p className="border-t border-[#C7A35A]/20 pt-2 text-xs text-[#F4F1EA]">{step.output[currentLang==='de'?0:currentLang==='en'?1:2]}</p>
+            </li>)}
+          </ol>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#C7A35A]/20 pt-4">
+            <p className="text-xs text-[#B9C4BD]">{currentLang==='de'?'↻ Neue Erkenntnisse führen zurück zur Discovery.':currentLang==='pl'?'↻ Nowe wnioski prowadzą z powrotem do Discovery.':'↻ New evidence feeds back into discovery.'}</p>
+            <Link to="/projects" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#C7A35A] hover:underline">{currentLang==='de'?'Methodik in meinen Projekten entdecken':currentLang==='pl'?'Zobacz metodę w moich projektach':'Explore the approach in my projects'}<ArrowRight className="h-4 w-4" aria-hidden="true"/></Link>
+          </div>
+        </section>
+
         {/* 2. SELECTED WORK PREVIEW */}
         <section className="relative z-10 border-t border-[#C7A35A]/15 pt-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
