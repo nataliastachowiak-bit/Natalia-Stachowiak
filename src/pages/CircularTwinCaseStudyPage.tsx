@@ -382,6 +382,7 @@ export const CircularTwinCaseStudyPage: React.FC<CircularTwinCaseStudyPageProps>
           {/* Breadcrumb Back Link */}
           <div className="relative z-10 mb-6">
             <BackToPortfolio currentLang={currentLang} />
+          <a href="https://aistudio.google.com/apps/243adf39-222a-4590-8a12-02dac837452a?showPreview=true&amp;showAssistant=true" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C7A35A]/50 bg-[#0F5C46] px-4 py-2 text-xs font-semibold text-[#F4F1EA] hover:bg-[#148B78]">{currentLang==='de'?'CircularTwin AI · Prototyp testen':currentLang==='pl'?'CircularTwin AI · Testuj prototyp':'CircularTwin AI · Try prototype'} ↗</a>
           </div>
 
           <div className="relative z-10 space-y-5">
