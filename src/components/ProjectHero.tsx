@@ -29,7 +29,7 @@ export const ProjectHero: React.FC<ProjectHeroProps> = ({
   const fallbackImg = getLockedAsset(project.mediaKey);
   const currentImg = mediaAssets[project.mediaKey as keyof MediaAssets] || fallbackImg;
   const projectUrl = project.id === 'aspm-ai' ? import.meta.env.BASE_URL + 'aspm-ai-demo/' : getProjectUrl(project.id, mediaAssets, project);
-  const actionLabel = project.id === 'aspm-ai' ? (currentLang === 'de' ? 'Interaktive Demo starten (DE)' : currentLang === 'pl' ? 'Uruchom interaktywne demo (DE)' : 'Launch interactive demo (DE)') : getProjectActionLabel(project.id, currentLang);
+  const actionLabel = project.id === 'aspm-ai' ? (currentLang === 'de' ? 'Case Study & Submission Cockpit (DE)' : currentLang === 'pl' ? 'Otwórz Case Study & Submission Cockpit (DE)' : 'Open Case Study & Submission Cockpit (DE)') : getProjectActionLabel(project.id, currentLang);
   const badgeText = project.projectTypeBadge?.[currentLang] || project.projectTypeBadge?.de;
 
   return (

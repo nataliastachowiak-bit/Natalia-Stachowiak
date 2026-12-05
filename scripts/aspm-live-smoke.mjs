@@ -13,7 +13,7 @@ try{
 await check('Live case study and public demo CTA',async()=>{
  const r=await page.goto(root+'projects/aspm-ai/?qa='+Date.now(),{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);
  const link=page.locator('a[href$="/aspm-ai-demo/"]').first();await link.waitFor({state:'visible',timeout:30000});
- assert.ok(/demo/i.test(await link.innerText()));assert.equal(new URL(await link.getAttribute('href'),root).href,root+'aspm-ai-demo/');
+ assert.ok(/cockpit|demo/i.test(await link.innerText()));assert.equal(new URL(await link.getAttribute('href'),root).href,root+'aspm-ai-demo/');
  await page.screenshot({path:'qa-aspm/01-case-study.png',fullPage:false});
 });
 await check('Live demo: financial context and separate tool vision',async()=>{
@@ -23,11 +23,11 @@ await check('Live demo: financial context and separate tool vision',async()=>{
  await expectText(page.locator('#screen'),'285.000');await expectText(page.locator('#screen'),'15.000');await expectText(page.locator('#screen'),'5,26 %');
  assert.equal(await page.getByText('Einfacher zusammenarbeiten',{exact:true}).count(),0);
  await page.getByRole('button',{name:'Vertrauen und Skalierbarkeit sichern'}).click();await expectText(page.locator('#screen'),'Vertrauen und Skalierbarkeit sichern');
- await page.screenshot({path:'qa-aspm/02-vision.png',fullPage:false});
+ assert.equal(await page.locator('.role').count(),14);await page.locator('[data-conflict="K3"]').click();await expectText(page.locator('.conflict-focus'),'Bankfristen');await page.screenshot({path:'qa-aspm/02-vision.png',fullPage:false});
 });
 await check('Discovery: six InnoSoft financial P/O topics',async()=>{
- await page.locator('#next').click();assert.equal(await page.locator('#screen .panel').count(),6);
- await expectText(page.locator('#screen'),'Ausgabenkategorisierung');await expectText(page.locator('#screen'),'39 %');await expectText(page.locator('#screen'),'Bankintegration A');
+ await page.locator('#next').click();assert.equal(await page.locator('.po-card').count(),6);assert.equal(await page.locator('.po-card a[href*="moveToWidget"]').count(),6);assert.equal(await page.locator('.po-card a[href*="1WBQuEtllI8MxDuby5WWJkuPtc3tXwD0t"]').count(),6);
+ await expectText(page.locator('#screen'),'Ausgabenkategorisierung');await expectText(page.locator('#screen'),'Integration Großbank A');
 });
 await check('14 WSJF items, live recalculation and selection gate',async()=>{
  await page.locator('#next').click();assert.equal(await page.locator('.item.wsjf').count(),14);assert.equal(await page.locator('#score-RM-13').innerText(),'9.67');
@@ -39,17 +39,17 @@ await check('14 WSJF items, live recalculation and selection gate',async()=>{
  await page.screenshot({path:'qa-aspm/03-wsjf.png',fullPage:false});
 });
 await check('Roadmap 7/3/1 and 3 excluded initiatives',async()=>{
- await page.locator('#next').click();assert.deepEqual(await page.locator('.lane h3').allTextContents(),['NOW · 7','NEXT · 3','LATER · 1']);
+ await page.locator('#next').click();assert.deepEqual(await page.locator('.lane > h3').allTextContents(),['NOW · 7','NEXT · 3','LATER · 1']);
  assert.equal(await page.locator('.lane .panel').count(),11);for(const id of ['RM-04','RM-12','RM-14'])assert.equal(await page.locator('.lane').getByText(id,{exact:false}).count(),0);
- await expectText(page.locator('#screen'),'Bewusst außerhalb der Roadmap');await page.screenshot({path:'qa-aspm/04-roadmap.png',fullPage:true});
+ await expectText(page.locator('#screen'),'Bewusst außerhalb der Roadmap');await page.screenshot({path:'qa-aspm/04-roadmap.png',fullPage:true});await page.locator('[data-mode="months"]').click();assert.equal(await page.locator('.timeline tbody tr').count(),11);assert.equal(await page.locator('.timeline tbody tr:first-child td').count(),12);
 });
 await check('JSON export retains context and untested status',async()=>{
- await page.locator('#next').click();const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#next').click()]);const file=await download.path();const r=JSON.parse(await fs.readFile(file,'utf8'));
+ await page.locator('#next').click();assert.equal(await page.locator('a[href="presentation.html"]').count(),1);assert.equal(await page.locator('a[href*="1GW4zmQ4ZP_cpl9mwoTy1A4K9Vs4n7qmE"]').count(),1);const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#next').click()]);const file=await download.path();const r=JSON.parse(await fs.readFile(file,'utf8'));
  assert.equal(r.case,'InnoSoft Solutions – digitales Finanzprodukt');assert.equal(r.goal,'Vertrauen und Skalierbarkeit sichern');assert.equal(r.roadmap.length,11);assert.equal(r.deferred.length,3);assert.equal(r.validation.results,null);assert.equal(r.validation.status,'not_tested');
 });
 await check('Reset and mobile layout 390 and 320 px',async()=>{
  await page.locator('#reset').click();await page.getByRole('heading',{name:'Was soll das Finanzprodukt erreichen?'}).waitFor();
- for(const width of [390,320]){await page.setViewportSize({width,height:844});for(const s of [0,2,3,4]){await page.locator('[data-step="'+s+'"]').click();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'horizontal overflow at '+width+' step '+s)}}
+ for(const width of [390,320]){await page.setViewportSize({width,height:844});for(const s of [0,1,2,3,4]){await page.locator('[data-step="'+s+'"]').click();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'horizontal overflow at '+width+' step '+s)}}
  await page.screenshot({path:'qa-aspm/05-mobile.png',fullPage:false});
 });
 await check('No unhandled JavaScript errors',async()=>assert.deepEqual(errors,[]));

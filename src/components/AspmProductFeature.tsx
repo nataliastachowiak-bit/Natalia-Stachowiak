@@ -40,7 +40,7 @@ export const AspmProductFeature: React.FC<{currentLang: Language}> = ({currentLa
           <p className="text-sm leading-relaxed text-[#D1D5DB]">{p.description}</p>
           <p className="text-xs leading-relaxed text-[#A9AEA9]">{p.status}</p>
           <Link to={p.to} className="mt-auto inline-flex min-h-[46px] items-center justify-between gap-2 rounded-lg border border-[#C7A35A]/35 bg-[#0F5C46]/50 px-4 py-3 text-xs font-semibold text-[#F4F1EA] hover:bg-[#148B78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">{p.cta}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true"/></Link>
-          {p.id==='aspm-ai' && <a href={import.meta.env.BASE_URL+'aspm-ai-demo/'} className="inline-flex min-h-[46px] items-center justify-between rounded-lg bg-[#C6A45A] px-4 py-3 text-xs font-bold text-[#101714]">{currentLang==='de'?'Interaktive Demo starten (DE)':currentLang==='pl'?'Uruchom interaktywne demo (DE)':'Launch interactive demo (DE)'}<ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>}
+          {p.id==='aspm-ai' && <a href={import.meta.env.BASE_URL+'aspm-ai-demo/'} className="inline-flex min-h-[46px] items-center justify-between rounded-lg bg-[#C6A45A] px-4 py-3 text-xs font-bold text-[#101714]">{currentLang==='de'?'Case Study & Submission Cockpit (DE)':currentLang==='pl'?'Otwórz Case Study & Submission Cockpit (DE)':'Open Case Study & Submission Cockpit (DE)'}<ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>}
         </div>
       </article>)}
     </div>
