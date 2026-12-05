@@ -69,3 +69,28 @@ jobs:
         with:
           # Allow extra time when GitHub Pages queues the publication behind other deployments.
           timeout: 1200000
+
+  aspm-live-browser:
+    needs: build-and-deploy
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependency
+        run: npm install --prefix .aspm-qa --no-package-lock --no-audit --no-fund playwright@1.56.1 && ln -s "$PWD/.aspm-qa/node_modules" node_modules
+      - name: Test published ASPM AI case study in Chromium
+        run: node scripts/aspm-live-smoke.mjs
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aspm-live-browser-report
+          path: qa-aspm/
+          retention-days: 7

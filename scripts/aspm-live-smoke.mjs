@@ -1,0 +1,58 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const root='https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/';
+await fs.mkdir('qa-aspm',{recursive:true});
+const browser=await chromium.launch({headless:true});
+const ctx=await browser.newContext({viewport:{width:1440,height:900},locale:'de-DE',acceptDownloads:true});
+const page=await ctx.newPage();const errors=[];const results=[];
+page.on('pageerror',e=>errors.push(e.message));
+async function check(name,fn){try{await fn();results.push({name,pass:true});console.log('PASS | '+name)}catch(e){results.push({name,pass:false,error:String(e)});console.log('FAIL | '+name+' | '+e)}}
+const expectText=async(locator,text)=>assert.ok((await locator.innerText()).includes(text),text);
+try{
+await check('Live case study and public demo CTA',async()=>{
+ const r=await page.goto(root+'projects/aspm-ai/?qa='+Date.now(),{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);
+ const link=page.locator('a[href$="/aspm-ai-demo/"]').first();await link.waitFor({state:'visible',timeout:30000});
+ assert.ok(/demo/i.test(await link.innerText()));assert.equal(new URL(await link.getAttribute('href'),root).href,root+'aspm-ai-demo/');
+ await page.screenshot({path:'qa-aspm/01-case-study.png',fullPage:false});
+});
+await check('Live demo: financial context and separate tool vision',async()=>{
+ const r=await page.goto(root+'aspm-ai-demo/?qa='+Date.now());assert.equal(r.status(),200);
+ await page.getByRole('heading',{name:'Was soll das Finanzprodukt erreichen?'}).waitFor();
+ await expectText(page.locator('#screen'),'Zentraler Ort für das tägliche Management privater Finanzen in Deutschland.');
+ await expectText(page.locator('#screen'),'285.000');await expectText(page.locator('#screen'),'15.000');await expectText(page.locator('#screen'),'5,26 %');
+ assert.equal(await page.getByText('Einfacher zusammenarbeiten',{exact:true}).count(),0);
+ await page.getByRole('button',{name:'Vertrauen und Skalierbarkeit sichern'}).click();await expectText(page.locator('#screen'),'Vertrauen und Skalierbarkeit sichern');
+ await page.screenshot({path:'qa-aspm/02-vision.png',fullPage:false});
+});
+await check('Discovery: six InnoSoft financial P/O topics',async()=>{
+ await page.locator('#next').click();assert.equal(await page.locator('#screen .panel').count(),6);
+ await expectText(page.locator('#screen'),'Ausgabenkategorisierung');await expectText(page.locator('#screen'),'39 %');await expectText(page.locator('#screen'),'Bankintegration A');
+});
+await check('14 WSJF items, live recalculation and selection gate',async()=>{
+ await page.locator('#next').click();assert.equal(await page.locator('.item.wsjf').count(),14);assert.equal(await page.locator('#score-RM-13').innerText(),'9.67');
+ await page.getByLabel('RM-13 Job Size',{exact:true}).selectOption('5');assert.equal(await page.locator('#score-RM-13').innerText(),'5.80');
+ await page.getByLabel('RM-13 Job Size',{exact:true}).selectOption('3');
+ await page.locator('[data-pick="RM-13"]').click();assert.ok(await page.locator('#next').isDisabled());
+ await page.locator('[data-step="3"]').click();await page.getByRole('heading',{name:'Priorisiere 14 Initiativen'}).waitFor();
+ await page.locator('#recommend').click();assert.equal(await page.locator('#next').isEnabled(),true);
+ await page.screenshot({path:'qa-aspm/03-wsjf.png',fullPage:false});
+});
+await check('Roadmap 7/3/1 and 3 excluded initiatives',async()=>{
+ await page.locator('#next').click();assert.deepEqual(await page.locator('.lane h3').allTextContents(),['NOW · 7','NEXT · 3','LATER · 1']);
+ assert.equal(await page.locator('.lane .panel').count(),11);for(const id of ['RM-04','RM-12','RM-14'])assert.equal(await page.locator('.lane').getByText(id,{exact:false}).count(),0);
+ await expectText(page.locator('#screen'),'Bewusst außerhalb der Roadmap');await page.screenshot({path:'qa-aspm/04-roadmap.png',fullPage:true});
+});
+await check('JSON export retains context and untested status',async()=>{
+ await page.locator('#next').click();const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#next').click()]);const file=await download.path();const r=JSON.parse(await fs.readFile(file,'utf8'));
+ assert.equal(r.case,'InnoSoft Solutions – digitales Finanzprodukt');assert.equal(r.goal,'Vertrauen und Skalierbarkeit sichern');assert.equal(r.roadmap.length,11);assert.equal(r.deferred.length,3);assert.equal(r.validation.results,null);assert.equal(r.validation.status,'not_tested');
+});
+await check('Reset and mobile layout 390 and 320 px',async()=>{
+ await page.locator('#reset').click();await page.getByRole('heading',{name:'Was soll das Finanzprodukt erreichen?'}).waitFor();
+ for(const width of [390,320]){await page.setViewportSize({width,height:844});for(const s of [0,2,3,4]){await page.locator('[data-step="'+s+'"]').click();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'horizontal overflow at '+width+' step '+s)}}
+ await page.screenshot({path:'qa-aspm/05-mobile.png',fullPage:false});
+});
+await check('No unhandled JavaScript errors',async()=>assert.deepEqual(errors,[]));
+}finally{await fs.writeFile('qa-aspm/report.json',JSON.stringify({results,errors},null,2));await browser.close()}
+console.log('RESULT: '+results.filter(x=>x.pass).length+'/'+results.length);
+if(results.some(x=>!x.pass))process.exitCode=1;
