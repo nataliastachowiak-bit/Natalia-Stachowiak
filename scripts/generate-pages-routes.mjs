@@ -47,7 +47,7 @@ const replaceTag = (html, pattern, value, label) => {
 const revision = process.env.GITHUB_SHA || 'local';
 const release = revision.slice(0, 10);
 const stamp = '<meta name="portfolio-release" content="' + release + '" />';
-const visible = '<aside aria-label="Portfolio release" style="position:relative;text-align:center;padding:8px 12px;color:#B9C4BD;background:#101714;font:11px system-ui,sans-serif">Portfolio · Build ' + release + '</aside>';
+const visible = '<aside aria-label="Portfolio release" style="position:fixed;bottom:2px;right:8px;z-index:5;pointer-events:none;color:#89968D;background:#080A09;font:9px system-ui,sans-serif">Build ' + release + '</aside>';
 const baseHtml = readFileSync(join(output, 'index.html'), 'utf8').replace('</head>',stamp+'\n</head>').replace('</body>',visible+'\n</body>');
 writeFileSync(join(output,'index.html'),baseHtml);
 writeFileSync(join(output,'release.json'),JSON.stringify({revision,release},null,2));
