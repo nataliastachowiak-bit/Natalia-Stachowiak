@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Language } from '../types';
 
@@ -11,9 +11,11 @@ interface BackToPortfolioProps {
 
 export const BackToPortfolio: React.FC<BackToPortfolioProps> = ({
   currentLang,
-  to = '/',
+  to,
   className = '',
 }) => {
+  const location=useLocation();
+  const destination=to ?? (location.pathname.startsWith('/projects/') ? '/projects' : '/');
   // Dynamically resolve active language: prop -> localStorage -> HTML lang -> 'de'
   const activeLang: Language =
     currentLang ||
@@ -35,12 +37,12 @@ export const BackToPortfolio: React.FC<BackToPortfolioProps> = ({
     pl: 'WRÓĆ',
   };
 
-  const desktopText = desktopLabels[activeLang] || desktopLabels.de;
-  const mobileText = mobileLabels[activeLang] || mobileLabels.de;
+  const desktopText = destination === '/projects' ? (activeLang==='pl'?'WRÓĆ DO PROJEKTÓW':activeLang==='en'?'BACK TO PROJECTS':'ZURÜCK ZU PROJEKTEN') : (desktopLabels[activeLang] || desktopLabels.de);
+  const mobileText = destination === '/projects' ? desktopText : (mobileLabels[activeLang] || mobileLabels.de);
 
   return (
     <Link
-      to={to}
+      to={destination}
       className={`group inline-flex items-center gap-2.5 sm:gap-3 py-2 px-1 text-xs font-semibold uppercase text-[#C7A35A] hover:text-[#F4F1EA] transition-colors duration-300 focus:outline-none ${className}`}
       aria-label={desktopText}
     >
