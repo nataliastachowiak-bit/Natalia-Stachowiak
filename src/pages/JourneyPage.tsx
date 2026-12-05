@@ -107,7 +107,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
       headlinePart1: 'Unterschiedliche Disziplinen.',
       headlinePart2: 'Eine Richtung.',
       subheadline:
-        'Von Naturwissenschaft und Umweltschutz zu digitalen Produkten und künstlicher Intelligenz.',
+        'Von Wissenschaft und Unternehmertum über Prozessoptimierung zu digitalen Produkten und KI.',
       certButton: 'Zertifikate',
       downloadCvText: 'CV herunterladen',
       closeModal: 'Schließen',
@@ -199,13 +199,13 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
           id: 'digital',
           num: '04',
           headline: 'DIGITALE TRANSFORMATION',
-          actionVerb: 'Verändern',
+          actionVerb: 'Optimieren',
           title: 'Digital Transformation Managerin (IHK) – laufend',
           shortDesc:
             'Laufende Weiterbildung: Fachdomänen mit moderner Technologie, Cloud-Workflows und KI-Potenzialen verbinden.',
           keyStrengths: [
             'Digitale Strategie & Roadmaps',
-            'KI- & Prozessautomatisierung',
+            'Prozessoptimierung & KI-Automatisierung',
             'Cloud- & Schnittstellen-Workflows',
           ],
           allCompetencies: [
@@ -276,7 +276,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
       headlinePart1: 'Different disciplines.',
       headlinePart2: 'One direction.',
       subheadline:
-        'From science and environmental protection to digital products and artificial intelligence.',
+        'From science and entrepreneurship through process optimization to digital products and AI.',
       certButton: 'Certificates',
       downloadCvText: 'Download CV',
       closeModal: 'Close',
@@ -368,13 +368,13 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
           id: 'digital',
           num: '04',
           headline: 'DIGITAL TRANSFORMATION',
-          actionVerb: 'Transform',
+          actionVerb: 'Optimize',
           title: 'Digital Transformation Manager (IHK) – in progress',
           shortDesc:
             'Ongoing training: connecting domain expertise with modern technology, cloud workflows, and applied AI potential.',
           keyStrengths: [
             'Digital strategy & roadmaps',
-            'AI & process automation',
+            'Process optimization & AI automation',
             'Cloud & API integrations',
           ],
           allCompetencies: [
@@ -712,7 +712,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
               </div>
               <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#F4F1EA] leading-tight">
                 <span>{t.headlinePart1} </span>
-                <span className="text-[#10B981]">{t.headlinePart2}</span>
+                <span className="italic text-[#C7A35A]">{t.headlinePart2}</span>
               </h1>
               <p className="font-sans text-xs sm:text-sm text-[#A9AEA9] leading-relaxed max-w-3xl">
                 {t.subheadline}
@@ -729,9 +729,9 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
                 <div>
                   <p className="journey-atlas-eyebrow">{t.eyebrow} / 01—06</p>
                   <h2 className="journey-atlas-title">
-                    {activeLang === 'de' ? 'Meine Karriere ist eine Entdeckungsreise.'
-                      : activeLang === 'pl' ? 'Moja kariera to podróż pełna odkryć.'
-                      : 'My career is a journey of discovery.'}
+                    {activeLang === 'de' ? 'Sechs Kapitel. Eine Vision.'
+                      : activeLang === 'pl' ? 'Sześć rozdziałów. Jedna wizja.'
+                      : 'Six chapters. One vision.'}
                   </h2>
                   <p className="journey-atlas-description">
                     {activeLang === 'de' ? 'Sechs Kapitel. Ein roter Faden. Wähle eine Station und entdecke die Geschichte dahinter.'
@@ -774,6 +774,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
                       <span className="journey-waypoint-action">{stage.actionVerb}</span>
                       <span className="journey-waypoint-heading">{stage.headline}</span>
                       <span className="journey-waypoint-subtitle">{stage.title}</span>
+                      <span className="journey-waypoint-strength">{stage.keyStrengths[0]}</span>
                       <span className="journey-waypoint-bottom">
                         <span>{t.detailsButtonText}</span>
                         <ArrowRight aria-hidden="true" />
@@ -900,6 +901,12 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
                   <p className="leading-relaxed">{detailModalStage.pmTransfer}</p>
                 </div>
               )}
+
+              <nav className="flex items-center justify-between gap-2 border-t border-[#C7A35A]/20 pt-3" aria-label={activeLang==='de'?'Karrierestationen':activeLang==='pl'?'Etapy kariery':'Career chapters'}>
+                <button type="button" disabled={detailModalStage.num==='01'} onClick={()=>setDetailModalStage(t.stages[Number(detailModalStage.num)-2])} className="min-h-[44px] text-sm text-[#C7A35A] disabled:opacity-30">← {activeLang==='de'?'Zurück':activeLang==='pl'?'Wstecz':'Previous'}</button>
+                <span className="text-xs font-mono text-[#B9C4BD]">{detailModalStage.num} / 06</span>
+                <button type="button" disabled={detailModalStage.num==='06'} onClick={()=>setDetailModalStage(t.stages[Number(detailModalStage.num)])} className="min-h-[44px] text-sm text-[#C7A35A] disabled:opacity-30">{activeLang==='de'?'Weiter':activeLang==='pl'?'Dalej':'Next'} →</button>
+              </nav>
 
               {/* Modal Footer: Link to Certificates and Close button */}
               <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#0F5C46]/30">
