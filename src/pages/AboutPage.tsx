@@ -7,7 +7,7 @@ import { PageTransition } from '../components/PageTransition';
 import { BackToPortfolio } from '../components/BackToPortfolio';
 import { resolveAssetUrl } from '../utils/assetPath';
 
-const PersonalStoryDialog = React.lazy(() => import('../components/PersonalStoryDialog').then((m) => ({ default: m.PersonalStoryDialog })));
+import { PersonalStoryDialog } from '../components/PersonalStoryDialog';
 
 const personalNightImage = resolveAssetUrl('/assets/personal-evening.avif');
 
@@ -62,7 +62,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   loading="eager"
                   decoding="async"
                   onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = ABOUT_IMAGE;
+                    if (e.currentTarget.getAttribute('src') !== ABOUT_IMAGE) e.currentTarget.src = ABOUT_IMAGE;
                   }}
                   className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                   fetchPriority="high"
