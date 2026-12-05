@@ -15,7 +15,7 @@ export const DEFAULT_MEDIA: MediaAssets = {
   vinylImage: LOCKED_ASSETS.vinylImage,
   vinylAppUrl: '',
   dineEaseImage: LOCKED_ASSETS.dineEaseImage,
-  dineEaseAppUrl: '',
+  dineEaseAppUrl: 'https://dine-ease-automaton.lovable.app',
   dineEasePrototypeUrl: '',
   duBistNichtZuVielUrl: 'https://www.instagram.com/frau_en_power2026/',
   environixImage: LOCKED_ASSETS.environixImage,
@@ -109,7 +109,7 @@ export function getProjectActionLabel(projectId: string, lang: 'de' | 'en' | 'pl
     case 'gain':
       return lang === 'pl' ? 'OTWÓRZ GAIN APP' : lang === 'en' ? 'OPEN GAIN APP' : 'GAIN APP ÖFFNEN';
     case 'street-life':
-      return lang === 'pl' ? 'PROTOTYP / APP' : lang === 'en' ? 'PROTOTYPE / APP' : 'PROTOTYP / APP';
+      return lang === 'pl' ? 'TESTUJ PROTOTYP' : lang === 'en' ? 'TRY PROTOTYPE' : 'PROTOTYP TESTEN';
     case 'vinyl':
       return lang === 'pl' ? 'OTWÓRZ VINYL APP' : lang === 'en' ? 'OPEN VINYL APP' : 'VINYL APP ÖFFNEN';
     case 'dine-ease':
