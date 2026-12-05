@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const root='https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/';
 await fs.mkdir('qa-portfolio',{recursive:true});
 const results=[];
-const routes=['','about','journey','projects','projects/aspm-ai','certificates','contact','book','privacy','projects/circulartwin-ai','projects/ai-building-concept','projects/ecomargin-ai'];
+const routes=['','about','how-i-work','journey','projects','projects/aspm-ai','certificates','contact','book','privacy','projects/circulartwin-ai','projects/ai-building-concept','projects/ecomargin-ai','projects/environix','projects/gain','projects/streetlife','projects/vinyl-ai','projects/dine-ease','projects/resourceloop-ai'];
 for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',chromium,1366],['chromium',chromium,390],['webkit',webkit,320]]){
  const browser=await browserType.launch({headless:true});
  const ctx=await browser.newContext({viewport:{width,height:width===1366?768:900},locale:'de-DE'});
@@ -36,7 +36,12 @@ for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',
    Object.assign(info,geometry);console.log('HEIGHT | '+name+' | '+JSON.stringify(geometry));
    if(route==='certificates'&&width<=480){assert.equal(await page.locator('.edition-shelf-albums').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1,'mobile records not stacked');}
    if(route==='journey'){assert.equal(await page.locator('.journey-waypoint').count(),6);for(let n=0;n<6;n++){await page.locator('.journey-waypoint').nth(n).click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});}}
-   if(route.startsWith('projects/')){
+   if(route==='how-i-work'){await page.locator('#how-i-work-heading').waitFor();const enterprise=page.locator('details').filter({has:page.locator('#enterprise-transformation')});await enterprise.locator('summary').click();await page.locator('#enterprise-heading').waitFor();}
+   if(route==='projects'){for(const url of ['https://aspm-ai.onrender.com/','https://natflixgain.base44.app','https://dine-ease-automaton.lovable.app'])assert.ok(await page.locator('a[href="'+url+'"]').count(),'missing product link '+url);}
+   if(route==='projects/resourceloop-ai'){await page.locator('details#resourceloop[open]').waitFor();}
+   if(route.startsWith('projects/')&&route!=='projects/resourceloop-ai'){
+    assert.ok(await page.locator('main a[href$="/projects"]').count(),'missing return to projects');
+
     const chapters=page.locator('details:has(> summary):has(> section)');
     for(let i=0;i<await chapters.count();i++){
       const chapter=chapters.nth(i),summary=chapter.locator(':scope > summary'),body=chapter.locator(':scope > section');
@@ -44,6 +49,7 @@ for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',
       assert.ok(await body.innerText(),'empty chapter '+i);
       await summary.click();await body.waitFor({state:'hidden',timeout:5000});
     }
+    assert.ok(await chapters.count()>0,'missing case study chapters');
     console.log('CHAPTERS | '+name+' | '+await chapters.count());
    }
    if(route==='projects'){
@@ -69,6 +75,7 @@ for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',
     await dialog.waitFor({state:'hidden'});
    }
    if(route==='contact'){assert.ok(await page.locator('a[href^="mailto:"]').count());assert.ok(await page.locator('a[href^="tel:"]').count());}
+   assert.deepEqual(errors,[],'JavaScript errors after interaction');
    if(width===1440){
     const urls=await page.locator('a[href]').evaluateAll(els=>[...new Set(els.map(a=>a.href).filter(h=>h.startsWith(location.origin+'/Natalia-Stachowiak/')&&!h.includes('#')))]);
     const broken=[];
