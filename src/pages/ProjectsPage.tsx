@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Sparkles, Layers, ShieldCheck, Compass, Info, CheckCircle2, Eye, X } from 'lucide-react';
 import { Language, MediaAssets, ProjectData } from '../types';
 import { PROJECTS } from '../data/portfolioData';
@@ -25,20 +25,17 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   isReadOnly = false,
 }) => {
   const [selectedFilter, setSelectedFilter] = useState<ProjectFilter>('all');
-  const [resourceDetailsOpen,setResourceDetailsOpen]=useState(window.location.hash==='#resourceloop');
+  const {hash}=useLocation();
+  const [resourceDetailsOpen,setResourceDetailsOpen]=useState(hash==='#resourceloop');
   const [resourceLoopExpanded, setResourceLoopExpanded] = useState<boolean>(false);
   const [selectedModalImage, setSelectedModalImage] = useState<{ src: string; title: string } | null>(null);
 
   useEffect(() => {
-    if (['#resourceloop', '#aspm-ai'].includes(window.location.hash)) {
-      if(window.location.hash==="#resourceloop") setResourceDetailsOpen(true);
-      const el = document.getElementById(window.location.hash.slice(1));
-      if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 120);
-      }
-    }
-  }, []);
-
+    if (!['#resourceloop','#aspm-ai'].includes(hash)) return;
+    if(hash==='#resourceloop') setResourceDetailsOpen(true);
+    const timer=window.setTimeout(()=>document.getElementById(hash.slice(1))?.scrollIntoView({block:'start'}),120);
+    return ()=>window.clearTimeout(timer);
+  }, [hash]);
   // Selected work projects (excluding personal book which has dedicated /book route)
   const priorityIds = ['environix', 'circulartwin-ai', 'gain', 'ecomargin-ai', 'ai-building-concept'];
   const priorityRank = (id: string) => { const index = priorityIds.indexOf(id); return index < 0 ? priorityIds.length : index; };
