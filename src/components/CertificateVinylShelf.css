@@ -126,3 +126,16 @@
  .edition-album-category {font-size:14px;min-height:0;}
  .edition-album-count {font-size:12px;}
 }
+
+/* Desktop record shelf: retain square artwork and reduce empty vertical space. */
+@media (min-width:1101px) {
+ .edition-collection-header {margin-bottom:8px;gap:12px;}
+ .edition-collection-quote {font-size:clamp(23px,2.4vw,34px);margin-top:5px;}
+ .edition-collection-quote-subtitle,.edition-collection-intro {margin-top:4px;line-height:1.4;}
+ .edition-shelf-scroll {padding:8px 10px 12px;}
+ .edition-shelf-albums {max-width:1000px;margin-inline:auto;}
+ .edition-album-caption {min-height:54px;padding-top:7px;}
+ .edition-album-count {margin-top:3px;}
+ .edition-shelf-controls {margin-top:6px;}
+ .edition-collection-footnote {margin-top:8px;}
+}
