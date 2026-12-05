@@ -1,123 +1,39 @@
 # Natalia Stachowiak | Product & Innovation Management
 
-**Technical & Digital Products · AI · Digital Transformation · Sustainable Industry**
+**Science · Business · Technology**
 
-**Turning problems into products.**  
-Powered by Science. Inspired by People.
+I combine an M.Sc. in Chemistry, entrepreneurial manufacturing experience and technical environmental innovation with product discovery, agile delivery and AI-assisted decision support. I am looking for Product Manager, Product Owner or Innovation Manager roles in technical and digital products, particularly in industry and sustainable transformation.
 
-I combine twelve years of entrepreneurial leadership in manufacturing, scientific expertise and industrial and environmental experience with product management, digital transformation and AI. My focus is on commercially viable, customer-oriented and sustainable technical and digital products.
-
-**[Explore my portfolio website](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/)** · [My professional journey](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/journey) · [Qualifications and learning](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/certificates)
-
-## Career focus
-
-Open to Product Manager (technical, digital and AI products), Product Owner and Innovation Manager roles, particularly in industry, manufacturing and sustainable digitalisation. Digital transformation, process optimisation, change management and business operations complement this profile.
-
-## What I bring
-
-- **Product Discovery & Strategy:** problem framing, expert interviews, evidence mapping, hypotheses, prioritisation, roadmaps and MVP definition.
-- **Business & Production:** twelve years of entrepreneurial leadership in manufacturing; experience with people, customers, quality, budgets and commercial decisions.
-- **Scientific & Technical Expertise:** M.Sc. Chemistry, postgraduate environmental studies, research, environmental operations and technical innovation in water supply.
-- **Agile Product Management:** PSPO I, PSM I, Scrum, backlog management and iterative validation.
-- **AI & Digital Transformation:** explainable decision support, data-informed workflows, prototyping and process optimisation.
-- **Enterprise learning:** SAP Signavio, ServiceNow ITSM fundamentals, cloud concepts, change management and business value.
+**[Portfolio](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/) · [LinkedIn](https://www.linkedin.com/in/natalia-stachowiak-0a8449306) · [Email](mailto:wsb.natalia@gmail.com) · [CV & contact](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/contact/)**
 
 ## Featured case study — ResourceLoop AI
 
-**Circular renovation · Scan-to-Decision · AI-assisted decision support**
+**Turning complex renovation decisions into structured, evidence-informed product workflows.**
 
-ResourceLoop AI explores how technical, environmental and economic evidence can support transparent renovation decisions when material, condition and compliance data are incomplete.
+- **Discovery:** documented seven expert discussions with eight participants; synthesised findings in an Evidence Matrix.
+- **Product decisions:** narrowed the IHK MVP to an aluminium façade component; structured five circular renovation options and made missing evidence and follow-up checks visible.
+- **Delivery:** developed a mobile Scan-to-Decision demonstrator and a separate full-stack implementation with Resource DNA, Data Trust, Circular Decision Compass and Decision Memory.
 
-### Research & evidence-based product development
+The Lovable link shows the original scanner demonstrator, not the complete V2 full-stack application. Research records and technical implementation are distinct from measured user outcomes; independent source verification and user validation remain separate quality gates.
 
-The research findings are based on seven documented expert discussions with eight professionals. Findings were systematically analysed, recorded in the Evidence Matrix and used to inform product decisions, requirements prioritisation and the MVP definition.
+**[ResourceLoop AI case study](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/projects#resourceloop) · [Scanner demonstrator](https://scan-to-sure-decision.lovable.app/)**
 
-| Research indicator | Documented status (27 November 2026) |
-| --- | --- |
-| Expert discussions / participants | 7 / 8 |
-| Research register | 155 entries |
-| Case reconstructions | Two cases and one partial case, not product tests |
-| Documented MVP user tests | 0 |
+Future enterprise integration explores approved workflows and material, maintenance and cost data through ServiceNow and SAP, with SAP Signavio for process modelling. These integrations are proposed extensions outside the current IHK MVP.
 
-**Evidence chain:** Expert Discovery → Research Synthesis → Evidence Matrix → Problem & Opportunity Definition → Product Strategy → Product Development → Product Validation (pending).
+## Further product experience
 
-Research documentation and independent source verification are distinct. Independent verification of original interview records remains open.
+**ASPM AI (powered by NACE):** an independent full-stack product for structured discovery, prioritisation, roadmapping and project evidence. [Hosted release candidate](https://aspm-ai.onrender.com/) · [Interactive case-study demo](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/aspm-ai-demo/) · [Case study](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/projects/aspm-ai/)
 
-### Current IHK MVP
+[Explore all projects](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/projects/) — industrial resource management, circular product intelligence, building AI, hospitality and consumer apps.
 
-The deliberately narrow use case is an aluminium façade component. The demonstrator compares KEEP, REPAIR/REUSE, REFURBISH, REMANUFACTURE and RECYCLE. The mobile scan workflow captures visible observations, flags uncertainty and prompts follow-up checks. Hidden damage, composition, structural safety and residual service life cannot be established from a photo alone.
+## Background & qualifications
 
-The full-stack source code includes the scanner, Resource DNA, Data Trust, Circular Decision Compass and Decision Memory, as well as an AI interface with a labelled simulation mode. Technical end-to-end acceptance, instructor approval and measured user outcomes remain pending. This is not a production-ready diagnostic tool or a verified environmental-impact calculation.
+- Scientific and technical expertise: M.Sc. Chemistry, postgraduate environmental studies, research, municipal environmental work and technical innovation in water supply.
+- Entrepreneurial manufacturing experience, complemented by PSPO I, PSM I and ongoing Digital Transformation Manager (IHK) training.
+- Enterprise learning: completed SAP Signavio course (not certification); ServiceNow ITSM learning in progress. German B2 documented, C1 in preparation.
 
-### Long-term product strategy — Enterprise Integration
-
-One product, multiple enterprise systems. ResourceLoop AI retains its decision-support focus; existing enterprise systems could execute approved actions and return results.
-
-| Roadmap | Scope |
-| --- | --- |
-| V2.1 — NOW | IHK MVP, technical acceptance, baseline, user tests and documentation |
-| V2.2 — NEXT | Integration readiness: component IDs, API, mapping, data trust and security (ENT-01/05) |
-| V3.0 — LATER | Proposed ServiceNow integration: service requests, approvals and status (ENT-02) |
-| V3.1 — LATER | Proposed SAP S/4HANA integration: material, cost and maintenance data (ENT-03) |
-| V3.2 — LATER | SAP Signavio process modelling and business-value feedback (ENT-04/06) |
-| V4.0 — VISION | Enterprise pilot and optional additional connectors (ENT-07/08) |
-
-All enterprise integrations are post-MVP backlog ideas, not implemented or validated. The 16-day IHK project scope remains unchanged. Roadmap sequencing is provisional.
-
-**[Explore ResourceLoop AI](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/projects#resourceloop)** · [Open the Scan-to-Decision demonstrator](https://scan-to-sure-decision.lovable.app/)
-
-## Independent product — ASPM AI (powered by NACE)
-
-ASPM AI is a separate full-stack product for guided project and product management. Its shared workflow connects research, evidence, prioritisation, delivery, validation and reporting. NACE recommends next steps from saved project status; ResourceLoop AI is a separate product and reference case.
-
-**Technical release candidate (4 December 2026, `2cf4fdc`):** 81/81 automated tests and 12/12 browser checks passed. User pilot EXP-01 (target 5–7 volunteers), market validation and a potential subscription SaaS business model are planned. No confirmed public deployment, real pilot outcomes or revenue claimed.
-
-[Explore ASPM AI case study](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/projects/aspm-ai)
-
-## Other selected projects
-
-| Project | Product focus |
-| --- | --- |
-| eNvironix AI | Industrial SME energy, water and wastewater decision support |
-| CircularTwin AI | Conceptual product intelligence, material data and circular decisions |
-| NatflixGain | Digital product discovery, UX and an A/B-testing exercise |
-| EcoMargin AI | Hospitality operations, resource efficiency and data-informed decisions |
-
-Project maturity is indicated in each case study. Concepts and prototypes are not presented as deployed customer solutions.
-
-## Professional qualifications and continuing education
-
-- M.Sc. Chemistry and postgraduate environmental studies.
-- Professional Scrum Product Owner I (PSPO I) and Professional Scrum Master I (PSM I), Scrum.org.
-- IBM / edX Agile and Scrum Fundamentals (CD0116EN).
-- Google Cloud / edX: Deploying SAP on Google Cloud.
-- Digital Transformation Manager (IHK) training **in progress; certification pending**.
-- SAP Signavio: learning course completed, without SAP certification.
-- ServiceNow ITSM: learning course in progress; no CSA certification or production implementation experience claimed.
-- AI, product management and cloud learning: see the portfolio for individual credentials and their status.
-- German: telc B2 documented; C1 in preparation, not certified.
-
-## About this website
-
-Built with **React, TypeScript, Vite and Tailwind CSS** and deployed via **GitHub Pages**. Content is available in German, English and Polish.
-
-### Local development
-
-```bash
-npm ci
-npm run dev
-```
-
-### GitHub Pages build
-
-```bash
-npm run build:gh
-```
-
-## Contact
-
-**[Contact me through my portfolio](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/contact)**
+[Professional journey](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/journey/) · [Qualifications](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/certificates/) · [How I Work](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/how-i-work/)
 
 ---
 
-Qualifications, completed learning courses and ongoing training are distinguished throughout the portfolio. Publicly shared documents should have unnecessary personal identifiers redacted.
+Portfolio website: React, TypeScript, Vite and Tailwind CSS; German, English and Polish. Local development: `npm ci` and `npm run dev`. GitHub Pages build: `npm run build:gh`.
