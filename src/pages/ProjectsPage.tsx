@@ -25,11 +25,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   isReadOnly = false,
 }) => {
   const [selectedFilter, setSelectedFilter] = useState<ProjectFilter>('all');
+  const [resourceDetailsOpen,setResourceDetailsOpen]=useState(window.location.hash==='#resourceloop');
   const [resourceLoopExpanded, setResourceLoopExpanded] = useState<boolean>(false);
   const [selectedModalImage, setSelectedModalImage] = useState<{ src: string; title: string } | null>(null);
 
   useEffect(() => {
     if (['#resourceloop', '#aspm-ai'].includes(window.location.hash)) {
+      if(window.location.hash==="#resourceloop") setResourceDetailsOpen(true);
       const el = document.getElementById(window.location.hash.slice(1));
       if (el) {
         setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 120);
@@ -131,7 +133,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         <AspmProductFeature currentLang={currentLang} />
 
         {/* FEATURED CASE STUDY: ResourceLoop AI – Circular Renovation */}
-        <section id="resourceloop" className="scroll-mt-24 relative z-10 rounded-2xl border border-[#C7A35A]/50 bg-gradient-to-b from-[#0F5C46]/20 via-[#101412] to-[#080A09] p-6 sm:p-8 shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
+        <details id="resourceloop" open={resourceDetailsOpen} onToggle={e=>setResourceDetailsOpen(e.currentTarget.open)} className="scroll-mt-24 relative z-10 rounded-2xl border border-[#C7A35A]/50 bg-gradient-to-b from-[#0F5C46]/20 via-[#101412] to-[#080A09] p-6 sm:p-8 shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
+          <summary className="cursor-pointer font-serif text-xl text-[#F4F1EA] py-1"><span className="ml-2">ResourceLoop AI · {currentLang==='de'?'Research, Methodik & Roadmap':currentLang==='pl'?'Badania, metodyka i roadmapa':'Research, methodology & roadmap'}</span></summary>
+          <div className="mt-2">
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
@@ -263,7 +268,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             </div>
             <p className="text-xs text-[#A9AEA9]">{currentLang === 'de' ? 'Reihenfolge und Freigaben sind Planungshypothesen. Keine verbindlichen Termine, keine produktiven Integrationen, kein zweites Produkt.' : currentLang === 'pl' ? 'Kolejność i akceptacje są założeniami planistycznymi. Bez wiążących terminów, wdrożeń produkcyjnych i drugiego produktu.' : 'Sequence and approvals are planning hypotheses. No committed dates, production integrations or second product.'}</p>
           </div>
-        </section>
+        </div>
+        </details>
 
         <h2 className="relative z-10 font-serif text-2xl text-[#F4F1EA]">{currentLang === 'de' ? 'Weitere Projekte' : currentLang === 'pl' ? 'Pozostałe projekty' : 'Other projects'}</h2>
         {/* ============================================================ */}
@@ -314,7 +320,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         </div>
 
         {/* Projects Grid: 2-3 per row on Desktop, 2 on Tablet, 1 on Mobile */}
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {filteredProjects.map((p) => {
             const fallbackImg = getLockedAsset(p.mediaKey);
             const imgSrc = mediaAssets[p.mediaKey as keyof MediaAssets] || fallbackImg;
@@ -325,13 +331,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                 key={p.id}
                 to={getProjectPath(p)}
                 aria-label={currentLang === 'de' ? 'Fallstudie ' + p.name : currentLang === 'pl' ? 'Studium ' + p.name : 'Case study ' + p.name}
-                className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A35A] rounded-2xl border border-[#0F5C46]/30 bg-[#101412] p-4 transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#141A16] flex flex-col justify-between shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
+                className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A35A] rounded-2xl border border-[#0F5C46]/30 bg-[#101412] p-3 transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#141A16] flex flex-col justify-between shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
               >
                 <div>
                   {/* Image with uniform aspect ratio */}
                   <div
-                    className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#C7A35A]/20 bg-[#080A09]"
-                    style={{ aspectRatio: '16 / 10' }}
+                    className="relative aspect-[16/7] w-full overflow-hidden rounded-xl border border-[#C7A35A]/20 bg-[#080A09]"
+                    style={{ aspectRatio: '16 / 7' }}
                   >
                     <img
                       src={imgSrc}
@@ -372,12 +378,12 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                   </div>
 
                   {/* Short Description */}
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#A9AEA9] line-clamp-3">
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#A9AEA9] line-clamp-2">
                     {p.description[currentLang] || p.description.de}
                   </p>
 
                   {/* 2-4 Small Tags */}
-                  <div className="mt-3.5 flex flex-wrap gap-1.5 text-[11px]">
+                  <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                     {p.tags.slice(0, 4).map((tag, idx) => (
                       <span
                         key={idx}
@@ -390,7 +396,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                 </div>
 
                 {/* Card Footer CTA */}
-                <div className="mt-5 pt-3.5 border-t border-[#C7A35A]/15 flex items-center justify-between">
+                <div className="mt-2 pt-2 border-t border-[#C7A35A]/15 flex items-center justify-between">
                   <span className="font-sans text-xs font-semibold tracking-wider text-[#C7A35A] uppercase group-hover:text-[#F4F1EA] transition-colors">
                     {currentLang === 'de' ? 'CASE STUDY ANSEHEN →' : currentLang === 'pl' ? 'ZOBACZ CASE STUDY →' : 'VIEW CASE STUDY →'}
                   </span>
