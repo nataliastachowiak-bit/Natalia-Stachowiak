@@ -172,8 +172,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               {[
                 {icon:BriefcaseBusiness,value:currentLang==='de'?'12 Jahre':currentLang==='pl'?'12 lat':'12 years',label:currentLang==='de'?'Unternehmertum':currentLang==='pl'?'Przedsiębiorczość':'Entrepreneurship',detail:currentLang==='de'?'Unternehmensführung':currentLang==='pl'?'Zarządzanie firmą':'Business leadership',to:'/journey'},
                 {icon:GraduationCap,value:'M.Sc.',label:currentLang==='de'?'Chemie':currentLang==='pl'?'Chemia':'Chemistry',detail:currentLang==='de'?'Umweltschutz (Aufbaustudium)':currentLang==='pl'?'Ochrona środowiska (studia podyplomowe)':'Environmental protection (postgraduate studies)',to:'/about'},
-                {icon:Target,value:'PSPO I',label:'Product Owner',detail:'Scrum.org',to:'/certificates'},
-                {icon:UsersRound,value:'PSM I',label:'Scrum Master',detail:'Scrum.org',to:'/certificates'}
+                {icon:UsersRound,value:'PSM I',label:'Scrum Master',detail:'Scrum.org',to:'/certificates'},
+                {icon:Target,value:'PSPO I',label:'Product Owner',detail:'Scrum.org',to:'/certificates'}
               ].map(({icon:Icon,value,label,detail,to})=><Link key={value} to={to} className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#C7A35A]/35 bg-gradient-to-br from-[#16392C] via-[#111F19] to-[#101714] px-3 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E4C780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E4C780] motion-reduce:transform-none">
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E4C780]/80 to-transparent"/>
                 <div className="flex items-center justify-between gap-1">
