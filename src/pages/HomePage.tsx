@@ -159,8 +159,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl xl:text-6xl font-normal tracking-tight text-[#F4F1EA] leading-[1.05]">
-                {t.headlinePart1} <br />
+              <h1 className="font-serif text-[clamp(1.125rem,5.15vw,2.65rem)] sm:text-[clamp(2rem,4.6vw,3rem)] lg:text-[clamp(1.65rem,3.15vw,2.85rem)] font-normal tracking-tight text-[#F4F1EA] leading-[1.15] whitespace-nowrap">
+                {t.headlinePart1}{' '}
                 <span className="italic text-[#C7A35A]">{t.headlinePart2}</span>
               </h1>
             </div>
