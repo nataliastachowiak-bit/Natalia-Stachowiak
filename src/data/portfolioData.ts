@@ -125,9 +125,9 @@ export const PROJECTS: ProjectData[] = [
       }
     ],
     "prototype": {
-      "de": "Technischer Release-Kandidat vom 04.12.2026 (Commit 2cf4fdc): 81/81 automatisierte Tests und 12/12 Browserprüfungen erfolgreich; Lint und Build bestanden. Die Tests umfassen u. a. IHK Journey, Formularprozess, Evidence Studio und ResourceLoop-Navigation. Der Quellcode ist privat; eine öffentliche Live-App wird noch nicht angeboten.",
-      "en": "Technical release candidate dated 4 December 2026 (commit 2cf4fdc): 81/81 automated tests and 12/12 browser checks passed, including lint and build. Tested flows include IHK Journey, forms, Evidence Studio and ResourceLoop navigation. Source code is private; no public live app is offered yet.",
-      "pl": "Techniczny kandydat do wydania z 4.12.2026 (commit 2cf4fdc): 81/81 testów automatycznych i 12/12 testów przeglądarkowych zaliczonych, lint i build poprawne. Testy obejmują m.in. IHK Journey, formularze, Evidence Studio oraz nawigację ResourceLoop. Kod jest prywatny; publiczna aplikacja nie jest jeszcze udostępniona."
+      "de": "Technischer Release-Kandidat vom 04.12.2026 (Commit 2cf4fdc): 81/81 automatisierte Tests und 12/12 Browserprüfungen erfolgreich; Lint und Build bestanden. Die Tests umfassen u. a. IHK Journey, Formularprozess, Evidence Studio und ResourceLoop-Navigation. Der Quellcode ist privat. Ein separat gehosteter Release-Kandidat ist verlinkt; die öffentliche Pilotfreigabe ist noch nicht bestätigt.",
+      "en": "Technical release candidate dated 4 December 2026 (commit 2cf4fdc): 81/81 automated tests and 12/12 browser checks passed, including lint and build. Tested flows include IHK Journey, forms, Evidence Studio and ResourceLoop navigation. Source code is private. A separately hosted release candidate is linked; public pilot approval is not yet confirmed.",
+      "pl": "Techniczny kandydat do wydania z 4.12.2026 (commit 2cf4fdc): 81/81 testów automatycznych i 12/12 testów przeglądarkowych zaliczonych, lint i build poprawne. Testy obejmują m.in. IHK Journey, formularze, Evidence Studio oraz nawigację ResourceLoop. Kod jest prywatny. Udostępniono link do hostowanej wersji testowej; zgoda na publiczny pilotaż nie jest jeszcze potwierdzona."
     },
     "usabilityTesting": {
       "de": "EXP-01 ist vorbereitet: 5–7 freiwillige Teilnehmende als Ziel; Vergleich gleicher Aufgaben in Excel/Miro und ASPM AI. Messgrößen: Zeit, Aufgabenerfolg, Fehler, Toolwechsel und Nutzenbewertung. Reale Pilotmesswerte und Marktvalidierung liegen noch nicht vor.",
