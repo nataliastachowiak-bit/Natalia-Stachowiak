@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local AI Studio temporary artifacts and browser QA output
+.aistudio/
+.aspm-qa/
+qa-portfolio/
+qa-aspm/
