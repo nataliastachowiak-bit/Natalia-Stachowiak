@@ -2,7 +2,7 @@
 
 **Science · Business · Technology**
 
-I combine an M.Sc. in Chemistry, entrepreneurial manufacturing experience and technical environmental innovation with product discovery, agile delivery and AI-assisted decision support. I am looking for Product Manager, Product Owner or Innovation Manager roles in technical and digital products, particularly in industry and sustainable transformation.
+I combine an M.Sc. in Chemistry, twelve years of manufacturing leadership at RoNa Art (2007–2019) and environmental engineering experience with product discovery, agile delivery and AI-assisted decision support. I am looking for Product Manager, Product Owner or Innovation Manager roles in technical and digital products, particularly in industry and sustainable transformation.
 
 **[Portfolio](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/) · [LinkedIn](https://www.linkedin.com/in/natalia-stachowiak-0a8449306) · [Email](mailto:wsb.natalia@gmail.com) · [CV & contact](https://nataliastachowiak-bit.github.io/Natalia-Stachowiak/contact/)**
 
@@ -28,7 +28,7 @@ Future enterprise integration explores approved workflows and material, maintena
 
 ## Background & qualifications
 
-- Scientific and technical expertise: M.Sc. Chemistry, postgraduate environmental studies, research, municipal environmental work and technical innovation in water supply.
+- Scientific and technical expertise: M.Sc. Chemistry, postgraduate environmental studies, research, municipal environmental work (2009–2015) and technical innovation in water supply at Stadtwerke Bad Oeynhausen AöR (04/2023–09/2024). The municipal role partly overlapped with entrepreneurship.
 - Entrepreneurial manufacturing experience, complemented by PSPO I, PSM I and ongoing Digital Transformation Manager (IHK) training.
 - Enterprise learning: completed SAP Signavio course (not certification); ServiceNow ITSM learning in progress. German B2 documented, C1 in preparation.
 
