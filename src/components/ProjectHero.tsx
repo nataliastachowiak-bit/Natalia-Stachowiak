@@ -96,7 +96,7 @@ export const ProjectHero: React.FC<ProjectHeroProps> = ({
                 : (currentLang === 'de' ? 'Interaktiver Zugang & Live-App:' : currentLang === 'pl' ? 'Interaktywny dostęp i aplikacja na żywo:' : 'Interactive Access & Live App:')}
             </span>
             <p className="text-xs text-[#A9AEA9] mt-0.5">
-              {project.id === 'aspm-ai' ? (currentLang === 'de' ? 'Interaktive InnoSoft-Fallstudie mit fiktiven Finanzproduktdaten. Ohne Anmeldung. Vollprodukt bleibt privat.' : currentLang === 'pl' ? 'Interaktywne studium przypadku InnoSoft z fikcyjnymi danymi. Bez logowania. Pełny produkt pozostaje prywatny.' : 'Interactive InnoSoft case study using fictional financial product data. No sign-in. Full product remains private.') : project.pdfUrl ? (
+              {project.id === 'aspm-ai' ? (currentLang === 'de' ? 'Interaktive InnoSoft-Fallstudie mit fiktiven Finanzproduktdaten. Ohne Anmeldung. Separat gehosteter Release-Kandidat; Pilotfreigabe offen.' : currentLang === 'pl' ? 'Interaktywne studium przypadku InnoSoft z fikcyjnymi danymi. Bez logowania. Osobno hostowana wersja testowa; pilotaż wymaga akceptacji.' : 'Interactive InnoSoft case study using fictional financial product data. No sign-in. Separately hosted release candidate; pilot approval pending.') : project.pdfUrl ? (
                 <>
                   {currentLang === 'de'
                     ? 'Vollständiger IHK-Projektbericht hinterlegt: '
@@ -148,6 +148,7 @@ export const ProjectHero: React.FC<ProjectHeroProps> = ({
               </a>
             )}
 
+            {project.id === 'aspm-ai' && <a href="https://aspm-ai.onrender.com/" target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center gap-2 rounded-full border border-[#C7A35A]/50 bg-[#101412] px-5 py-2.5 text-xs font-semibold text-[#F4F1EA] hover:bg-[#063D2F]">{currentLang==='de'?'Vollprodukt · Release-Kandidat':currentLang==='pl'?'Pełna aplikacja · wersja testowa':'Full product · release candidate'}<ExternalLink className="h-4 w-4"/></a>}
             {project.id === 'street-life' && onOpenVideoModal && (
               <button
                 type="button"
