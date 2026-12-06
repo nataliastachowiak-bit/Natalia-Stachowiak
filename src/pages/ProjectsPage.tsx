@@ -96,7 +96,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-5 space-y-5 sm:space-y-6">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-5 space-y-3 sm:space-y-4">
         {/* Subtle Ambient Background Accent */}
         <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-[#0F5C46]/15 blur-[160px]" />
 
@@ -138,32 +138,33 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           {caseStudies.map(p=><Link key={p.id} to={getProjectPath(p)} className="rounded-full border border-[#0F5C46]/50 px-3 py-2 text-[#F4F1EA] hover:border-[#C7A35A]">{p.name}</Link>)}
         </nav>
         <AspmProductFeature currentLang={currentLang} />
-        <section id="servicenow-isi" className="relative z-10 scroll-mt-24 overflow-hidden rounded-2xl border border-[#C7A35A]/40 bg-[#101714] p-5 sm:p-8">
-          <div className="grid gap-8 lg:grid-cols-2 items-center">
-            <div className="space-y-4">
+        <details id="servicenow-isi" className="relative z-10 scroll-mt-24 overflow-hidden rounded-2xl border border-[#C7A35A]/40 bg-[#101714] p-3">
+          <summary className="cursor-pointer text-[#F4F1EA] font-serif text-lg"><span className="ml-1">ServiceNow · Industrial Service Intelligence</span><span className="ml-2 text-xs font-sans text-[#C7A35A]">ITSM · CMDB · Workflow Automation</span></summary>
+          <div className="mt-3 grid gap-3 lg:grid-cols-2 items-start">
+            <div className="space-y-2">
               <p className="text-xs tracking-[0.22em] text-[#C7A35A] uppercase">ServiceNow · Hands-on case study · PDI</p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#F4F1EA]">Industrial Service Intelligence</h2>
-              <p className="text-[#C7A35A] text-lg">From incident to intelligent response.</p>
+              <h2 className="font-serif text-lg sm:text-xl text-[#F4F1EA]">Industrial Service Intelligence</h2>
+              <p className="text-[#C7A35A] text-sm">From incident to intelligent response.</p>
               <p className="text-sm leading-relaxed text-[#A9AEA9]">An independent industrial ITSM simulation exploring incident management, configuration relationships, service levels and automated escalation in ServiceNow.</p>
               <div className="flex flex-wrap gap-2">{['ITSM','CMDB','SLA','Flow Designer','Quality Assurance'].map(t=><span key={t} className="rounded-full border border-[#C7A35A]/30 px-3 py-1 text-xs text-[#F4F1EA]">{t}</span>)}</div>
             </div>
-            <div className="rounded-xl border border-[#C7A35A]/25 bg-[#063D2F]/40 p-5">
-              <p className="text-xs tracking-widest text-[#C7A35A] mb-4">WORKFLOW ARCHITECTURE</p>
-              {['Industrial incident · P1','CMDB & support assignment','SLA lifecycle','Escalation & task creation','Quality checks & evidence'].map((step,i)=><div key={step} className="flex items-center gap-3 mb-2"><span className="text-[#C7A35A] font-mono text-xs">0{i+1}</span><div className="flex-1 rounded-lg border border-[#C7A35A]/25 bg-[#101714] px-4 py-3 text-sm text-[#F4F1EA]">{step}</div></div>)}
+            <div className="rounded-xl border border-[#C7A35A]/25 bg-[#063D2F]/40 p-3">
+              <p className="text-xs tracking-widest text-[#C7A35A] mb-2">WORKFLOW ARCHITECTURE</p>
+              {['Industrial incident · P1','CMDB & support assignment','SLA lifecycle','Escalation & task creation','Quality checks & evidence'].map((step,i)=><div key={step} className="flex items-center gap-3 mb-2"><span className="text-[#C7A35A] font-mono text-xs">0{i+1}</span><div className="flex-1 rounded-lg border border-[#C7A35A]/25 bg-[#101714] px-3 py-1.5 text-sm text-[#F4F1EA]">{step}</div></div>)}
             </div>
           </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {[
               ['Business challenge','Coordinate critical industrial IT incidents, clarify ownership and make escalation traceable.'],
               ['My role','Independent case study: process design, platform configuration, workflow testing and documentation.'],
               ['Solution architecture','Incident records, configuration items, assignment rules, SLA lifecycle and escalation tasks.'],
               ['Validation & limitations','Simulation in a personal developer instance. Original evidence and final execution logs are not yet published here. No production deployment or measured business impact is claimed.']
-            ].map(([title,body])=><details key={title} className="rounded-xl border border-[#C7A35A]/20 bg-[#080A09] p-4"><summary className="cursor-pointer text-[#F4F1EA] font-medium">{title}</summary><p className="mt-3 text-sm leading-relaxed text-[#A9AEA9]">{body}</p></details>)}
+            ].map(([title,body])=><details key={title} className="rounded-xl border border-[#C7A35A]/20 bg-[#080A09] p-2"><summary className="cursor-pointer text-[#F4F1EA] font-medium">{title}</summary><p className="mt-3 text-sm leading-relaxed text-[#A9AEA9]">{body}</p></details>)}
           </div>
-        </section>
+        </details>
 
         {/* FEATURED CASE STUDY: ResourceLoop AI – Circular Renovation */}
-        <details id="resourceloop" open={resourceDetailsOpen} onToggle={e=>setResourceDetailsOpen(e.currentTarget.open)} className="scroll-mt-24 relative z-10 rounded-2xl border border-[#C7A35A]/50 bg-gradient-to-b from-[#0F5C46]/20 via-[#101412] to-[#080A09] p-6 sm:p-8 shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
+        <details id="resourceloop" open={resourceDetailsOpen} onToggle={e=>setResourceDetailsOpen(e.currentTarget.open)} className="scroll-mt-24 relative z-10 rounded-2xl border border-[#C7A35A]/50 bg-gradient-to-b from-[#0F5C46]/20 via-[#101412] to-[#080A09] p-3 shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
           <summary className="cursor-pointer font-serif text-xl text-[#F4F1EA] py-1"><span className="ml-2">ResourceLoop AI · {currentLang==='de'?'Research, Methodik & Roadmap':currentLang==='pl'?'Badania, metodyka i roadmapa':'Research, methodology & roadmap'}</span></summary>
           <div className="mt-2">
 
