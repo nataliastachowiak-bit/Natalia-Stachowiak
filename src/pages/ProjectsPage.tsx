@@ -5,9 +5,8 @@ import { Language, MediaAssets, ProjectData } from '../types';
 import { getProjectUrl, getProjectActionLabel } from '../data/mediaConfig';
 import { PROJECTS } from '../data/portfolioData';
 import { getProjectPath } from '../utils/projectRoutes';
-import { getLockedAsset, PROJECT_CIRCULAR_AI_IMAGE, PROJECT_RESOURCELOOP_IMAGE } from '../data/assetRegistry';
+import { getLockedAsset, PROJECT_CIRCULAR_AI_IMAGE, PROJECT_RESOURCELOOP_IMAGE, PROJECT_ASPM_AI_IMAGE } from '../data/assetRegistry';
 import { PageTransition } from '../components/PageTransition';
-import { AspmProductFeature } from '../components/AspmProductFeature';
 import { BackToPortfolio } from '../components/BackToPortfolio';
 
 interface ProjectsPageProps {
@@ -32,8 +31,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   const [selectedModalImage, setSelectedModalImage] = useState<{ src: string; title: string } | null>(null);
 
   useEffect(() => {
-    if (!['#resourceloop','#aspm-ai'].includes(hash)) return;
+    if (!['#resourceloop','#aspm-ai','#servicenow-isi'].includes(hash)) return;
     if(hash==='#resourceloop') setResourceDetailsOpen(true);
+    if(hash==='#servicenow-isi'){const panel=document.getElementById('servicenow-isi');if(panel instanceof HTMLDetailsElement)panel.open=true;}
     const timer=window.setTimeout(()=>document.getElementById(hash.slice(1))?.scrollIntoView({block:'start'}),120);
     return ()=>window.clearTimeout(timer);
   }, [hash,locationKey]);
@@ -134,10 +134,82 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         <nav aria-label={currentLang==='de'?'Projektnavigation':currentLang==='pl'?'Nawigacja projektów':'Project navigation'} className="relative z-20 flex flex-wrap items-center gap-2 rounded-xl border border-[#C7A35A]/25 bg-[#101412] p-2 text-xs">
           <button type="button" onClick={()=>{setResourceDetailsOpen(true);requestAnimationFrame(()=>document.getElementById('resourceloop')?.scrollIntoView({block:'start'}));}} className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ResourceLoop AI</button>
           <Link to="/projects/aspm-ai" className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ASPM AI ♦</Link>
-          <a href="#servicenow-isi" onClick={e=>{e.preventDefault();document.getElementById('servicenow-isi')?.scrollIntoView({block:'start'});}} className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ServiceNow · ISI</a>
+          <a href="#servicenow-isi" onClick={e=>{e.preventDefault();const panel=document.getElementById('servicenow-isi');if(panel instanceof HTMLDetailsElement)panel.open=true;panel?.scrollIntoView({block:'start'});}} className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ServiceNow · ISI</a>
           {caseStudies.map(p=><Link key={p.id} to={getProjectPath(p)} className="rounded-full border border-[#0F5C46]/50 px-3 py-2 text-[#F4F1EA] hover:border-[#C7A35A]">{p.name}</Link>)}
         </nav>
-        <AspmProductFeature currentLang={currentLang} />
+        <h2 className="relative z-10 font-serif text-2xl text-[#F4F1EA]">{currentLang === 'de' ? 'Projekte' : currentLang === 'pl' ? 'Projekty' : 'Projects'}</h2>
+        {/* ============================================================ */}
+        {/* FILTER BAR: Distinguish demonstrated prototypes from concepts; no production deployments claimed */}
+        {/* ============================================================ */}
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#C7A35A]/15">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-[#A9AEA9] uppercase tracking-wider hidden sm:inline">
+              {currentLang === 'de' ? 'Filter nach Reifegrad:' : currentLang === 'pl' ? 'Filtruj wg statusu:' : 'Filter by maturity:'}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('all')}
+              className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-all ${
+                selectedFilter === 'all'
+                  ? 'bg-[#0F5C46] text-[#F4F1EA] border border-[#C7A35A]/60 shadow-sm'
+                  : 'bg-[#101412] text-[#A9AEA9] border border-[#0F5C46]/30 hover:text-[#F4F1EA]'
+              }`}
+            >
+              {currentLang === 'de' ? 'Alle Projekte' : currentLang === 'pl' ? 'Wszystkie projekty' : 'All projects'} ({caseStudies.length + 3})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('prototype')}
+              className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-all ${
+                selectedFilter === 'prototype'
+                  ? 'bg-[#0F5C46] text-[#F4F1EA] border border-[#D6B15E] shadow-sm'
+                  : 'bg-[#101412] text-[#A9AEA9] border border-[#0F5C46]/30 hover:text-[#D6B15E]'
+              }`}
+            >
+              ● {currentLang === 'de' ? 'Interaktive Prototypen' : currentLang === 'pl' ? 'Prototypy interaktywne' : 'Interactive Prototypes'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('concept')}
+              className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-all ${
+                selectedFilter === 'concept'
+                  ? 'bg-[#0F5C46] text-[#F4F1EA] border border-[#C7A35A] shadow-sm'
+                  : 'bg-[#101412] text-[#A9AEA9] border border-[#0F5C46]/30 hover:text-[#C7A35A]'
+              }`}
+            >
+              ● {currentLang === 'de' ? 'Konzeptstudien' : currentLang === 'pl' ? 'Koncepcje i specyfikacje' : 'Concept Studies'}
+            </button>
+          </div>
+        </div>
+
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 auto-rows-fr">
+          {[
+            ...(selectedFilter !== 'concept' ? [
+              {id:'resource-feature',name:'ResourceLoop AI',subtitle:'Circular Renovation · Scan-to-Decision',category:'IHK · Industrial Innovation',image:PROJECT_RESOURCELOOP_IMAGE,description:currentLang==='de'?'Nachvollziehbarer Vergleich zirkulärer Sanierungsoptionen.':currentLang==='pl'?'Porównanie cyrkularnych wariantów renowacji.':'Traceable comparison of circular renovation options.',status:currentLang==='de'?'Demonstrator · Validierung offen':'Demonstrator · Validation pending',to:'/projects#resourceloop',tags:['Circular Economy','AI','Decision Support'],productUrl:'',action:''},
+              {id:'aspm-feature',name:'ASPM AI',subtitle:'From Discovery to Impact',category:'AI Product & Project Management',image:PROJECT_ASPM_AI_IMAGE,description:currentLang==='de'?'Discovery, Evidenz, Priorisierung und Roadmap mit NACE.':currentLang==='pl'?'Discovery, dowody, priorytety i roadmapa z NACE.':'Discovery, evidence, prioritization and roadmaps with NACE.',status:currentLang==='de'?'Release-Kandidat · Pilot offen':'Release candidate · Pilot pending',to:'/projects/aspm-ai',tags:['AI','Roadmap','Product Management'],productUrl:'https://aspm-ai.onrender.com/',action:'Open product ↗'},
+              {id:'isi-feature',name:'ServiceNow · ISI',subtitle:'Industrial Service Intelligence',category:'Enterprise Transformation',image:'',description:currentLang==='de'?'Industrielle ITSM-Simulation: bewusst regelbasiert statt KI.':currentLang==='pl'?'Przemysłowa symulacja ITSM: reguły zamiast AI.':'Industrial ITSM simulation: deliberate rule-based automation.',status:'Hands-on PDI simulation',to:'/projects#servicenow-isi',tags:['ITSM','CMDB','SLA'],productUrl:'',action:''}
+            ] : []),
+            ...filteredProjects.map(p=>({id:p.id,name:p.name,subtitle:p.subtitle,category:p.category||'Case study',image:mediaAssets[p.mediaKey as keyof MediaAssets]||getLockedAsset(p.mediaKey),description:p.description[currentLang]||p.description.de,status:getProjectStage(p.id).label[currentLang],to:getProjectPath(p),tags:p.tags.slice(0,3),productUrl:['gain','dine-ease','street-life','ai-building-concept','environix','circulartwin-ai'].includes(p.id)?getProjectUrl(p.id,mediaAssets,p):'',action:getProjectActionLabel(p.id,currentLang)+' ↗'}))
+          ].map(p=><article key={p.id} className="min-w-0 flex flex-col rounded-xl border border-[#C7A35A]/30 bg-[#101412] p-3 gap-2">
+            <Link to={p.to} onClick={()=>{if(p.id==='resource-feature')setResourceDetailsOpen(true);if(p.id==='isi-feature'){const panel=document.getElementById('servicenow-isi');if(panel instanceof HTMLDetailsElement)panel.open=true;}}} className="group flex flex-1 flex-col gap-2 focus-visible:outline focus-visible:outline-[#C7A35A]">
+              <div className="relative w-full aspect-[16/7] overflow-hidden rounded-lg border border-[#C7A35A]/20 bg-[#080A09]">
+                {p.image?<img src={p.image} alt={p.name} loading="lazy" className="w-full h-full object-contain"/>:<svg viewBox="0 0 320 140" className="w-full h-full" role="img" aria-label="Industrial service workflow"><rect width="320" height="140" fill="#063D2F"/>{[42,160,278].map((x,i)=><g key={x}><rect x={x-31} y="45" width="62" height="44" rx="6" fill="#101714" stroke="#C6A45A"/><text x={x} y="71" textAnchor="middle" fill="#F4F1EA" fontSize="10">{['Incident','CMDB','Task'][i]}</text>{i<2&&<path d={'M'+(x+31)+' 67 h56'} stroke="#C6A45A" strokeWidth="2"/>}</g>)}<text x="160" y="115" textAnchor="middle" fill="#C6A45A" fontSize="10" letterSpacing="2">INDUSTRIAL ITSM</text></svg>}
+              </div>
+              <p className="truncate text-[10px] uppercase tracking-wider text-[#C7A35A]">{p.category}</p>
+              <h3 className="truncate font-serif text-lg text-[#F4F1EA] group-hover:text-[#C7A35A]">{p.name}</h3>
+              <p className="truncate text-xs text-[#C7A35A]">{p.subtitle}</p>
+              <p className="h-9 overflow-hidden text-xs leading-relaxed text-[#A9AEA9] line-clamp-2">{p.description}</p>
+              <div className="flex gap-1 overflow-hidden whitespace-nowrap">{p.tags.map(tag=><span key={tag} className="rounded border border-[#0F5C46]/50 px-1.5 py-0.5 text-[10px] text-[#A9AEA9]">{tag}</span>)}</div>
+              <p className="truncate text-[10px] text-[#D6B15E]" title={p.status}>{p.status}</p>
+              <div className="mt-auto flex justify-between border-t border-[#C7A35A]/20 pt-2 text-xs font-semibold text-[#C7A35A]">{currentLang==='de'?'CASE STUDY ANSEHEN':currentLang==='pl'?'ZOBACZ CASE STUDY':'VIEW CASE STUDY'}<ArrowRight className="h-4 w-4"/></div>
+            </Link>
+            <div className="min-h-[28px]">{p.productUrl&&<a href={p.productUrl} target="_blank" rel="noopener noreferrer" className="block truncate rounded-md border border-[#C7A35A]/25 px-2 py-1 text-center text-xs text-[#F4F1EA]">{p.action}</a>}</div>
+          </article>)}
+        </div>
+        <div className="relative z-10 text-xs"><a href={import.meta.env.BASE_URL+'aspm-ai-demo/'} className="text-[#C7A35A] underline">ASPM AI · Submission Cockpit Demo (DE) ↗</a></div>
         <details id="servicenow-isi" className="relative z-10 scroll-mt-24 overflow-hidden rounded-2xl border border-[#C7A35A]/40 bg-[#101714] p-3">
           <summary className="cursor-pointer text-[#F4F1EA] font-serif text-lg"><span className="ml-1">ServiceNow · Industrial Service Intelligence</span><span className="ml-2 text-xs font-sans text-[#C7A35A]">ITSM · CMDB · Workflow Automation</span></summary>
           <div className="mt-3 grid gap-3 lg:grid-cols-2 items-start">
@@ -320,146 +392,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           </div>
         </div>
         </details>
-
-        <h2 className="relative z-10 font-serif text-2xl text-[#F4F1EA]">{currentLang === 'de' ? 'Weitere Projekte' : currentLang === 'pl' ? 'Pozostałe projekty' : 'Other projects'}</h2>
-        {/* ============================================================ */}
-        {/* FILTER BAR: Distinguish demonstrated prototypes from concepts; no production deployments claimed */}
-        {/* ============================================================ */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#C7A35A]/15">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs text-[#A9AEA9] uppercase tracking-wider hidden sm:inline">
-              {currentLang === 'de' ? 'Filter nach Reifegrad:' : currentLang === 'pl' ? 'Filtruj wg statusu:' : 'Filter by maturity:'}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedFilter('all')}
-              className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-all ${
-                selectedFilter === 'all'
-                  ? 'bg-[#0F5C46] text-[#F4F1EA] border border-[#C7A35A]/60 shadow-sm'
-                  : 'bg-[#101412] text-[#A9AEA9] border border-[#0F5C46]/30 hover:text-[#F4F1EA]'
-              }`}
-            >
-              {currentLang === 'de' ? 'Alle weiteren Projekte' : currentLang === 'pl' ? 'Wszystkie pozostałe projekty' : 'All other projects'} ({caseStudies.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedFilter('prototype')}
-              className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-all ${
-                selectedFilter === 'prototype'
-                  ? 'bg-[#0F5C46] text-[#F4F1EA] border border-[#D6B15E] shadow-sm'
-                  : 'bg-[#101412] text-[#A9AEA9] border border-[#0F5C46]/30 hover:text-[#D6B15E]'
-              }`}
-            >
-              ● {currentLang === 'de' ? 'Interaktive Prototypen' : currentLang === 'pl' ? 'Prototypy interaktywne' : 'Interactive Prototypes'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedFilter('concept')}
-              className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-all ${
-                selectedFilter === 'concept'
-                  ? 'bg-[#0F5C46] text-[#F4F1EA] border border-[#C7A35A] shadow-sm'
-                  : 'bg-[#101412] text-[#A9AEA9] border border-[#0F5C46]/30 hover:text-[#C7A35A]'
-              }`}
-            >
-              ● {currentLang === 'de' ? 'Konzeptstudien' : currentLang === 'pl' ? 'Koncepcje i specyfikacje' : 'Concept Studies'}
-            </button>
-          </div>
-        </div>
-
-        {/* Projects Grid: 2-3 per row on Desktop, 2 on Tablet, 1 on Mobile */}
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {filteredProjects.map((p) => {
-            const fallbackImg = getLockedAsset(p.mediaKey);
-            const imgSrc = mediaAssets[p.mediaKey as keyof MediaAssets] || fallbackImg;
-            const stage = getProjectStage(p.id);
-            const productAccess=['gain','dine-ease','street-life','ai-building-concept','environix','circulartwin-ai'].includes(p.id);
-            const productUrl=getProjectUrl(p.id,mediaAssets,p);
-
-            return (
-              <article key={p.id} className="min-w-0 flex flex-col gap-2">
-              <Link
-                to={getProjectPath(p)}
-                aria-label={currentLang === 'de' ? 'Fallstudie ' + p.name : currentLang === 'pl' ? 'Studium ' + p.name : 'Case study ' + p.name}
-                className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A35A] rounded-2xl border border-[#0F5C46]/30 bg-[#101412] p-3 transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#141A16] flex flex-col justify-between shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
-              >
-                <div>
-                  {/* Image with uniform aspect ratio */}
-                  <div
-                    className="relative aspect-[16/7] w-full overflow-hidden rounded-xl border border-[#C7A35A]/20 bg-[#080A09]"
-                    style={{ aspectRatio: '16 / 7' }}
-                  >
-                    <img
-                      src={imgSrc}
-                      alt={p.name}
-                      loading="lazy"
-                      onError={(e) => {
-                        const fallback=getLockedAsset(p.mediaKey); if(e.currentTarget.getAttribute('src')!==fallback) e.currentTarget.src=fallback;
-                      }}
-                      className={`h-full w-full ${p.id === 'du-bist-nicht-zu-viel' ? 'object-contain p-2' : 'object-cover object-center'} transition-transform duration-500 group-hover:scale-105`}
-                    />
-                    <div className="absolute top-2.5 left-2.5 rounded bg-[#080A09]/85 px-2.5 py-0.5 text-xs font-mono font-bold text-[#C7A35A] backdrop-blur-sm border border-[#C7A35A]/20">
-                      {p.number.startsWith('0') ? p.number : `0${p.number}`}
-                    </div>
-                    {/* Project Maturity Badge */}
-                    <div className={`absolute top-2.5 right-2.5 rounded px-2 py-0.5 text-[11px] font-mono font-semibold backdrop-blur-sm border uppercase tracking-wider ${stage.color}`}>
-                      {stage.label[currentLang]}
-                    </div>
-                  </div>
-
-                  {/* Title & Subtitle */}
-                  <div className="mt-4">
-                    {p.category && (
-                      <span className="font-sans text-[11px] font-bold tracking-widest text-[#C7A35A] uppercase block mb-1 truncate">
-                        {p.category}
-                      </span>
-                    )}
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-serif text-lg sm:text-xl font-medium text-[#F4F1EA] group-hover:text-[#C7A35A] transition-colors truncate">
-                        {p.name}
-                      </h3>
-                      <span className="font-mono text-xs text-[#A9AEA9] group-hover:text-[#C7A35A] transition-colors">
-                        {p.number.startsWith('0') ? p.number : `0${p.number}`}
-                      </span>
-                    </div>
-                    <p className="font-sans text-xs text-[#C7A35A] mt-0.5 truncate">
-                      {p.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Short Description */}
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#A9AEA9] line-clamp-2">
-                    {p.description[currentLang] || p.description.de}
-                  </p>
-
-                  {/* 2-4 Small Tags */}
-                  <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                    {p.tags.slice(0, 4).map((tag, idx) => (
-                      <span
-                        key={idx}
-                        className="rounded border border-[#0F5C46]/40 bg-[#080A09]/80 px-2.5 py-0.5 text-[#A9AEA9]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Card Footer CTA */}
-                <div className="mt-2 pt-2 border-t border-[#C7A35A]/15 flex items-center justify-between">
-                  <span className="font-sans text-xs font-semibold tracking-wider text-[#C7A35A] uppercase group-hover:text-[#F4F1EA] transition-colors">
-                    {currentLang === 'de' ? 'CASE STUDY ANSEHEN →' : currentLang === 'pl' ? 'ZOBACZ CASE STUDY →' : 'VIEW CASE STUDY →'}
-                  </span>
-                  <ArrowRight className="h-4 w-4 text-[#C7A35A] transition-transform duration-200 group-hover:translate-x-1" />
-                </div>
-              </Link>
-              {productAccess && (productUrl ? <a href={productUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0F5C46] border border-[#C7A35A]/40 px-3 py-2 text-xs font-semibold text-[#F4F1EA]">{getProjectActionLabel(p.id,currentLang)} ↗</a> : <p className="text-xs px-2 text-[#A9AEA9]">{currentLang==='de'?'App-/Prototyp-Link noch nicht hinterlegt':currentLang==='pl'?'Link do aplikacji/prototypu nie został dodany':'App/prototype link not yet configured'}</p>)}
-              </article>
-            );
-          })}
-        </div>
 
         {/* Bottom Note */}
         <div className="relative z-10 border-t border-[#C7A35A]/15 pt-6 mt-12 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A9AEA9]">
