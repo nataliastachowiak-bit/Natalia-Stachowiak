@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Upload, Layers, Workflow, Sparkles } from 'lucide-react';
+import { ArrowRight, Upload, Layers, Workflow, Sparkles, BriefcaseBusiness, GraduationCap, Target, UsersRound, ArrowUpRight } from 'lucide-react';
 import { Language, MediaAssets, ProjectData } from '../types';
 import { NATALIA_BUSINESS_PORTRAIT } from '../data/assetRegistry';
 import { PageTransition } from '../components/PageTransition';
@@ -168,16 +168,22 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p lang={currentLang} className="font-sans text-sm sm:text-base leading-[1.75] text-[#D1D5D1] text-justify [hyphens:auto] [overflow-wrap:break-word]">
               {t.description}
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label={currentLang==='de'?'Qualifikationen':currentLang==='pl'?'Kwalifikacje':'Qualifications'}>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" aria-label={currentLang==='de'?'Qualifikationen':currentLang==='pl'?'Kwalifikacje':'Qualifications'}>
               {[
-                {value:currentLang==='de'?'12 Jahre':currentLang==='pl'?'12 lat':'12 years',label:currentLang==='de'?'Unternehmertum':currentLang==='pl'?'Przedsiębiorczość':'Entrepreneurship'},
-                {value:'M.Sc.',label:currentLang==='de'?'Chemie':currentLang==='pl'?'Chemia':'Chemistry'},
-                {value:'PSPO I',label:'Product Owner'},
-                {value:'PSM I',label:'Scrum Master'}
-              ].map(({value,label})=><div key={value} className="min-w-0 rounded-lg border border-[#C7A35A]/25 bg-[#101714] px-3 py-2.5">
-                <p className="font-serif text-xl sm:text-2xl font-semibold leading-tight text-[#E4C780]">{value}</p>
-                <p className="mt-1 text-xs leading-snug text-[#F4F1EA] break-words">{label}</p>
-              </div>)}
+                {icon:BriefcaseBusiness,value:currentLang==='de'?'12 Jahre':currentLang==='pl'?'12 lat':'12 years',label:currentLang==='de'?'Unternehmertum':currentLang==='pl'?'Przedsiębiorczość':'Entrepreneurship',detail:currentLang==='de'?'Unternehmensführung':currentLang==='pl'?'Zarządzanie firmą':'Business leadership',to:'/journey'},
+                {icon:GraduationCap,value:'M.Sc.',label:currentLang==='de'?'Chemie':currentLang==='pl'?'Chemia':'Chemistry',detail:currentLang==='de'?'Wissenschaft & Technik':currentLang==='pl'?'Nauka i technika':'Science & engineering',to:'/about'},
+                {icon:Target,value:'PSPO I',label:'Product Owner',detail:'Scrum.org',to:'/certificates'},
+                {icon:UsersRound,value:'PSM I',label:'Scrum Master',detail:'Scrum.org',to:'/certificates'}
+              ].map(({icon:Icon,value,label,detail,to})=><Link key={value} to={to} className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#C7A35A]/35 bg-gradient-to-br from-[#16392C] via-[#111F19] to-[#101714] px-3 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E4C780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E4C780] motion-reduce:transform-none">
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E4C780]/80 to-transparent"/>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#C7A35A]/35 bg-[#C7A35A]/10 text-[#E4C780]"><Icon className="h-4 w-4" aria-hidden="true"/></span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#E4C780]/75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true"/>
+                </div>
+                <p className="mt-2 font-serif text-2xl xl:text-[28px] font-semibold leading-none text-[#E4C780]">{value}</p>
+                <p className="mt-1.5 text-xs font-semibold leading-snug text-[#F4F1EA] break-words">{label}</p>
+                <p className="mt-auto pt-1.5 text-[11px] leading-snug text-[#C2CFC5] break-words">{detail}</p>
+              </Link>)}
             </div>
             <p className="text-sm font-medium leading-relaxed text-[#F4F1EA]">{currentLang === 'de' ? 'Zielrollen: Product Managerin (technische, digitale & KI-Produkte) · Product Owner · Innovation Managerin' : currentLang === 'pl' ? 'Role docelowe: Product Manager (produkty techniczne, cyfrowe i AI) · Product Owner · Innovation Manager' : 'Target roles: Product Manager (technical, digital & AI products) · Product Owner · Innovation Manager'}</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
