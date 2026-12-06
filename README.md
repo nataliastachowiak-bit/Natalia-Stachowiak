@@ -1,6 +1,8 @@
 # Natalia Stachowiak | Product & Innovation Management
 
-**Science · Business · Technology**
+**Turning problems into products.**
+
+Science · Business · Technology
 
 I combine an M.Sc. in Chemistry, twelve years of manufacturing leadership at RoNa Art (2007–2019) and environmental engineering experience with product discovery, agile delivery and AI-assisted decision support. I am looking for Product Manager, Product Owner or Innovation Manager roles in technical and digital products, particularly in industry and sustainable transformation.
 

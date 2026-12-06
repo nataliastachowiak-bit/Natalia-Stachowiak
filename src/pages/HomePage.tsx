@@ -1,10 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Upload, Download, Layers, Workflow, Sparkles } from 'lucide-react';
+import { ArrowRight, Upload, Layers, Workflow, Sparkles } from 'lucide-react';
 import { Language, MediaAssets, ProjectData } from '../types';
 import { NATALIA_BUSINESS_PORTRAIT } from '../data/assetRegistry';
 import { PageTransition } from '../components/PageTransition';
-import { downloadCvDocument } from '../utils/cvHelper';
 import { resolveAssetUrl } from '../utils/assetPath';
 
 interface HomePageProps {
@@ -34,11 +33,12 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const t = {
     de: {
-      subLocation: 'Bielefeld · Produktmanagement & Innovation',
-      badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
-      headlinePart1: 'Turning complexity',
-      headlinePart2: 'into intelligent products.',
-      description: 'Ich verbinde wissenschaftliche Analyse, 12 Jahre Unternehmertum und technische Praxiserfahrung mit modernem Produktmanagement. Von der Problemvalidierung über die Produktstrategie bis zum digitalen Prototyp entwickle ich nachvollziehbare Lösungen, die Prozesse verbessern, Ressourcen effizienter nutzen und wirtschaftlichen Mehrwert schaffen. KI setze ich gezielt dort ein, wo sie einen konkreten Nutzen bietet.',
+      subLocation: 'Bielefeld · Produkt & Innovation',
+      badge: 'Digitales Produktmanagement & KI · Bielefeld',
+      headlinePart1: 'Aus Problemen',
+      headlinePart2: 'werden Produkte.',
+      description: 'Ich verbinde wissenschaftliche Analyse und technische Praxiserfahrung mit unternehmerischem Denken. Von der Problemvalidierung bis zum digitalen Prototyp entwickle ich Lösungen für effizientere Prozesse und einen gezielten Ressourceneinsatz. KI nutze ich dort, wo sie einen konkreten Mehrwert bietet.',
+      ctaContact: 'Kontakt aufnehmen',
       ctaWork: 'MEINE PROJEKTE ENTDECKEN →',
       ctaAbout: 'ÜBER MICH',
       selectedWorkBadge: 'AUSGEWÄHLTE PRODUKTE',
@@ -51,11 +51,12 @@ export const HomePage: React.FC<HomePageProps> = ({
       journeyCta: 'MEINE JOURNEY ENTDECKEN →',
     },
     en: {
-      subLocation: 'Bielefeld · Product Management & Innovation',
-      badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
-      headlinePart1: 'Turning complexity',
-      headlinePart2: 'into intelligent products.',
-      description: 'I combine scientific analysis, 12 years of entrepreneurship and practical technical experience with modern product management. From problem validation and product strategy to digital prototypes, I develop transparent solutions designed to improve processes, use resources efficiently and create business value. I apply AI where it offers a tangible benefit.',
+      subLocation: 'Bielefeld · Product & Innovation',
+      badge: 'Digital & AI Product Management · Bielefeld',
+      headlinePart1: 'Turning problems',
+      headlinePart2: 'into products.',
+      description: 'I combine scientific analysis and practical technical experience with entrepreneurial thinking. From problem validation to digital prototypes, I develop solutions for more efficient processes and resource use. I apply AI where it offers tangible value.',
+      ctaContact: 'Get in touch',
       ctaWork: 'VIEW MY WORK →',
       ctaAbout: 'ABOUT ME',
       selectedWorkBadge: 'SELECTED PRODUCTS',
@@ -68,11 +69,12 @@ export const HomePage: React.FC<HomePageProps> = ({
       journeyCta: 'EXPLORE MY JOURNEY →',
     },
     pl: {
-      subLocation: 'Bielefeld · Zarządzanie Produktami i Innowacje',
-      badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
-      headlinePart1: 'Turning complexity',
-      headlinePart2: 'into intelligent products.',
-      description: 'Łączę analizę naukową, 12 lat przedsiębiorczości i praktyczne doświadczenie techniczne z nowoczesnym zarządzaniem produktami. Od weryfikacji problemu i strategii produktu po cyfrowe prototypy tworzę przejrzyste rozwiązania ukierunkowane na usprawnianie procesów, efektywne wykorzystanie zasobów i wartość biznesową. AI stosuję tam, gdzie przynosi konkretną korzyść.',
+      subLocation: 'Bielefeld · Produkty i innowacje',
+      badge: 'Zarządzanie produktami cyfrowymi i AI · Bielefeld',
+      headlinePart1: 'Od problemów',
+      headlinePart2: 'do produktów.',
+      description: 'Łączę analizę naukową i doświadczenie techniczne z myśleniem przedsiębiorczym. Od weryfikacji problemu po cyfrowe prototypy tworzę rozwiązania wspierające efektywność procesów i wykorzystanie zasobów. AI stosuję tam, gdzie przynosi konkretną wartość.',
+      ctaContact: 'Skontaktuj się',
       ctaWork: 'ODKRYJ MOJE PROJEKTY →',
       ctaAbout: 'O MNIE',
       selectedWorkBadge: 'WYBRANE PRODUKTY',
@@ -141,7 +143,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {/* Subtle Name Tag */}
                 <div className="absolute bottom-4 left-4 right-4 text-center sm:text-left">
                   <span className="font-serif text-base font-medium text-[#F4F1EA] block">Natalia Stachowiak</span>
-                  <span className="font-sans text-[11px] text-[#C7A35A] tracking-wider uppercase">{t.subLocation}</span>
+                  <span className="font-sans text-xs text-[#E4C780] leading-snug">{t.subLocation}</span>
                 </div>
               </div>
             </div>
@@ -152,9 +154,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="space-y-3">
               <div className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7A35A]" />
-                <div className="flex min-w-0 flex-col gap-0.5 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.16em] sm:tracking-[0.21em] leading-[1.4] text-[#C7A35A] uppercase" aria-label={t.badge}>
-                  <span className="block ">PRODUCT MANAGEMENT · DIGITAL &amp; AI INNOVATION</span>
-                  <span className="block">DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION</span>
+                <div className="min-w-0 font-sans text-sm font-medium leading-snug text-[#E4C780]">
+                  {t.badge}
                 </div>
               </div>
 
@@ -167,24 +168,29 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p lang={currentLang} className="font-sans text-sm sm:text-base leading-[1.75] text-[#D1D5D1] text-justify [hyphens:auto] [overflow-wrap:break-word]">
               {t.description}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label={currentLang==='de'?'Qualifikationen':currentLang==='pl'?'Kwalifikacje':'Qualifications'}>
               {[
-                {icon: Layers,title:'Product Management',detail:'Discovery · Strategy · Roadmap',project:'ASPM AI',to:'/projects/aspm-ai'},
-                {icon: Workflow,title:currentLang==='de'?'Digitale Transformation':currentLang==='pl'?'Transformacja cyfrowa':'Digital Transformation',detail:'ITSM · BPM · Automation',project:'ServiceNow · ISI',to:'/projects#servicenow-isi'},
-                {icon: Sparkles,title:'AI & Innovation',detail:'AI · Circular Economy',project:'ResourceLoop AI',to:'/projects#resourceloop'}
-              ].map(({icon: Icon,title,detail,project,to})=><Link key={title} to={to} className="group min-w-0 rounded-xl border border-[#C7A35A]/25 bg-[#101714] p-3 xl:p-4 transition-colors hover:border-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">
-                <Icon className="h-5 w-5 text-[#C7A35A] mb-2" aria-hidden="true"/>
-                <h2 className="text-sm font-semibold text-[#F4F1EA]">{title}</h2><p className="mt-1 text-[11px] leading-relaxed text-[#B9C4BD]">{detail}</p>
-                <span className="mt-2 flex items-center justify-between gap-1 border-t border-[#C7A35A]/20 pt-2 text-[11px] font-medium text-[#C7A35A]">{project}<ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true"/></span>
+                {value:currentLang==='de'?'12 Jahre':currentLang==='pl'?'12 lat':'12 years',label:currentLang==='de'?'Unternehmertum':currentLang==='pl'?'Przedsiębiorczość':'Entrepreneurship'},
+                {value:'M.Sc.',label:currentLang==='de'?'Chemie':currentLang==='pl'?'Chemia':'Chemistry'},
+                {value:'PSPO I',label:'Product Owner'},
+                {value:'PSM I',label:'Scrum Master'}
+              ].map(({value,label})=><div key={value} className="min-w-0 rounded-lg border border-[#C7A35A]/25 bg-[#101714] px-3 py-2.5">
+                <p className="font-serif text-xl sm:text-2xl font-semibold leading-tight text-[#E4C780]">{value}</p>
+                <p className="mt-1 text-xs leading-snug text-[#F4F1EA] break-words">{label}</p>
+              </div>)}
+            </div>
+            <p className="text-sm font-medium leading-relaxed text-[#F4F1EA]">{currentLang === 'de' ? 'Zielrollen: Product Managerin (technische, digitale & KI-Produkte) · Product Owner · Innovation Managerin' : currentLang === 'pl' ? 'Role docelowe: Product Manager (produkty techniczne, cyfrowe i AI) · Product Owner · Innovation Manager' : 'Target roles: Product Manager (technical, digital & AI products) · Product Owner · Innovation Manager'}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {[
+                {icon:Sparkles,title:currentLang==='de'?'KI & Innovation':currentLang==='pl'?'AI i innowacje':'AI & Innovation',detail:currentLang==='de'?'IHK-Projekt · Kreislaufwirtschaft':currentLang==='pl'?'Projekt IHK · gospodarka obiegu zamkniętego':'IHK project · Circular economy',project:'ResourceLoop AI',to:'/projects#resourceloop'},
+                {icon:Layers,title:currentLang==='de'?'Produktmanagement':currentLang==='pl'?'Zarządzanie produktami':'Product Management',detail:currentLang==='de'?'Discovery · Strategie · Roadmap':currentLang==='pl'?'Discovery · strategia · roadmap':'Discovery · Strategy · Roadmap',project:'ASPM AI',to:'/projects/aspm-ai'},
+                {icon:Workflow,title:currentLang==='de'?'Digitale Transformation':currentLang==='pl'?'Transformacja cyfrowa':'Digital Transformation',detail:currentLang==='de'?'ITSM · Praxisübung im Lernsystem':currentLang==='pl'?'ITSM · ćwiczenie w środowisku testowym':'ITSM · Independent learning project',project:'ServiceNow · ISI',to:'/projects#servicenow-isi'}
+              ].map(({icon: Icon,title,detail,project,to},index)=><Link key={title} to={to} className={`group flex min-w-0 flex-col rounded-xl border bg-[#101714] p-3 transition-colors hover:border-[#E4C780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A] ${index===0?'border-[#C7A35A]/60':'border-[#C7A35A]/25'}`}>
+                <Icon className="h-5 w-5 text-[#E4C780] mb-2" aria-hidden="true"/>
+                <h2 className="text-sm font-semibold text-[#F4F1EA]">{title}</h2><p className="mt-1 mb-2 text-xs leading-snug text-[#D1D5D1]">{detail}</p>
+                <span className="mt-auto flex items-center justify-between gap-1 border-t border-[#C7A35A]/20 pt-2 text-xs font-medium text-[#E4C780]">{project}<ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true"/></span>
               </Link>)}
             </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-[#C7A35A]/20 pt-3 text-xs font-medium text-[#D6B15E]">
-              <span>{currentLang === 'de' ? '12 Jahre Unternehmertum' : currentLang === 'pl' ? '12 lat przedsiębiorczości' : '12 years entrepreneurship'}</span>
-              <span>M.Sc. · {currentLang === 'de' ? 'Chemie' : currentLang === 'pl' ? 'Chemia' : 'Chemistry'}</span>
-              <Link to="/certificates" className="hover:underline focus-visible:ring-2 focus-visible:ring-[#C7A35A]">PSPO I · PSM I ↗</Link>
-              <span>Sustainability · Circular Economy</span>
-            </div>
-            <p className="text-sm leading-relaxed text-[#D1D5D1]">{currentLang === 'de' ? 'Berufsziel: Product Managerin (technische, digitale & KI-Produkte) · Product Owner · Innovation Managerin' : currentLang === 'pl' ? 'Cel zawodowy: Product Manager (produkty techniczne, cyfrowe i AI) · Product Owner · Innovation Manager' : 'Target roles: Product Manager (technical, digital & AI products) · Product Owner · Innovation Manager'}</p>
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -196,29 +202,20 @@ export const HomePage: React.FC<HomePageProps> = ({
               </Link>
 
               <Link
-                to="/about"
+                to="/contact"
                 className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[#C7A35A]/50 bg-transparent px-4 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#101412] uppercase"
               >
-                <span>{t.ctaAbout}</span>
+                <span>{t.ctaContact}</span>
               </Link>
-              <button
-                type="button"
-                onClick={() => void downloadCvDocument()}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#C7A35A]/50 bg-transparent px-4 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] hover:border-[#C7A35A] hover:bg-[#101412] uppercase transition-colors"
-              >
-                <Download className="h-4 w-4 text-[#C7A35A]" />
-                <span>{currentLang === 'de' ? 'Lebenslauf herunterladen' : currentLang === 'pl' ? 'Pobierz CV' : 'Download CV'}</span>
-              </button>
             </div>
           </div>
         </section>
 
 
-        <div className="relative z-10 rounded-xl border border-[#C7A35A]/25 bg-[#101714] p-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0"><p className="text-[10px] font-mono uppercase tracking-wider text-[#C7A35A]">Skills. Applied.</p><p className="mt-1 text-xs text-[#D1D5DB]">{currentLang==='de'?'Kompetenzen, Fallstudien und praktische Nachweise auf einen Blick.':currentLang==='pl'?'Kompetencje, studia przypadków i praktyczne dowody w jednym miejscu.':'Explore the connection between capabilities, case studies and practical evidence.'}</p></div>
-          <Link to="/how-i-work#skills-evidence" className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#C7A35A]/40 px-3 py-2 text-xs font-medium text-[#C7A35A] hover:bg-[#063D2F]">{currentLang==='de'?'Kompetenzen ansehen':currentLang==='pl'?'Zobacz kompetencje':'Explore skills'}<ArrowRight className="h-4 w-4" aria-hidden="true"/></Link>
+        <div className="relative z-10 rounded-xl border border-[#C7A35A]/25 bg-[#101714] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0"><p className="text-sm font-semibold text-[#F4F1EA]">{currentLang==='de'?'Arbeitsweise & Kompetenzen':currentLang==='pl'?'Metody pracy i kompetencje':'Methods & capabilities'}</p><p className="mt-1 text-xs text-[#D1D5D1]">{currentLang==='de'?'Methoden, Fallstudien und praktische Nachweise.':currentLang==='pl'?'Metody, studia przypadków i praktyczne dowody.':'Methods, case studies and practical evidence.'}</p></div>
+          <div className="flex flex-wrap gap-3"><Link to="/how-i-work" className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-[#E4C780] hover:underline">{currentLang==='de'?'Arbeitsweise':currentLang==='pl'?'Metody pracy':'How I work'}<ArrowRight className="h-4 w-4" aria-hidden="true"/></Link><Link to="/how-i-work#skills-evidence" className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#C7A35A]/40 px-3 py-2 text-sm font-medium text-[#E4C780] hover:bg-[#063D2F]">{currentLang==='de'?'Kompetenznachweise':currentLang==='pl'?'Dowody kompetencji':'Skills evidence'}<ArrowRight className="h-4 w-4" aria-hidden="true"/></Link></div>
         </div>
-        <Link to="/how-i-work" className="relative z-10 inline-flex items-center gap-2 text-xs font-medium text-[#C7A35A] hover:underline">How I Work <ArrowRight className="h-3 w-3" aria-hidden="true"/></Link>
 
       </div>
     </PageTransition>

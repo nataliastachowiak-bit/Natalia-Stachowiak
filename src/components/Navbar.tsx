@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Linkedin, Download } from 'lucide-react';
+import { Menu, X, Linkedin, Download, ChevronDown } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
 import { CV_FILE } from '../data/assetRegistry';
@@ -28,29 +28,27 @@ export const Navbar: React.FC<NavbarProps> = ({
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Keep the full destination set consistent across desktop and mobile, including the book.
+  const labels = {
+    de: {home:'Start',work:'Arbeitsweise',journey:'Berufsweg',book:'Mein Buch',language:'Sprache',cv:'Lebenslauf herunterladen',menu:'Navigation umschalten'},
+    en: {home:'Home',work:'How I work',journey:'Career journey',book:'My book',language:'Language',cv:'Download CV',menu:'Toggle navigation'},
+    pl: {home:'Start',work:'Metody pracy',journey:'Droga zawodowa',book:'Moja książka',language:'Język',cv:'Pobierz CV',menu:'Przełącz nawigację'}
+  }[currentLang];
+  const aboutLinks = [
+    {path:'/about',label:t.about,id:'about'},
+    {path:'/how-i-work',label:labels.work,id:'how-i-work'},
+    {path:'/journey',label:labels.journey,id:'journey'},
+    {path:'/certificates',label:t.certificates,id:'certificates'},
+  ];
   const desktopNavLinks = [
-    { path: '/', label: t.home || 'Home', id: 'home' },
-    { path: '/about', label: t.about || 'About', id: 'about' },
-    { path: '/how-i-work', label: 'How I Work', id: 'how-i-work' },
-    { path: '/journey', label: t.journey || 'My Journey', id: 'journey' },
-    { path: '/projects', label: t.projects || 'Projects', id: 'projects' },
-    { path: '/certificates', label: t.certificates || 'Certificates', id: 'certificates' },
-    { path: '/book', label: t.book || 'Book', id: 'book' },
-    { path: '/contact', label: t.contact || 'Contact', id: 'contact' },
+    {path:'/',label:labels.home,id:'home'},
+    {path:'/about',label:t.about,id:'about'},
+    {path:'/projects',label:t.projects,id:'projects'},
+    {path:'/contact',label:t.contact,id:'contact'},
+    {path:'/book',label:labels.book,id:'book'},
   ];
-
-  // Mobile Drawer Navigation (Includes all destinations, with Book preserved)
-  const mobileNavLinks = [
-    { path: '/', label: t.home || 'Home', id: 'home' },
-    { path: '/about', label: t.about || 'About', id: 'about' },
-    { path: '/how-i-work', label: 'How I Work', id: 'how-i-work' },
-    { path: '/journey', label: t.journey || 'My Journey', id: 'journey' },
-    { path: '/projects', label: t.projects || 'Projects', id: 'projects' },
-    { path: '/certificates', label: t.certificates || 'Certificates', id: 'certificates' },
-    { path: '/book', label: t.book || 'Book', id: 'book' },
-    { path: '/contact', label: t.contact || 'Contact', id: 'contact' },
-  ];
+  const mobileNavLinks = [desktopNavLinks[0],...aboutLinks,...desktopNavLinks.slice(2)];
+  const aboutMenuRef = React.useRef<HTMLDetailsElement>(null);
+  useEffect(() => { if(aboutMenuRef.current) aboutMenuRef.current.open=false; }, [location.pathname,currentLang]);
 
   const isLinkActive = (path: string) => {
     if (path === '/') {
@@ -85,6 +83,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         <nav className="hidden xl:flex items-center justify-center gap-3 2xl:gap-5 flex-1 mx-1">
           {desktopNavLinks.map((link) => {
             const active = isLinkActive(link.path);
+            if(link.id === "about") return (
+              <details key={link.id} ref={aboutMenuRef} className="relative group" onKeyDown={e=>{if(e.key==="Escape"){e.currentTarget.open=false;e.currentTarget.querySelector("summary")?.focus();}}}>
+                <summary className={`flex cursor-pointer list-none items-center gap-1 py-1.5 text-xs font-medium uppercase tracking-wide whitespace-nowrap [&::-webkit-details-marker]:hidden ${aboutLinks.some(item=>isLinkActive(item.path))?"text-[#E4C780]":"text-[#D1D5D1]"}`}>{link.label}<ChevronDown className="h-3.5 w-3.5" aria-hidden="true"/></summary>
+                <div className="absolute left-0 top-full z-50 mt-2 min-w-[205px] rounded-xl border border-[#C7A35A]/40 bg-[#101714] p-2 shadow-xl">{aboutLinks.map(item=><Link key={item.id} to={item.path} onClick={()=>{if(aboutMenuRef.current)aboutMenuRef.current.open=false;}} className="block rounded-md px-3 py-2.5 text-sm text-[#F4F1EA] hover:bg-[#063D2F] focus-visible:outline focus-visible:outline-[#C7A35A]">{item.label}</Link>)}</div>
+              </details>
+            );
             return (
               <Link
                 key={link.id}
@@ -237,7 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#F4F1EA] hover:bg-[#101412] active:scale-95 transition-colors border border-transparent hover:border-[#C7A35A]/20"
-            aria-label="Navigation umschalten"
+            aria-label={labels.menu} aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <X className="h-6 w-6 text-[#C7A35A]" />
@@ -266,7 +270,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Language Switcher inside Drawer */}
             <div className="mb-4 pb-3 border-b border-[#C7A35A]/20 flex items-center justify-between">
               <span className="font-mono text-xs font-semibold text-[#A9AEA9] uppercase tracking-wider">
-                Language / Sprache:
+                {labels.language}:
               </span>
               <div className="flex items-center rounded-full border border-[#C7A35A]/40 bg-[#101412] px-2 py-1 text-xs font-mono">
                 {(['de', 'en', 'pl'] as Language[]).map((lang, idx) => (
@@ -303,7 +307,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         : 'text-[#F4F1EA] hover:bg-[#101412] hover:text-[#C7A35A]'
                     }`}
                   >
-                    <span>{link.label}</span>
+                    <span className={["how-i-work","journey","certificates"].includes(link.id)?"pl-5 text-sm normal-case text-[#D1D5D1]":""}>{link.label}</span>
                     {active && <span className="h-2 w-2 rounded-full bg-[#C7A35A]" />}
                   </Link>
                 );
@@ -322,7 +326,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#C7A35A] bg-[#0F5C46] py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] shadow-md active:scale-98 uppercase transition-colors hover:bg-[#148B78] cursor-pointer"
                 >
                   <Download className="h-4 w-4 text-[#C7A35A]" />
-                  <span>CV herunterladen</span>
+                  <span>{labels.cv}</span>
                 </a>
 
                 <a
@@ -333,7 +337,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#C7A35A]/60 bg-[#101412] py-3 font-sans text-xs font-semibold tracking-wider text-[#C7A35A] hover:text-white uppercase transition-colors hover:border-[#C7A35A]"
                 >
                   <Linkedin className="h-4 w-4 text-[#C7A35A]" />
-                  <span>LinkedIn Profil ↗</span>
+                  <span>{currentLang==='de'?'LinkedIn-Profil':currentLang==='pl'?'Profil LinkedIn':'LinkedIn profile'} ↗</span>
                 </a>
               </div>
             </nav>

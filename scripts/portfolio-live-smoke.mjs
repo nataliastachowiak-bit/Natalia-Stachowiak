@@ -26,6 +26,11 @@ for(const [engine,browserType,width] of [['chromium',chromium,1440],['chromium',
     await page.locator('a[href$="/projects/aspm-ai"]').filter({hasText:'ASPM AI'}).first().waitFor();
     await page.locator('a[href$="/projects#resourceloop"]').filter({hasText:'ResourceLoop AI'}).first().waitFor();
     assert.equal(await page.locator('#how-i-work-heading').count(),0,'duplicate methodology on home');
+    assert.equal(await page.locator('aside[aria-label="Portfolio release"]').count(),0,'visible release stamp');
+    assert.ok(await page.locator('main a[href$="/contact"]').count(),'contact CTA missing');
+    const order=await page.locator('main a').evaluateAll(links=>links.map(a=>a.textContent||''));
+    assert.ok(order.findIndex(x=>x.includes('ResourceLoop AI')) < order.findIndex(x=>x.includes('ASPM AI')),'ResourceLoop must be first');
+    if(width>=1024){const layout=await page.locator('main section').first().evaluate(el=>({image:el.querySelector('img')?.getBoundingClientRect().left,heading:el.querySelector('h1')?.getBoundingClientRect().left}));assert.ok(layout.image<layout.heading,'portrait not on left');}
     await page.locator('main a[href$="/how-i-work"]').first().waitFor();
     assert.ok(await page.locator('main a[href$="/projects#resourceloop"]').first().innerText(),'featured case missing');
    }

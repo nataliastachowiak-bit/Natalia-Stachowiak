@@ -1,8 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Language } from '../types';
-import { CV_FILE } from '../data/assetRegistry';
-import { downloadCvDocument } from '../utils/cvHelper';
 
 interface FooterProps {
   currentLang: Language;
@@ -15,11 +13,11 @@ export const Footer: React.FC<FooterProps> = ({ currentLang }) => {
         <div className="flex items-center gap-2 text-[11px]">
           <span className="font-serif font-medium text-[#F4F1EA] tracking-wider">NATALIA STACHOWIAK</span>
           <span className="text-[#C7A35A]/50">·</span>
-          <span className="text-[#0F5C46] font-medium">
-            {currentLang === 'de' ? 'Product Management · Digital & AI Innovation' : currentLang === 'pl' ? 'Product Management · Digital & AI Innovation' : 'Product Management · Digital & AI Innovation'}
+          <span className="text-[#C7A35A] font-medium">
+            {currentLang === 'de' ? 'Produktmanagement · Digitale Innovation' : currentLang === 'pl' ? 'Zarządzanie produktami · Innowacje cyfrowe' : 'Product Management · Digital & AI Innovation'}
           </span>
           <span className="text-[#C7A35A]/50 hidden md:inline">·</span>
-          <span className="hidden md:inline text-[10px] text-[#A9AEA9]">Turning problems into products</span>
+          <span className="hidden md:inline text-[10px] text-[#A9AEA9]">{currentLang==='de'?'Aus Problemen werden Produkte.':currentLang==='pl'?'Od problemów do produktów.':'Turning problems into products.'}</span>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] text-[#A9AEA9]">
@@ -33,17 +31,6 @@ export const Footer: React.FC<FooterProps> = ({ currentLang }) => {
             className="hover:text-[#C7A35A] transition-colors font-medium text-[#C7A35A]/80 hover:text-[#C7A35A]"
           >
             LINKEDIN ↗
-          </a>
-          <a
-            href={CV_FILE}
-            onClick={(e) => {
-              e.preventDefault();
-              downloadCvDocument();
-            }}
-            download="Natalia_Stachowiak_CV.pdf"
-            className="hover:text-[#C7A35A] transition-colors cursor-pointer"
-          >
-            CV HERUNTERLADEN ↓
           </a>
           <Link to="/privacy" className="hover:text-[#C7A35A]">{currentLang === 'de' ? 'Datenschutz' : currentLang === 'pl' ? 'Prywatność' : 'Privacy'}</Link>
           <Link to="/contact" className="hover:text-[#C7A35A]">{currentLang === 'de' ? 'Kontakt' : currentLang === 'pl' ? 'Kontakt' : 'Contact'}</Link>
