@@ -210,6 +210,24 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               {['Industrial incident · P1','CMDB & support assignment','SLA lifecycle','Escalation & task creation','Quality checks & evidence'].map((step,i)=><div key={step} className="flex items-center gap-3 mb-2"><span className="text-[#C7A35A] font-mono text-xs">0{i+1}</span><div className="flex-1 rounded-lg border border-[#C7A35A]/25 bg-[#101714] px-3 py-1.5 text-sm text-[#F4F1EA]">{step}</div></div>)}
             </div>
           </div>
+          <section id="isi-test-evidence" className="mt-3 rounded-xl border border-[#C7A35A]/30 bg-[#080A09] p-4 space-y-3">
+            <p className="text-[10px] font-mono uppercase tracking-widest text-[#C7A35A]">TEST EVIDENCE · ISI-TEST-03 · 06 DEC 2026</p>
+            <h3 className="font-serif text-xl text-[#F4F1EA]">{currentLang==='de'?'Automatische Eskalation im Praxistest':currentLang==='pl'?'Automatyczna eskalacja w teście':'Automatic escalation: documented test'}</h3>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                ['15 min',currentLang==='de'?'Konfigurierte P1 Response SLA':currentLang==='pl'?'Skonfigurowane SLA P1':'Configured P1 response SLA'],
+                ['3 sec',currentLang==='de'?'Beobachteter Abstand zur Soll-Frist':currentLang==='pl'?'Zaobserwowany odstęp od terminu':'Observed delay after deadline'],
+                ['1 / 1',currentLang==='de'?'Task / System-Work-Note':currentLang==='pl'?'Zadanie / notatka systemowa':'Task / system work note']
+              ].map(([value,label])=><div key={value} className="rounded-lg border border-[#C7A35A]/20 bg-[#063D2F]/30 p-2"><p className="font-serif text-xl sm:text-2xl text-[#C7A35A]">{value}</p><p className="text-[10px] leading-relaxed text-[#D1D5DB]">{label}</p></div>)}
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-xs">
+              {[
+                ['04:35:35','SLA start'],['04:50:35','Response deadline'],['04:50:38','System escalation']
+              ].map(([time,label])=><div key={time} className="border-t border-[#C7A35A]/40 pt-2"><p className="font-mono text-[#C7A35A]">{time}</p><p className="text-[#B9C4BD]">{label}</p></div>)}
+            </div>
+            <p className="text-xs leading-relaxed text-[#D1D5DB]">{currentLang==='de'?'INC0010013 → TASK0020101: genau eine Eskalationsaufgabe und eine System-Work-Note im dokumentierten Test; keine Duplikate für diesen Incident zum Prüfzeitpunkt. Zwei ältere Duplikate betrafen einen anderen Test.':currentLang==='pl'?'INC0010013 → TASK0020101: jedno zadanie eskalacyjne i jedna notatka systemowa w udokumentowanym teście; brak duplikatów dla tego incydentu w chwili kontroli. Dwa wcześniejsze duplikaty dotyczyły innego testu.':'INC0010013 → TASK0020101: one escalation task and one system work note in the documented test; no duplicates for this incident at the inspection point. Two older duplicates concerned a different test.'}</p>
+            <details className="rounded-lg border border-[#C7A35A]/20 p-2"><summary className="cursor-pointer text-xs font-semibold text-[#C7A35A]">{currentLang==='de'?'Nachweisgrenzen und nächste Schritte':currentLang==='pl'?'Ograniczenia i kolejne kroki':'Evidence limits and next steps'}</summary><p className="mt-2 text-xs leading-relaxed text-[#B9C4BD]">{currentLang==='de'?'Quelle: eigene ISI ServiceNow Case Study vom 06.12.2026 mit Original-Screenshots. Die Kennzahlen stammen aus einem synthetischen Test, nicht aus einer Produktionsumgebung. Separates Execution-Protokoll, CI-Übernahme, Impact-Konsistenz, Stop-time-Anomalie und Parallelitätstests bleiben offen. Keine gemessene Kosteneinsparung oder MTTR-Verbesserung.':currentLang==='pl'?'Źródło: własne studium ISI ServiceNow z 06.12.2026 ze zrzutami ekranu. Wyniki pochodzą z testu syntetycznego, nie z produkcji. Log wykonania, przekazanie CI, spójność Impact, anomalia Stop-time i testy współbieżności pozostają otwarte. Brak pomiaru oszczędności i poprawy MTTR.':'Source: independent ISI ServiceNow case study dated 06 Dec 2026 with original screenshots. Metrics are from a synthetic test, not production. Separate execution log, CI propagation, impact consistency, stop-time anomaly and concurrency testing remain open. No measured cost savings or MTTR improvement.'}</p></details>
+          </section>
           <div className="mt-3 rounded-xl border border-[#C7A35A]/35 bg-[#080A09] p-4 space-y-3">
             <p className="text-[10px] font-mono uppercase tracking-widest text-[#C7A35A]">Product decision · Technology fit</p>
             <h3 className="font-serif text-xl text-[#F4F1EA]">{currentLang==='de'?'Intelligenz bedeutet nicht automatisch KI':currentLang==='pl'?'Inteligencja nie zawsze oznacza AI':'Intelligence does not always require AI'}</h3>
@@ -225,7 +243,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               ['Business challenge','Coordinate critical industrial IT incidents, clarify ownership and make escalation traceable.'],
               ['My role','Independent case study: process design, platform configuration, workflow testing and documentation.'],
               ['Solution architecture','Incident records, configuration items, assignment rules, SLA lifecycle and escalation tasks.'],
-              ['Validation & limitations','Simulation in a personal developer instance. Original evidence and final execution logs are not yet published here. No production deployment or measured business impact is claimed.']
+              ['Validation & limitations','Simulation in a personal developer instance. Documented test results are summarized here; original screenshots and separate execution logs are not yet published. No production deployment or measured business impact is claimed.']
             ].map(([title,body])=><details key={title} className="rounded-xl border border-[#C7A35A]/20 bg-[#080A09] p-2"><summary className="cursor-pointer text-[#F4F1EA] font-medium">{title}</summary><p className="mt-3 text-sm leading-relaxed text-[#A9AEA9]">{body}</p></details>)}
           </div>
         </details>
