@@ -134,9 +134,33 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         <nav aria-label={currentLang==='de'?'Projektnavigation':currentLang==='pl'?'Nawigacja projektów':'Project navigation'} className="relative z-20 flex flex-wrap items-center gap-2 rounded-xl border border-[#C7A35A]/25 bg-[#101412] p-2 text-xs">
           <button type="button" onClick={()=>{setResourceDetailsOpen(true);requestAnimationFrame(()=>document.getElementById('resourceloop')?.scrollIntoView({block:'start'}));}} className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ResourceLoop AI</button>
           <Link to="/projects/aspm-ai" className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ASPM AI ♦</Link>
+          <a href="#servicenow-isi" onClick={e=>{e.preventDefault();document.getElementById('servicenow-isi')?.scrollIntoView({block:'start'});}} className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ServiceNow · ISI</a>
           {caseStudies.map(p=><Link key={p.id} to={getProjectPath(p)} className="rounded-full border border-[#0F5C46]/50 px-3 py-2 text-[#F4F1EA] hover:border-[#C7A35A]">{p.name}</Link>)}
         </nav>
         <AspmProductFeature currentLang={currentLang} />
+        <section id="servicenow-isi" className="relative z-10 scroll-mt-24 overflow-hidden rounded-2xl border border-[#C7A35A]/40 bg-[#101714] p-5 sm:p-8">
+          <div className="grid gap-8 lg:grid-cols-2 items-center">
+            <div className="space-y-4">
+              <p className="text-xs tracking-[0.22em] text-[#C7A35A] uppercase">ServiceNow · Hands-on case study · PDI</p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#F4F1EA]">Industrial Service Intelligence</h2>
+              <p className="text-[#C7A35A] text-lg">From incident to intelligent response.</p>
+              <p className="text-sm leading-relaxed text-[#A9AEA9]">An independent industrial ITSM simulation exploring incident management, configuration relationships, service levels and automated escalation in ServiceNow.</p>
+              <div className="flex flex-wrap gap-2">{['ITSM','CMDB','SLA','Flow Designer','Quality Assurance'].map(t=><span key={t} className="rounded-full border border-[#C7A35A]/30 px-3 py-1 text-xs text-[#F4F1EA]">{t}</span>)}</div>
+            </div>
+            <div className="rounded-xl border border-[#C7A35A]/25 bg-[#063D2F]/40 p-5">
+              <p className="text-xs tracking-widest text-[#C7A35A] mb-4">WORKFLOW ARCHITECTURE</p>
+              {['Industrial incident · P1','CMDB & support assignment','SLA lifecycle','Escalation & task creation','Quality checks & evidence'].map((step,i)=><div key={step} className="flex items-center gap-3 mb-2"><span className="text-[#C7A35A] font-mono text-xs">0{i+1}</span><div className="flex-1 rounded-lg border border-[#C7A35A]/25 bg-[#101714] px-4 py-3 text-sm text-[#F4F1EA]">{step}</div></div>)}
+            </div>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {[
+              ['Business challenge','Coordinate critical industrial IT incidents, clarify ownership and make escalation traceable.'],
+              ['My role','Independent case study: process design, platform configuration, workflow testing and documentation.'],
+              ['Solution architecture','Incident records, configuration items, assignment rules, SLA lifecycle and escalation tasks.'],
+              ['Validation & limitations','Simulation in a personal developer instance. Original evidence and final execution logs are not yet published here. No production deployment or measured business impact is claimed.']
+            ].map(([title,body])=><details key={title} className="rounded-xl border border-[#C7A35A]/20 bg-[#080A09] p-4"><summary className="cursor-pointer text-[#F4F1EA] font-medium">{title}</summary><p className="mt-3 text-sm leading-relaxed text-[#A9AEA9]">{body}</p></details>)}
+          </div>
+        </section>
 
         {/* FEATURED CASE STUDY: ResourceLoop AI – Circular Renovation */}
         <details id="resourceloop" open={resourceDetailsOpen} onToggle={e=>setResourceDetailsOpen(e.currentTarget.open)} className="scroll-mt-24 relative z-10 rounded-2xl border border-[#C7A35A]/50 bg-gradient-to-b from-[#0F5C46]/20 via-[#101412] to-[#080A09] p-6 sm:p-8 shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
