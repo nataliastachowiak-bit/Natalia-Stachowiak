@@ -89,6 +89,9 @@ jobs:
         run: npm install --prefix .aspm-qa --no-package-lock --no-audit --no-fund playwright@1.56.1 && ln -s "$PWD/.aspm-qa/node_modules" node_modules
       - name: Test published ASPM AI case study in Chromium
         run: node scripts/aspm-live-smoke.mjs
+      - name: Test published ASPM AI case study in WebKit
+        if: always()
+        run: node scripts/aspm-live-smoke.mjs webkit
       - name: Test published portfolio in Chromium and WebKit
         if: always()
         run: node scripts/portfolio-live-smoke.mjs
