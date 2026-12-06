@@ -169,13 +169,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {[
-                {icon: Layers, title:'Product Management', detail: currentLang === 'de' ? 'Strategie · Discovery · MVP' : currentLang === 'pl' ? 'Strategia · Discovery · MVP' : 'Strategy · Discovery · MVP'},
-                {icon: Workflow, title: currentLang === 'de' ? 'Prozessoptimierung' : currentLang === 'pl' ? 'Optymalizacja procesów' : 'Process Optimization', detail:'BPM · Digital Transformation'},
-                {icon: Sparkles, title:'AI & Innovation', detail: currentLang === 'de' ? 'KI · Automatisierung' : currentLang === 'pl' ? 'AI · Automatyzacja' : 'AI · Automation'}
-              ].map(({icon: Icon,title,detail}) => <div key={title} className="rounded-xl border border-[#C7A35A]/20 bg-[#101714] p-3 transition-colors hover:border-[#C7A35A]/60">
+                {icon: Layers,title:'Product Management',detail:'Discovery · Strategy · Roadmap',project:'ASPM AI',to:'/projects/aspm-ai'},
+                {icon: Workflow,title:currentLang==='de'?'Digitale Transformation':currentLang==='pl'?'Transformacja cyfrowa':'Digital Transformation',detail:'ITSM · BPM · Automation',project:'ServiceNow · ISI',to:'/projects#servicenow-isi'},
+                {icon: Sparkles,title:'AI & Innovation',detail:'AI · Circular Economy',project:'ResourceLoop AI',to:'/projects#resourceloop'}
+              ].map(({icon: Icon,title,detail,project,to})=><Link key={title} to={to} className="group min-w-0 rounded-xl border border-[#C7A35A]/25 bg-[#101714] p-3 transition-colors hover:border-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">
                 <Icon className="h-5 w-5 text-[#C7A35A] mb-2" aria-hidden="true"/>
                 <h2 className="text-sm font-semibold text-[#F4F1EA]">{title}</h2><p className="mt-1 text-[11px] leading-relaxed text-[#B9C4BD]">{detail}</p>
-              </div>)}
+                <span className="mt-2 flex items-center justify-between gap-1 border-t border-[#C7A35A]/20 pt-2 text-[11px] font-medium text-[#C7A35A]">{project}<ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true"/></span>
+              </Link>)}
             </div>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#D6B15E]">
               <span>{currentLang === 'de' ? '12 Jahre Unternehmertum' : currentLang === 'pl' ? '12 lat przedsiębiorczości' : '12 years entrepreneurship'}</span>
@@ -213,11 +214,9 @@ export const HomePage: React.FC<HomePageProps> = ({
         </section>
 
 
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <Link to="/projects#resourceloop" className="sm:col-span-2 min-w-0 flex items-center justify-between gap-3 rounded-xl border border-[#C7A35A]/60 bg-[#101714] px-4 py-2 hover:border-[#C7A35A]">
-            <div><p className="text-[10px] font-semibold uppercase tracking-wider text-[#C7A35A]">{currentLang==='de'?'Hauptreferenz · IHK-Projekt':currentLang==='pl'?'Główne studium przypadku · IHK':'Featured case study · IHK project'}</p><h2 className="font-serif text-xl text-[#F4F1EA]">ResourceLoop AI</h2><p className="text-xs text-[#B9C4BD]">{currentLang==='de'?'Discovery, Sanierungsentscheidungen und MVP-Entwicklung':currentLang==='pl'?'Discovery, decyzje remontowe i rozwój MVP':'Discovery, renovation decisions and MVP development'}</p></div><ArrowRight className="h-5 w-5 shrink-0 text-[#C7A35A]" aria-hidden="true"/>
-          </Link>
-          <Link to="/projects/aspm-ai" className="min-w-0 flex items-center justify-between gap-3 rounded-xl border border-[#C7A35A]/25 bg-[#101714] px-4 py-2 hover:border-[#C7A35A]"><div><h2 className="font-serif text-lg text-[#F4F1EA]">ASPM AI ♦</h2><p className="text-xs text-[#B9C4BD]">{currentLang==='de'?'Eigenständiges digitales Produkt':currentLang==='pl'?'Niezależny produkt cyfrowy':'Independent digital product'}</p></div><ArrowRight className="h-5 w-5 shrink-0 text-[#C7A35A]" aria-hidden="true"/></Link>
+        <div className="relative z-10 rounded-xl border border-[#C7A35A]/25 bg-[#101714] p-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0"><p className="text-[10px] font-mono uppercase tracking-wider text-[#C7A35A]">Skills. Applied.</p><p className="mt-1 text-xs text-[#D1D5DB]">{currentLang==='de'?'Kompetenzen, Fallstudien und praktische Nachweise auf einen Blick.':currentLang==='pl'?'Kompetencje, studia przypadków i praktyczne dowody w jednym miejscu.':'Explore the connection between capabilities, case studies and practical evidence.'}</p></div>
+          <Link to="/how-i-work#skills-evidence" className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#C7A35A]/40 px-3 py-2 text-xs font-medium text-[#C7A35A] hover:bg-[#063D2F]">{currentLang==='de'?'Kompetenzen ansehen':currentLang==='pl'?'Zobacz kompetencje':'Explore skills'}<ArrowRight className="h-4 w-4" aria-hidden="true"/></Link>
         </div>
         <Link to="/how-i-work" className="relative z-10 inline-flex items-center gap-2 text-xs font-medium text-[#C7A35A] hover:underline">How I Work <ArrowRight className="h-3 w-3" aria-hidden="true"/></Link>
 
