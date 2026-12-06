@@ -8,17 +8,17 @@ const copy = {
   de: {
     heading:'Product Experience Center', intro:'Zwei eigenständige Produktentwicklungen mit unterschiedlichen Zielgruppen und Zielen.',
     resource:{kind:'IHK-Abschlussprojekt · Industrial Innovation', subtitle:'Scan-to-Decision für zirkuläre Gebäudesanierung', description:'Technische, ökologische und wirtschaftliche Sanierungsoptionen nachvollziehbar vergleichen.', status:'Konzept & Demonstrator · Validierung offen', cta:'ResourceLoop AI · Fallstudie'},
-    aspm:{kind:'Eigenständiges digitales Produkt', subtitle:'From Discovery to Impact', description:'KI-gestütztes Projekt- und Produktmanagement mit NACE: von Discovery und Evidenz bis Roadmap und Validierung.', status:'Technischer Release-Kandidat · öffentliche Fallstudien-Demo · Nutzerpilot und SaaS-Modell geplant', cta:'ASPM AI · Fallstudie'}
+    aspm:{kind:'Eigenständiges digitales Produkt', subtitle:'From Discovery to Impact', description:'KI-gestütztes Projekt- und Produktmanagement mit NACE: von Discovery und Evidenz bis Roadmap und Validierung.', status:'Gehosteter Release-Kandidat · separate öffentliche Demo · Pilot geplant', cta:'ASPM AI · Fallstudie'}
   },
   en: {
     heading:'Product Experience Center', intro:'Two independent product developments with different audiences and objectives.',
     resource:{kind:'IHK project · Industrial Innovation', subtitle:'Scan-to-Decision for Circular Building Renovation', description:'Compare technical, environmental and economic renovation options with traceability.', status:'Concept & demonstrator · validation pending', cta:'ResourceLoop AI · case study'},
-    aspm:{kind:'Independent digital product', subtitle:'From Discovery to Impact', description:'AI-powered project and product management with NACE, connecting discovery and evidence to roadmaps and validation.', status:'Technical release candidate · public case study demo · pilot and SaaS model planned', cta:'ASPM AI · case study'}
+    aspm:{kind:'Independent digital product', subtitle:'From Discovery to Impact', description:'AI-powered project and product management with NACE, connecting discovery and evidence to roadmaps and validation.', status:'Hosted release candidate · separate public demo · planned pilot', cta:'ASPM AI · case study'}
   },
   pl: {
     heading:'Product Experience Center', intro:'Dwa niezależne produkty, różne grupy docelowe i cele.',
     resource:{kind:'Projekt IHK · Industrial Innovation', subtitle:'Scan-to-Decision dla cyrkularnej renowacji budynków', description:'Przejrzyste porównanie technicznych, środowiskowych i ekonomicznych wariantów renowacji.', status:'Koncepcja i demonstrator · walidacja otwarta', cta:'ResourceLoop AI · studium przypadku'},
-    aspm:{kind:'Niezależny produkt cyfrowy', subtitle:'From Discovery to Impact', description:'Zarządzanie projektami i produktami z NACE: od discovery i dowodów po roadmapy i walidację.', status:'Techniczny kandydat do wydania · publiczne demo studium przypadku · planowany pilotaż i model SaaS', cta:'ASPM AI · studium przypadku'}
+    aspm:{kind:'Niezależny produkt cyfrowy', subtitle:'From Discovery to Impact', description:'Zarządzanie projektami i produktami z NACE: od discovery i dowodów po roadmapy i walidację.', status:'Hostowana wersja testowa · osobne publiczne demo · planowany pilotaż', cta:'ASPM AI · studium przypadku'}
   }
 };
 export const AspmProductFeature: React.FC<{currentLang: Language}> = ({currentLang}) => {
