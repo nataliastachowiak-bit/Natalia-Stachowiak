@@ -191,10 +191,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               <p className="truncate text-[11px] text-[#D6B15E]" title={p.status}>{p.status}</p>
               <div className="mt-auto flex justify-between border-t border-[#C7A35A]/20 pt-2 text-xs font-semibold text-[#C7A35A]">{currentLang==='de'?'CASE STUDY ANSEHEN':currentLang==='pl'?'ZOBACZ CASE STUDY':'VIEW CASE STUDY'}<ArrowRight className="h-4 w-4"/></div>
             </Link>
+            {p.id==='aspm-feature'&&<a href={import.meta.env.BASE_URL+'aspm-ai-demo/'} className="block rounded-lg bg-[#C7A35A] px-3 py-2.5 text-center text-xs font-bold text-[#101714] hover:bg-[#E2C98C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F4F1EA]">{currentLang==='de'?'INTERAKTIVE DEMO STARTEN':currentLang==='pl'?'URUCHOM DEMO (DE)':'LAUNCH INTERACTIVE DEMO (DE)'} ↗</a>}
             <div className="min-h-[28px]">{p.productUrl&&<a href={p.productUrl} target="_blank" rel="noopener noreferrer" className="block truncate rounded-md border border-[#C7A35A]/25 px-2 py-1 text-center text-xs text-[#F4F1EA]">{p.action}</a>}</div>
           </article>)}
         </div>
-        <div className="relative z-10 text-xs"><a href={import.meta.env.BASE_URL+'aspm-ai-demo/'} className="text-[#C7A35A] underline">ASPM AI · Submission Cockpit Demo (DE) ↗</a></div>
+        
         <details id="servicenow-isi" className="relative z-10 scroll-mt-24 overflow-hidden rounded-2xl border border-[#C7A35A]/40 bg-[#101714] p-3">
           <summary className="cursor-pointer text-[#F4F1EA] font-serif text-lg"><span className="ml-1">ServiceNow · Industrial Service Intelligence</span><span className="ml-2 text-xs font-sans text-[#C7A35A]">ITSM · CMDB · Workflow Automation</span></summary>
           <div className="mt-3 grid gap-3 lg:grid-cols-2 items-start">
