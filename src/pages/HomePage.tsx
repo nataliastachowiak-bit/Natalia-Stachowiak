@@ -185,7 +185,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <p className="mt-auto pt-1.5 text-[11px] leading-snug text-[#C2CFC5] break-words">{detail}</p>
               </Link>)}
             </div>
-            <p className="text-sm font-medium leading-relaxed text-[#F4F1EA]">{currentLang === 'de' ? 'Zielrollen: Product Managerin (technische, digitale & KI-Produkte) · Product Owner · Innovation Managerin' : currentLang === 'pl' ? 'Role docelowe: Product Manager (produkty techniczne, cyfrowe i AI) · Product Owner · Innovation Manager' : 'Target roles: Product Manager (technical, digital & AI products) · Product Owner · Innovation Manager'}</p>
+            <div className="border-l-2 border-[#C7A35A] pl-3 sm:pl-4 py-1">
+              <p className="text-xs sm:text-sm font-semibold text-[#E4C780]">{currentLang==='de'?'Zielrollen':currentLang==='pl'?'Role docelowe':'Target roles'}</p>
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-base xl:text-lg font-semibold leading-snug text-[#F4F1EA]">
+                <span>{currentLang==='de'?'Product Managerin':'Product Manager'}</span>
+                <span aria-hidden="true" className="text-[#C7A35A]">·</span><span>Product Owner</span>
+                <span aria-hidden="true" className="text-[#C7A35A]">·</span><span>{currentLang==='de'?'Innovation Managerin':'Innovation Manager'}</span>
+              </p>
+              <p className="mt-1 text-sm leading-snug text-[#D1D5D1]">{currentLang==='de'?'Technische, digitale & KI-Produkte':currentLang==='pl'?'Produkty techniczne, cyfrowe i AI':'Technical, digital & AI products'}</p>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {[
                 {icon:Sparkles,title:currentLang==='de'?'KI & Innovation':currentLang==='pl'?'AI i innowacje':'AI & Innovation',detail:currentLang==='de'?'IHK-Projekt · Kreislaufwirtschaft':currentLang==='pl'?'Projekt IHK · gospodarka obiegu zamkniętego':'IHK project · Circular economy',project:'ResourceLoop AI',to:'/projects#resourceloop'},
