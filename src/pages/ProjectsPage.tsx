@@ -105,30 +105,15 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           <BackToPortfolio currentLang={currentLang} />
         </div>
 
-        {/* Section Header */}
-        <div className="relative z-10 border-b border-[#C7A35A]/15 pb-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C7A35A]" />
-                <span className="font-sans text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-[#C7A35A] uppercase">
-                  SELECTED WORK
-                </span>
-              </div>
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#F4F1EA]">
-                Real Problems. <span className="italic text-[#C7A35A]">Bold Solutions.</span>
-              </h1>
-            </div>
-
-            <p className="font-sans text-xs sm:text-sm text-[#A9AEA9] max-w-md md:text-right leading-relaxed">
-              {currentLang === 'de'
-                ? 'Fallstudien zu Kundennutzen, Produktstrategie, technischer Machbarkeit und digitalen Prototypen. Die Methoden sind auch auf physische Produkte übertragbar; Konzepte und validierte Ergebnisse bleiben getrennt.'
-                : currentLang === 'pl'
-                ? 'Studia przypadków o strategii produktu, potrzebach klientów, wykonalności technicznej i prototypach. Metody mogą dotyczyć produktów fizycznych i cyfrowych.'
-                : 'Case studies covering customer value, product strategy, technical feasibility and digital prototypes. The methods transfer to physical products; concepts and validated findings remain distinct.'}
-            </p>
+        {/* Recruiter-facing portfolio introduction */}
+        <header className="relative z-10 rounded-xl border border-[#C7A35A]/25 bg-gradient-to-br from-[#101714] via-[#101412] to-[#063D2F]/40 p-4 sm:p-5">
+          <p className="text-[10px] font-mono tracking-[0.2em] text-[#C7A35A] uppercase">Selected Work · Product Management · Digital Transformation</p>
+          <h1 className="mt-2 font-serif text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#F4F1EA]">Turning complex problems into <span className="italic text-[#C7A35A]">intelligent products.</span></h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#D1D5DB]">{currentLang==='de'?'Ich verbinde naturwissenschaftliche Expertise, Industrieerfahrung und Produktmanagement: vom Verständnis komplexer Probleme über fundierte Technologieentscheidungen bis zum testbaren Prototyp. KI dort, wo sie Mehrwert schafft – klare Automatisierung dort, wo Regeln genügen.':currentLang==='pl'?'Łączę wiedzę naukową, doświadczenie przemysłowe i zarządzanie produktami: od zrozumienia złożonych problemów przez dobór technologii aż do testowalnego prototypu. AI tam, gdzie daje wartość, a automatyzacja tam, gdzie wystarczą reguły.':'I combine scientific expertise, industrial experience and product management: from understanding complex problems to choosing the right technology and building testable prototypes. AI where it adds value; deterministic automation where rules are enough.'}</p>
+          <div className="mt-3 grid grid-cols-3 gap-2 text-[10px] sm:text-xs">
+            {['Discover the problem','Design the right solution','Build & validate'].map((step,i)=><div key={step} className="rounded-md border border-[#C7A35A]/20 bg-[#080A09]/60 px-2 py-2 text-[#F4F1EA]"><span className="mr-1 font-mono text-[#C7A35A]">0{i+1}</span>{step}</div>)}
           </div>
-        </div>
+        </header>
 
         {/* Two equal, independent product tiles; ResourceLoop details follow separately. */}
         <nav aria-label={currentLang==='de'?'Projektnavigation':currentLang==='pl'?'Nawigacja projektów':'Project navigation'} className="relative z-20 flex flex-wrap items-center gap-2 rounded-xl border border-[#C7A35A]/25 bg-[#101412] p-2 text-xs">
@@ -188,12 +173,12 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 auto-rows-fr">
           {[
             ...(selectedFilter !== 'concept' ? [
-              {id:'resource-feature',name:'ResourceLoop AI',subtitle:'Circular Renovation · Scan-to-Decision',category:'IHK · Industrial Innovation',image:PROJECT_RESOURCELOOP_IMAGE,description:currentLang==='de'?'Nachvollziehbarer Vergleich zirkulärer Sanierungsoptionen.':currentLang==='pl'?'Porównanie cyrkularnych wariantów renowacji.':'Traceable comparison of circular renovation options.',status:currentLang==='de'?'Demonstrator · Validierung offen':'Demonstrator · Validation pending',to:'/projects#resourceloop',tags:['Circular Economy','AI','Decision Support'],productUrl:'',action:''},
-              {id:'aspm-feature',name:'ASPM AI',subtitle:'From Discovery to Impact',category:'AI Product & Project Management',image:PROJECT_ASPM_AI_IMAGE,description:currentLang==='de'?'Discovery, Evidenz, Priorisierung und Roadmap mit NACE.':currentLang==='pl'?'Discovery, dowody, priorytety i roadmapa z NACE.':'Discovery, evidence, prioritization and roadmaps with NACE.',status:currentLang==='de'?'Release-Kandidat · Pilot offen':'Release candidate · Pilot pending',to:'/projects/aspm-ai',tags:['AI','Roadmap','Product Management'],productUrl:'https://aspm-ai.onrender.com/',action:'Open product ↗'},
-              {id:'isi-feature',name:'ServiceNow · ISI',subtitle:'Industrial Service Intelligence',category:'Enterprise Transformation',image:'',description:currentLang==='de'?'Industrielle ITSM-Simulation: bewusst regelbasiert statt KI.':currentLang==='pl'?'Przemysłowa symulacja ITSM: reguły zamiast AI.':'Industrial ITSM simulation: deliberate rule-based automation.',status:'Hands-on PDI simulation',to:'/projects#servicenow-isi',tags:['ITSM','CMDB','SLA'],productUrl:'',action:''}
+              {id:'resource-feature',name:'ResourceLoop AI',subtitle:'Circular Renovation · Scan-to-Decision',category:'IHK · Industrial Innovation',image:PROJECT_RESOURCELOOP_IMAGE,description:currentLang==='de'?'Vom Bauteilscan zur nachvollziehbaren Sanierungsentscheidung.':currentLang==='pl'?'Porównanie cyrkularnych wariantów renowacji.':'From component scan to traceable renovation decisions.',status:currentLang==='de'?'Demonstrator · Validierung offen':'Demonstrator · Validation pending',to:'/projects#resourceloop',tags:['Circular Economy','AI','Decision Support'],productUrl:'',action:''},
+              {id:'aspm-feature',name:'ASPM AI',subtitle:'From Discovery to Impact',category:'AI Product & Project Management',image:PROJECT_ASPM_AI_IMAGE,description:currentLang==='de'?'Von Research und Evidenz zu priorisierten Roadmaps und Ergebnisnachweisen.':currentLang==='pl'?'Discovery, dowody, priorytety i roadmapa z NACE.':'Connect research and evidence to prioritized roadmaps and documented outcomes.',status:currentLang==='de'?'Release-Kandidat · Pilot offen':'Release candidate · Pilot pending',to:'/projects/aspm-ai',tags:['AI','Roadmap','Product Management'],productUrl:'https://aspm-ai.onrender.com/',action:'Open product ↗'},
+              {id:'isi-feature',name:'ServiceNow · ISI',subtitle:'Industrial Service Intelligence',category:'Enterprise Transformation',image:'',description:currentLang==='de'?'Kritische IT-Störungen mit nachvollziehbaren Regeln und automatisierten Eskalationen steuern.':currentLang==='pl'?'Przemysłowa symulacja ITSM: reguły zamiast AI.':'Manage critical IT incidents with traceable rules and automated escalation.',status:'Hands-on PDI simulation',to:'/projects#servicenow-isi',tags:['ITSM','CMDB','SLA'],productUrl:'',action:''}
             ] : []),
             ...filteredProjects.map(p=>({id:p.id,name:p.name,subtitle:p.subtitle,category:p.category||'Case study',image:mediaAssets[p.mediaKey as keyof MediaAssets]||getLockedAsset(p.mediaKey),description:p.description[currentLang]||p.description.de,status:getProjectStage(p.id).label[currentLang],to:getProjectPath(p),tags:p.tags.slice(0,3),productUrl:['gain','dine-ease','street-life','ai-building-concept','environix','circulartwin-ai'].includes(p.id)?getProjectUrl(p.id,mediaAssets,p):'',action:getProjectActionLabel(p.id,currentLang)+' ↗'}))
-          ].map(p=><article key={p.id} className="min-w-0 flex flex-col rounded-xl border border-[#C7A35A]/30 bg-[#101412] p-3 gap-2">
+          ].map(p=><article key={p.id} className="min-w-0 flex flex-col rounded-xl border border-[#C7A35A]/30 bg-[#101412] p-3 gap-2 transition-colors hover:border-[#C7A35A]/80 focus-within:border-[#C7A35A]/80">
             <Link to={p.to} onClick={()=>{if(p.id==='resource-feature')setResourceDetailsOpen(true);if(p.id==='isi-feature'){const panel=document.getElementById('servicenow-isi');if(panel instanceof HTMLDetailsElement)panel.open=true;}}} className="group flex flex-1 flex-col gap-2 focus-visible:outline focus-visible:outline-[#C7A35A]">
               <div className="relative w-full aspect-[16/7] overflow-hidden rounded-lg border border-[#C7A35A]/20 bg-[#080A09]">
                 {p.image?<img src={p.image} alt={p.name} loading="lazy" className="w-full h-full object-contain"/>:<svg viewBox="0 0 320 140" className="w-full h-full" role="img" aria-label="Industrial service workflow"><rect width="320" height="140" fill="#063D2F"/>{[42,160,278].map((x,i)=><g key={x}><rect x={x-31} y="45" width="62" height="44" rx="6" fill="#101714" stroke="#C6A45A"/><text x={x} y="71" textAnchor="middle" fill="#F4F1EA" fontSize="10">{['Incident','CMDB','Task'][i]}</text>{i<2&&<path d={'M'+(x+31)+' 67 h56'} stroke="#C6A45A" strokeWidth="2"/>}</g>)}<text x="160" y="115" textAnchor="middle" fill="#C6A45A" fontSize="10" letterSpacing="2">INDUSTRIAL ITSM</text></svg>}
@@ -201,9 +186,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               <p className="truncate text-[10px] uppercase tracking-wider text-[#C7A35A]">{p.category}</p>
               <h3 className="truncate font-serif text-lg text-[#F4F1EA] group-hover:text-[#C7A35A]">{p.name}</h3>
               <p className="truncate text-xs text-[#C7A35A]">{p.subtitle}</p>
-              <p className="h-9 overflow-hidden text-xs leading-relaxed text-[#A9AEA9] line-clamp-2">{p.description}</p>
+              <p className="h-10 overflow-hidden text-xs leading-relaxed text-[#A9AEA9] line-clamp-2">{p.description}</p>
               <div className="flex gap-1 overflow-hidden whitespace-nowrap">{p.tags.map(tag=><span key={tag} className="rounded border border-[#0F5C46]/50 px-1.5 py-0.5 text-[10px] text-[#A9AEA9]">{tag}</span>)}</div>
-              <p className="truncate text-[10px] text-[#D6B15E]" title={p.status}>{p.status}</p>
+              <p className="truncate text-[11px] text-[#D6B15E]" title={p.status}>{p.status}</p>
               <div className="mt-auto flex justify-between border-t border-[#C7A35A]/20 pt-2 text-xs font-semibold text-[#C7A35A]">{currentLang==='de'?'CASE STUDY ANSEHEN':currentLang==='pl'?'ZOBACZ CASE STUDY':'VIEW CASE STUDY'}<ArrowRight className="h-4 w-4"/></div>
             </Link>
             <div className="min-h-[28px]">{p.productUrl&&<a href={p.productUrl} target="_blank" rel="noopener noreferrer" className="block truncate rounded-md border border-[#C7A35A]/25 px-2 py-1 text-center text-xs text-[#F4F1EA]">{p.action}</a>}</div>
