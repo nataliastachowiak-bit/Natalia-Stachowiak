@@ -113,7 +113,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
       closeModal: 'Schließen',
       viewCertificatesText: 'Zugehörige Zertifikate ansehen',
       detailsButtonText: 'Details anzeigen',
-      timelineTitle: 'CHRONOLOGISCHER WEG',
+      timelineTitle: 'KOMPETENZWEG',
       modalSubtitle: 'Wie diese Disziplin mein Profil im Produktmanagement und in der KI-Innovation prägt',
       modalCompetenciesHeader: 'KERNKOMPETENZEN & METHODEN',
       modalTransferHeader: 'BEITRAG ZUM PRODUKTMANAGEMENT',
@@ -142,7 +142,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Evidenzbasierte Entscheidungsfindung',
           ],
           extendedDetails:
-            'Das Masterstudium der Chemie lehrte mich, hochkomplexe Phänomene in empirische Modelle zu zerlegen, Versuchsreihen rigoros zu testen und Entscheidungen stets auf verifizierte Daten statt auf Annahmen zu stützen.',
+            'M.Sc. Chemie (2003–2007), Adam-Mickiewicz-Universität Poznań. Promotionsstudium Qualitätsgestaltung und Qualitätsschutz (2007–2009), ohne abgeschlossene Promotion. Das Masterstudium der Chemie lehrte mich, hochkomplexe Phänomene in empirische Modelle zu zerlegen, Versuchsreihen rigoros zu testen und Entscheidungen stets auf verifizierte Daten statt auf Annahmen zu stützen.',
           pmTransfer:
             'Im Produktmanagement: Saubere Problemisolierung, Formulierung messbarer Hypothesen und zielgerichtete quantitative Analytics zur systematischen Validierung von Produktannahmen.',
         },
@@ -167,7 +167,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Ressourceneffizienz & Kreislaufwirtschaft',
           ],
           extendedDetails:
-            'Postgraduale Vertiefung und praktische Tätigkeit im Umweltschutz: Stoffkreisläufe, Umweltverträglichkeitsprüfungen (UVP), Life Cycle Assessments (LCA), Genehmigungsverfahren, regulatorische Anforderungen und die systematische Abwägung technischer Machbarkeit gegen ökologische Verantwortung.',
+            'Postgraduales Studium Umweltschutz (2011–2012). Inspektorin Umweltschutz, Stadtverwaltung Trzemeszno (2009–2015): Umweltprüfungen, Genehmigungen und fachliche Bewertungen. Ingenieurin für umwelttechnische Innovationen, Stadtwerke Bad Oeynhausen AöR (04/2023–09/2024): DigiWaVe, Wasserwiederverwendung und technische Analysen. Fachlicher Hintergrund: Stoffkreisläufe, Umweltverträglichkeitsprüfungen (UVP), Life Cycle Assessments (LCA), Genehmigungsverfahren, regulatorische Anforderungen und die systematische Abwägung technischer Machbarkeit gegen ökologische Verantwortung.',
           pmTransfer:
             'Systemisches Denken: Jede Funktion in einer Software ist Teil eines vernetzten Ökosystems mit Abhängigkeiten und Schnittstellen. Datenbasierte Ökobilanzierung und Compliance-Modelle lassen sich direkt auf digitale ESG- und Produkt-Passport-Architekturen übertragen.',
         },
@@ -191,7 +191,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Pragmatische Priorisierung & Trade-offs',
           ],
           extendedDetails:
-            'Eigenverantwortliche unternehmerische Tätigkeit mit voller Budget-, Marketing- und Ergebnisverantwortung. Direkter Kundenkontakt und die tägliche Realität von Angebot, Nachfrage und Wirtschaftlichkeit.',
+            'Geschäftsführerin RoNa Art, Polen (2007–2019): Produktion, rund 20 Mitarbeitende, Kundenbeziehungen, Qualität, Liefertermine und Export. Teilweise parallel zur Tätigkeit in der Stadtverwaltung. Direkter Kundenkontakt und die tägliche Realität von Angebot, Nachfrage und Wirtschaftlichkeit.',
           pmTransfer:
             'Unternehmerisches Gespür: Ein Produkt ist erst dann erfolgreich, wenn es echten Kundenwert stiftet und gleichzeitig ökonomisch tragfähig ist. Konsequenter Fokus auf Business Value und messbaren ROI.',
         },
@@ -282,7 +282,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
       closeModal: 'Close',
       viewCertificatesText: 'View associated certificates',
       detailsButtonText: 'View details',
-      timelineTitle: 'CHRONOLOGICAL PATH',
+      timelineTitle: 'COMPETENCY JOURNEY',
       modalSubtitle: 'How this discipline supports my Product Management and AI Innovation profile',
       modalCompetenciesHeader: 'CORE COMPETENCIES & METHODS',
       modalTransferHeader: 'IMPACT ON PRODUCT MANAGEMENT',
@@ -311,7 +311,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Evidence-based decision-making',
           ],
           extendedDetails:
-            'My Master of Science in Chemistry trained me to deconstruct intricate physical phenomena into verifiable models, run iterative experiments, and ground all judgments in empirical proof rather than assumptions.',
+            'M.Sc. Chemistry (2003–2007), Adam Mickiewicz University, Poznań. Doctoral studies in quality management (2007–2009), no doctorate awarded. My Master of Science in Chemistry trained me to deconstruct intricate physical phenomena into verifiable models, run iterative experiments, and ground all judgments in empirical proof rather than assumptions.',
           pmTransfer:
             'In Product Management: Rigorous root-cause isolation, testable hypothesis construction, and decisive quantitative product analytics to systematically validate product assumptions.',
         },
@@ -336,7 +336,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Resource efficiency & circular economy',
           ],
           extendedDetails:
-            'Postgraduate study and applied execution in environmental protection: material cycles, Environmental Impact Assessments (EIA), Life Cycle Assessments (LCA), permitting procedures, regulatory compliance, and balancing technical feasibility with ecological responsibility.',
+            'Postgraduate environmental studies (2011–2012). Environmental inspector, Trzemeszno municipal administration (2009–2015): assessments and permitting. Environmental technology innovation engineer, Stadtwerke Bad Oeynhausen AöR (04/2023–09/2024): DigiWaVe, water reuse and technical analysis. Domain background: material cycles, Environmental Impact Assessments (EIA), Life Cycle Assessments (LCA), permitting procedures, regulatory compliance, and balancing technical feasibility with ecological responsibility.',
           pmTransfer:
             'Holistic Systems Thinking: Recognizing that every software feature ripples through an interconnected technical, operational, and organizational ecosystem. Translating environmental impact metrics directly into digital ESG and Product Passport architectures.',
         },
@@ -360,7 +360,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Pragmatic prioritization & trade-offs',
           ],
           extendedDetails:
-            'Direct entrepreneurial leadership with full accountability across budgets, marketing, customer discovery, and P&L. Translating personal initiative into sustainable business outcomes.',
+            'Managing director, RoNa Art, Poland (2007–2019): production, approximately 20 employees, customer relations, quality, delivery deadlines and exports. Partly concurrent with municipal employment. Translating personal initiative into sustainable business outcomes.',
           pmTransfer:
             'Commercial Pragmatism: A digital product succeeds only when genuine user utility converges with clear financial viability and unit economics. Relentless focus on customer value and measurable ROI.',
         },
@@ -480,7 +480,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Decyzje oparte na faktach',
           ],
           extendedDetails:
-            'Studia magisterskie z chemii nauczyły mnie dekomponować złożone zjawiska na modele empiryczne, przeprowadzać rygorystyczne testy i podejmować decyzje w oparciu o fakty.',
+            'Magister chemii (2003–2007), UAM w Poznaniu. Studia doktoranckie (2007–2009), bez uzyskania stopnia doktora. Studia magisterskie z chemii nauczyły mnie dekomponować złożone zjawiska na modele empiryczne, przeprowadzać rygorystyczne testy i podejmować decyzje w oparciu o fakty.',
           pmTransfer:
             'W zarządzaniu produktem: precyzyjna diagnoza problemu, formułowanie mierzalnych hipotez oraz analityka ilościowa.',
         },
@@ -505,7 +505,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Efektywność zasobów i gospodarka cyrkularna',
           ],
           extendedDetails:
-            'Studia podyplomowe i praktyka w ochronie środowiska: oceny oddziaływania na środowisko (OOŚ), oceny cyklu życia (LCA), obieg zamknięty, procedury zgodności regulacyjnej i normy ISO 14001.',
+            'Studia podyplomowe z ochrony środowiska (2011–2012). Inspektor ochrony środowiska, administracja miasta Trzemeszno (2009–2015): oceny i pozwolenia. Inżynier ds. innowacji środowiskowych, Stadtwerke Bad Oeynhausen AöR (04/2023–09/2024): DigiWaVe, ponowne wykorzystanie wody i analizy techniczne. Wiedza dziedzinowa: oceny oddziaływania na środowisko (OOŚ), oceny cyklu życia (LCA), obieg zamknięty, procedury zgodności regulacyjnej i normy ISO 14001.',
           pmTransfer:
             'Myślenie systemowe: każda funkcja oprogramowania jest elementem większego ekosystemu ze złożonymi współzależnościami. Doświadczenie w OOŚ i LCA przekłada się bezpośrednio na cyfrowe paszporty produktów i moduły compliance ESG.',
         },
@@ -529,7 +529,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ currentLang: initialLa
             'Priorytetyzacja i kompromisy',
           ],
           extendedDetails:
-            'Samodzielne prowadzenie działalności z pełną odpowiedzialnością za budżet, relacje z klientami i rentowność.',
+            'Prowadzenie RoNa Art, Polska (2007–2019): produkcja, około 20 pracowników, relacje z klientami, jakość, terminy i eksport. Częściowo równolegle z pracą w administracji miejskiej.',
           pmTransfer:
             'Pragmatyzm biznesowy: produkt cyfrowy ma sens tylko wtedy, gdy realnie rozwiązuje problem klienta i przynosi mierzalną wartość.',
         },
