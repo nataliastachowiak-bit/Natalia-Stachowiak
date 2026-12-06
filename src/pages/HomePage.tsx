@@ -38,7 +38,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
       headlinePart1: 'Turning complexity',
       headlinePart2: 'into intelligent products.',
-      description: 'Ich verbinde Wissenschaft, Unternehmertum und Technologie, um technische und digitale Produkte zu entwickeln, Prozesse zu optimieren und KI in wirtschaftlichen Nutzen zu übersetzen.',
+      description: 'Ich verbinde wissenschaftliche Analyse, 12 Jahre Unternehmertum und technische Praxiserfahrung mit modernem Produktmanagement. Von der Problemvalidierung über die Produktstrategie bis zum digitalen Prototyp entwickle ich nachvollziehbare Lösungen, die Prozesse verbessern, Ressourcen effizienter nutzen und wirtschaftlichen Mehrwert schaffen. KI setze ich gezielt dort ein, wo sie einen konkreten Nutzen bietet.',
       ctaWork: 'MEINE PROJEKTE ENTDECKEN →',
       ctaAbout: 'ÜBER MICH',
       selectedWorkBadge: 'AUSGEWÄHLTE PRODUKTE',
@@ -55,7 +55,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
       headlinePart1: 'Turning complexity',
       headlinePart2: 'into intelligent products.',
-      description: 'I connect science, entrepreneurship and technology to develop technical and digital products, optimise processes and translate AI into business value.',
+      description: 'I combine scientific analysis, 12 years of entrepreneurship and practical technical experience with modern product management. From problem validation and product strategy to digital prototypes, I develop transparent solutions designed to improve processes, use resources efficiently and create business value. I apply AI where it offers a tangible benefit.',
       ctaWork: 'VIEW MY WORK →',
       ctaAbout: 'ABOUT ME',
       selectedWorkBadge: 'SELECTED PRODUCTS',
@@ -72,7 +72,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       badge: 'PRODUCT MANAGEMENT · DIGITAL & AI INNOVATION · DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION',
       headlinePart1: 'Turning complexity',
       headlinePart2: 'into intelligent products.',
-      description: 'Łączę naukę, przedsiębiorczość i technologię, aby rozwijać produkty techniczne i cyfrowe, optymalizować procesy i przekładać AI na wartość biznesową.',
+      description: 'Łączę analizę naukową, 12 lat przedsiębiorczości i praktyczne doświadczenie techniczne z nowoczesnym zarządzaniem produktami. Od weryfikacji problemu i strategii produktu po cyfrowe prototypy tworzę przejrzyste rozwiązania ukierunkowane na usprawnianie procesów, efektywne wykorzystanie zasobów i wartość biznesową. AI stosuję tam, gdzie przynosi konkretną korzyść.',
       ctaWork: 'ODKRYJ MOJE PROJEKTY →',
       ctaAbout: 'O MNIE',
       selectedWorkBadge: 'WYBRANE PRODUKTY',
@@ -94,10 +94,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="pointer-events-none absolute top-40 right-1/4 h-96 w-96 rounded-full bg-[#C7A35A]/10 blur-[160px]" />
 
         {/* 1. HERO SECTION: Image Left, Messaging Right */}
-        <section className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center rounded-3xl border border-[#C7A35A]/15 bg-gradient-to-br from-[#101714] via-[#080A09] to-[#063D2F]/20 p-4 sm:p-5 lg:p-6">
+        <section className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 xl:gap-12 items-center rounded-3xl border border-[#C7A35A]/20 bg-gradient-to-br from-[#101714] via-[#080A09] to-[#063D2F]/20 p-5 sm:p-7 lg:p-8">
           {/* Left Column: Original Portrait */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end lg:order-2">
-            <div className="relative group max-w-[240px] sm:max-w-[300px] lg:max-w-[300px] w-full">
+          <div className="lg:col-span-4 flex justify-center lg:justify-start min-w-0">
+            <div className="relative group max-w-[250px] sm:max-w-[320px] lg:max-w-[360px] w-full">
               {/* Elegant Frame with subtle gold accent */}
               <div
                 className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#C7A35A]/40 bg-[#101412] shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
@@ -148,43 +148,43 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Right Column: Messaging & CTAs */}
-          <div className="lg:col-span-7 space-y-3 lg:order-1">
+          <div className="lg:col-span-8 min-w-0 space-y-4">
             <div className="space-y-3">
               <div className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7A35A]" />
                 <div className="flex min-w-0 flex-col gap-0.5 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.16em] sm:tracking-[0.21em] leading-[1.4] text-[#C7A35A] uppercase" aria-label={t.badge}>
-                  <span className="block sm:whitespace-nowrap">PRODUCT MANAGEMENT · DIGITAL &amp; AI INNOVATION</span>
+                  <span className="block ">PRODUCT MANAGEMENT · DIGITAL &amp; AI INNOVATION</span>
                   <span className="block">DIGITAL TRANSFORMATION · PROCESS OPTIMIZATION</span>
                 </div>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#F4F1EA] leading-[1.05]">
+              <h1 className="font-serif text-4xl sm:text-5xl xl:text-6xl font-normal tracking-tight text-[#F4F1EA] leading-[1.05]">
                 {t.headlinePart1} <br />
                 <span className="italic text-[#C7A35A]">{t.headlinePart2}</span>
               </h1>
             </div>
 
-            <p className="font-sans text-sm sm:text-base leading-relaxed text-[#A9AEA9] max-w-xl">
+            <p lang={currentLang} className="font-sans text-sm sm:text-base leading-[1.75] text-[#D1D5D1] text-justify [hyphens:auto] [overflow-wrap:break-word]">
               {t.description}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
                 {icon: Layers,title:'Product Management',detail:'Discovery · Strategy · Roadmap',project:'ASPM AI',to:'/projects/aspm-ai'},
                 {icon: Workflow,title:currentLang==='de'?'Digitale Transformation':currentLang==='pl'?'Transformacja cyfrowa':'Digital Transformation',detail:'ITSM · BPM · Automation',project:'ServiceNow · ISI',to:'/projects#servicenow-isi'},
                 {icon: Sparkles,title:'AI & Innovation',detail:'AI · Circular Economy',project:'ResourceLoop AI',to:'/projects#resourceloop'}
-              ].map(({icon: Icon,title,detail,project,to})=><Link key={title} to={to} className="group min-w-0 rounded-xl border border-[#C7A35A]/25 bg-[#101714] p-3 transition-colors hover:border-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">
+              ].map(({icon: Icon,title,detail,project,to})=><Link key={title} to={to} className="group min-w-0 rounded-xl border border-[#C7A35A]/25 bg-[#101714] p-3 xl:p-4 transition-colors hover:border-[#C7A35A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">
                 <Icon className="h-5 w-5 text-[#C7A35A] mb-2" aria-hidden="true"/>
                 <h2 className="text-sm font-semibold text-[#F4F1EA]">{title}</h2><p className="mt-1 text-[11px] leading-relaxed text-[#B9C4BD]">{detail}</p>
                 <span className="mt-2 flex items-center justify-between gap-1 border-t border-[#C7A35A]/20 pt-2 text-[11px] font-medium text-[#C7A35A]">{project}<ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true"/></span>
               </Link>)}
             </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#D6B15E]">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-[#C7A35A]/20 pt-3 text-xs font-medium text-[#D6B15E]">
               <span>{currentLang === 'de' ? '12 Jahre Unternehmertum' : currentLang === 'pl' ? '12 lat przedsiębiorczości' : '12 years entrepreneurship'}</span>
               <span>M.Sc. · {currentLang === 'de' ? 'Chemie' : currentLang === 'pl' ? 'Chemia' : 'Chemistry'}</span>
               <Link to="/certificates" className="hover:underline focus-visible:ring-2 focus-visible:ring-[#C7A35A]">PSPO I · PSM I ↗</Link>
               <span>Sustainability · Circular Economy</span>
             </div>
-            <p className="text-xs leading-relaxed text-[#B9C4BD]">{currentLang === 'de' ? 'Berufsziel: Product Managerin (technische, digitale & KI-Produkte) · Product Owner · Innovation Managerin' : currentLang === 'pl' ? 'Cel zawodowy: Product Manager (produkty techniczne, cyfrowe i AI) · Product Owner · Innovation Manager' : 'Target roles: Product Manager (technical, digital & AI products) · Product Owner · Innovation Manager'}</p>
+            <p className="text-sm leading-relaxed text-[#D1D5D1]">{currentLang === 'de' ? 'Berufsziel: Product Managerin (technische, digitale & KI-Produkte) · Product Owner · Innovation Managerin' : currentLang === 'pl' ? 'Cel zawodowy: Product Manager (produkty techniczne, cyfrowe i AI) · Product Owner · Innovation Manager' : 'Target roles: Product Manager (technical, digital & AI products) · Product Owner · Innovation Manager'}</p>
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
