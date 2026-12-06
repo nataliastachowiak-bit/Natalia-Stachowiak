@@ -1,6 +1,6 @@
 # Natalia Stachowiak | Product & Innovation Management
 
-**Turning problems into products.**
+**Understanding complexity. Shaping the future.**
 
 Science · Business · Technology
 

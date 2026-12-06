@@ -35,8 +35,8 @@ export const HomePage: React.FC<HomePageProps> = ({
     de: {
       subLocation: 'Bielefeld · Produkt & Innovation',
       badge: 'Digitales Produktmanagement & KI · Bielefeld',
-      headlinePart1: 'Aus Problemen',
-      headlinePart2: 'werden Produkte.',
+      headlinePart1: 'Komplexität verstehen.',
+      headlinePart2: 'Zukunft gestalten.',
       description: 'Ich verbinde wissenschaftliche Analyse und technische Praxiserfahrung mit unternehmerischem Denken. Von der Problemvalidierung bis zum digitalen Prototyp entwickle ich Lösungen für effizientere Prozesse und einen gezielten Ressourceneinsatz. KI nutze ich dort, wo sie einen konkreten Mehrwert bietet.',
       ctaContact: 'Kontakt aufnehmen',
       ctaWork: 'MEINE PROJEKTE ENTDECKEN →',
@@ -53,8 +53,8 @@ export const HomePage: React.FC<HomePageProps> = ({
     en: {
       subLocation: 'Bielefeld · Product & Innovation',
       badge: 'Digital & AI Product Management · Bielefeld',
-      headlinePart1: 'Turning problems',
-      headlinePart2: 'into products.',
+      headlinePart1: 'Understanding complexity.',
+      headlinePart2: 'Shaping the future.',
       description: 'I combine scientific analysis and practical technical experience with entrepreneurial thinking. From problem validation to digital prototypes, I develop solutions for more efficient processes and resource use. I apply AI where it offers tangible value.',
       ctaContact: 'Get in touch',
       ctaWork: 'VIEW MY WORK →',
@@ -71,8 +71,8 @@ export const HomePage: React.FC<HomePageProps> = ({
     pl: {
       subLocation: 'Bielefeld · Produkty i innowacje',
       badge: 'Zarządzanie produktami cyfrowymi i AI · Bielefeld',
-      headlinePart1: 'Od problemów',
-      headlinePart2: 'do produktów.',
+      headlinePart1: 'Rozumieć złożoność.',
+      headlinePart2: 'Kształtować przyszłość.',
       description: 'Łączę analizę naukową i doświadczenie techniczne z myśleniem przedsiębiorczym. Od weryfikacji problemu po cyfrowe prototypy tworzę rozwiązania wspierające efektywność procesów i wykorzystanie zasobów. AI stosuję tam, gdzie przynosi konkretną wartość.',
       ctaContact: 'Skontaktuj się',
       ctaWork: 'ODKRYJ MOJE PROJEKTY →',
@@ -150,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Right Column: Messaging & CTAs */}
-          <div className="lg:col-span-8 min-w-0 space-y-4">
+          <div className="lg:col-span-8 min-w-0 space-y-4 [container-type:inline-size]">
             <div className="space-y-3">
               <div className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7A35A]" />
@@ -159,7 +159,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               </div>
 
-              <h1 className="font-serif text-[clamp(1.125rem,5.15vw,2.65rem)] sm:text-[clamp(2rem,4.6vw,3rem)] lg:text-[clamp(1.65rem,3.15vw,2.85rem)] font-normal tracking-tight text-[#F4F1EA] leading-[1.15] whitespace-nowrap">
+              <h1 className="font-serif text-[clamp(0.75rem,4.75cqi,2.85rem)] font-normal tracking-tight text-[#F4F1EA] leading-[1.15] whitespace-nowrap">
                 {t.headlinePart1}{' '}
                 <span className="italic text-[#C7A35A]">{t.headlinePart2}</span>
               </h1>

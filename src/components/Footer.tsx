@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang }) => {
             {currentLang === 'de' ? 'Produktmanagement · Digitale Innovation' : currentLang === 'pl' ? 'Zarządzanie produktami · Innowacje cyfrowe' : 'Product Management · Digital & AI Innovation'}
           </span>
           <span className="text-[#C7A35A]/50 hidden md:inline">·</span>
-          <span className="hidden md:inline text-[10px] text-[#A9AEA9]">{currentLang==='de'?'Aus Problemen werden Produkte.':currentLang==='pl'?'Od problemów do produktów.':'Turning problems into products.'}</span>
+          <span className="hidden md:inline text-[10px] text-[#A9AEA9]">{currentLang==='de'?'Komplexität verstehen. Zukunft gestalten.':currentLang==='pl'?'Rozumieć złożoność. Kształtować przyszłość.':'Understanding complexity. Shaping the future.'}</span>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] text-[#A9AEA9]">
