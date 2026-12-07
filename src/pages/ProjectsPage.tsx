@@ -38,7 +38,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
     return ()=>window.clearTimeout(timer);
   }, [hash,locationKey]);
   // Selected work projects (excluding personal book which has dedicated /book route)
-  const priorityIds = ['environix', 'circulartwin-ai', 'gain', 'ecomargin-ai', 'ai-building-concept'];
+  const priorityIds = ['gain', 'environix', 'circulartwin-ai', 'ecomargin-ai', 'ai-building-concept'];
   const priorityRank = (id: string) => { const index = priorityIds.indexOf(id); return index < 0 ? priorityIds.length : index; };
   const caseStudies = PROJECTS.filter((p) => p.id !== 'du-bist-nicht-zu-viel' && p.id !== 'aspm-ai').sort((a, b) => priorityRank(a.id) - priorityRank(b.id));
 
@@ -62,6 +62,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           color: 'text-[#10B981] border-[#10B981]/40 bg-[#063F35]/30',
         };
       case 'gain':
+        return {type:'prototype',label:{de:'LIVE · V2.0',en:'LIVE · V2.0',pl:'LIVE · V2.0'},color:'text-[#10B981] border-[#10B981]/40 bg-[#063F35]/30'};
       case 'dine-ease':
         return {type:'prototype',label:{de:'Web-App',en:'Web app',pl:'Aplikacja webowa'},color:'text-[#D6B15E] border-[#D6B15E]/40 bg-[#141A16]'};
       case 'street-life':
