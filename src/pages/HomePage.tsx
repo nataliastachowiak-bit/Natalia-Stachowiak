@@ -165,7 +165,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h1>
             </div>
 
-            <p lang={currentLang} className="font-sans text-sm sm:text-base leading-[1.75] text-[#D1D5D1] text-justify [hyphens:auto] [overflow-wrap:break-word]">
+            <p lang={currentLang} className="font-sans text-sm sm:text-base leading-[1.75] text-[#D1D5D1] text-justify [hyphens:none] [overflow-wrap:normal] [word-break:normal]">
               {t.description}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" aria-label={currentLang==='de'?'Qualifikationen':currentLang==='pl'?'Kwalifikacje':'Qualifications'}>
