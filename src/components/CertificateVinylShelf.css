@@ -139,3 +139,22 @@
  .edition-shelf-controls {margin-top:6px;}
  .edition-collection-footnote {margin-top:8px;}
 }
+
+
+/* Fit cover lettering to the actual album width, not the viewport.
+   Keep the designed two-line titles intact and captions fully readable. */
+.edition-album-art {container-type:inline-size;box-sizing:border-box;}
+.edition-album-main-title {font-size:clamp(10px,8.2cqi,26px);line-height:1.13;letter-spacing:-.025em;overflow-wrap:normal;word-break:normal;margin-bottom:8px;}
+.edition-album-main-title>span {display:block;white-space:nowrap;min-width:0;}
+.edition-album-topline,.edition-album-bottomline {font-size:clamp(6px,4.2cqi,10px);letter-spacing:.015em;gap:3px;}
+.edition-album-topline>span,.edition-album-bottomline>span {white-space:nowrap;}
+.edition-album-bottomline svg {flex-shrink:0;}
+.edition-album-category {display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:break-word;word-break:normal;line-height:1.35;min-height:0;}
+.edition-album-caption {min-height:0;}
+.edition-album-count svg {flex-shrink:0;}
+.edition-cert-item h4,.edition-cert-issuer {overflow-wrap:break-word;word-break:normal;}
+.edition-cert-actions {flex-wrap:wrap;}
+@media (min-width:1101px) {
+ .edition-shelf-albums {max-width:none;gap:12px;}
+ .edition-album-caption {min-height:68px;}
+}
