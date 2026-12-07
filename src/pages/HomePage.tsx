@@ -37,7 +37,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       badge: 'Digitales Produktmanagement & KI · Bielefeld',
       headlinePart1: 'Komplexität verstehen.',
       headlinePart2: 'Zukunft gestalten.',
-      description: 'Ich verbinde wissenschaftliche Analyse und technische Praxiserfahrung mit unternehmerischem Denken. Von der Problemvalidierung bis zum digitalen Prototyp entwickle ich Lösungen für effizientere Prozesse und einen gezielten Ressourceneinsatz. KI nutze ich dort, wo sie einen konkreten Mehrwert bietet.',
+      description: 'Ich verbinde wissenschaftliche Analyse und technische Praxiserfahrung mit unternehmerischem Denken. Von der Problemvalidierung bis zum digitalen Prototyp entwickle ich Lösungen für effizientere Prozesse und einen gezielten Ressourceneinsatz.\nKI nutze ich dort, wo sie einen konkreten Mehrwert bietet.',
       ctaContact: 'Kontakt aufnehmen',
       ctaWork: 'MEINE PROJEKTE ENTDECKEN →',
       ctaAbout: 'ÜBER MICH',
@@ -55,7 +55,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       badge: 'Digital & AI Product Management · Bielefeld',
       headlinePart1: 'Understanding complexity.',
       headlinePart2: 'Shaping the future.',
-      description: 'I combine scientific analysis and practical technical experience with entrepreneurial thinking. From problem validation to digital prototypes, I develop solutions for more efficient processes and resource use. I apply AI where it offers tangible value.',
+      description: 'I combine scientific analysis and practical technical experience with entrepreneurial thinking. From problem validation to digital prototypes, I develop solutions for more efficient processes and resource use.\nI apply AI where it offers tangible value.',
       ctaContact: 'Get in touch',
       ctaWork: 'VIEW MY WORK →',
       ctaAbout: 'ABOUT ME',
@@ -73,7 +73,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       badge: 'Zarządzanie produktami cyfrowymi i AI · Bielefeld',
       headlinePart1: 'Rozumieć złożoność.',
       headlinePart2: 'Kształtować przyszłość.',
-      description: 'Łączę analizę naukową i doświadczenie techniczne z myśleniem przedsiębiorczym. Od weryfikacji problemu po cyfrowe prototypy tworzę rozwiązania wspierające efektywność procesów i wykorzystanie zasobów. AI stosuję tam, gdzie przynosi konkretną wartość.',
+      description: 'Łączę analizę naukową i doświadczenie techniczne z myśleniem przedsiębiorczym. Od weryfikacji problemu po cyfrowe prototypy tworzę rozwiązania wspierające efektywność procesów i wykorzystanie zasobów.\nAI stosuję tam, gdzie przynosi konkretną wartość.',
       ctaContact: 'Skontaktuj się',
       ctaWork: 'ODKRYJ MOJE PROJEKTY →',
       ctaAbout: 'O MNIE',
@@ -166,7 +166,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <p lang={currentLang} className="font-sans text-sm sm:text-base leading-[1.75] text-[#D1D5D1] text-justify [hyphens:none] [overflow-wrap:normal] [word-break:normal]">
-              {t.description}
+              {t.description.split('\n').map((line, index) => <React.Fragment key={index}>{index > 0 && <br />}{line}</React.Fragment>)}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" aria-label={currentLang==='de'?'Qualifikationen':currentLang==='pl'?'Kwalifikacje':'Qualifications'}>
               {[
