@@ -19,6 +19,10 @@ interface ProjectsPageProps {
 
 type ProjectFilter = 'all' | 'prototype' | 'concept';
 
+// Optional ISI artwork: the existing vector preview remains available until the image is added.
+const isiArtwork = import.meta.glob<string>('../assets/images/isi_workflow.webp', { eager: true, query: '?url', import: 'default' });
+const isiWorkflowImage = isiArtwork['../assets/images/isi_workflow.webp'] || '';
+
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   currentLang,
   mediaAssets,
@@ -176,7 +180,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             ...(selectedFilter !== 'concept' ? [
               {id:'resource-feature',name:'ResourceLoop AI',subtitle:'Circular Renovation · Scan-to-Decision',category:'IHK · Industrial Innovation',image:PROJECT_RESOURCELOOP_IMAGE,description:currentLang==='de'?'Vom Bauteilscan zur nachvollziehbaren Sanierungsentscheidung.':currentLang==='pl'?'Porównanie cyrkularnych wariantów renowacji.':'From component scan to traceable renovation decisions.',status:currentLang==='de'?'Demonstrator · Validierung offen':'Demonstrator · Validation pending',to:'/projects#resourceloop',tags:['Circular Economy','AI','Decision Support'],productUrl:'',action:''},
               {id:'aspm-feature',name:'ASPM AI',subtitle:'From Discovery to Impact',category:'AI Product & Project Management',image:PROJECT_ASPM_AI_IMAGE,description:currentLang==='de'?'Von Research und Evidenz zu priorisierten Roadmaps und Ergebnisnachweisen.':currentLang==='pl'?'Discovery, dowody, priorytety i roadmapa z NACE.':'Connect research and evidence to prioritized roadmaps and documented outcomes.',status:currentLang==='de'?'Release-Kandidat · Pilot offen':'Release candidate · Pilot pending',to:'/projects/aspm-ai',tags:['AI','Roadmap','Product Management'],productUrl:'https://aspm-ai.onrender.com/',action:'Open product ↗'},
-              {id:'isi-feature',name:'ServiceNow · ISI',subtitle:'Industrial Service Intelligence',category:'Enterprise Transformation',image:'',description:currentLang==='de'?'Kritische IT-Störungen mit nachvollziehbaren Regeln und automatisierten Eskalationen steuern.':currentLang==='pl'?'Przemysłowa symulacja ITSM: reguły zamiast AI.':'Manage critical IT incidents with traceable rules and automated escalation.',status:'Hands-on PDI simulation',to:'/projects#servicenow-isi',tags:['ITSM','CMDB','SLA'],productUrl:'',action:''}
+              {id:'isi-feature',name:'ServiceNow · ISI',subtitle:'Industrial Service Intelligence',category:'Enterprise Transformation',image:isiWorkflowImage,description:currentLang==='de'?'Kritische IT-Störungen mit nachvollziehbaren Regeln und automatisierten Eskalationen steuern.':currentLang==='pl'?'Przemysłowa symulacja ITSM: reguły zamiast AI.':'Manage critical IT incidents with traceable rules and automated escalation.',status:'Hands-on PDI simulation',to:'/projects#servicenow-isi',tags:['ITSM','CMDB','SLA'],productUrl:'',action:''}
             ] : []),
             ...filteredProjects.map(p=>({id:p.id,name:p.name,subtitle:p.subtitle,category:p.category||'Case study',image:mediaAssets[p.mediaKey as keyof MediaAssets]||getLockedAsset(p.mediaKey),description:p.description[currentLang]||p.description.de,status:getProjectStage(p.id).label[currentLang],to:getProjectPath(p),tags:p.tags.slice(0,3),productUrl:['gain','dine-ease','street-life','ai-building-concept','environix','circulartwin-ai'].includes(p.id)?getProjectUrl(p.id,mediaAssets,p):'',action:getProjectActionLabel(p.id,currentLang)+' ↗'}))
           ].map(p=><article key={p.id} className="min-w-0 flex flex-col rounded-xl border border-[#C7A35A]/30 bg-[#101412] p-3 gap-2 transition-colors hover:border-[#C7A35A]/80 focus-within:border-[#C7A35A]/80">
