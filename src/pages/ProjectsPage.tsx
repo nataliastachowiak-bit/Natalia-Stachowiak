@@ -20,8 +20,8 @@ interface ProjectsPageProps {
 type ProjectFilter = 'all' | 'prototype' | 'concept';
 
 // Optional ISI artwork: the existing vector preview remains available until the image is added.
-const isiArtwork = import.meta.glob<string>('../assets/images/isi_workflow.webp', { eager: true, query: '?url', import: 'default' });
-const isiWorkflowImage = isiArtwork['../assets/images/isi_workflow.webp'] || '';
+const isiArtwork = import.meta.glob<string>(['../assets/images/Industrielle Serviceintelligenz Workflow.png', '../assets/images/isi_workflow.webp'], { eager: true, query: '?url', import: 'default' });
+const isiWorkflowImage = isiArtwork['../assets/images/Industrielle Serviceintelligenz Workflow.png'] || isiArtwork['../assets/images/isi_workflow.webp'] || '';
 
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   currentLang,
@@ -216,6 +216,12 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               {['Industrial incident · P1','CMDB & support assignment','SLA lifecycle','Escalation & task creation','Quality checks & evidence'].map((step,i)=><div key={step} className="flex items-center gap-3 mb-2"><span className="text-[#C7A35A] font-mono text-xs">0{i+1}</span><div className="flex-1 rounded-lg border border-[#C7A35A]/25 bg-[#101714] px-3 py-1.5 text-sm text-[#F4F1EA]">{step}</div></div>)}
             </div>
           </div>
+          {isiWorkflowImage && <figure className="mt-3 mx-auto w-full max-w-4xl rounded-xl border border-[#C7A35A]/25 bg-[#080A09] p-3 sm:p-4">
+            <button type="button" onClick={()=>setSelectedModalImage({src:isiWorkflowImage,title:'ISI · Workflow Architecture'})} className="block w-full overflow-hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A]">
+              <img src={isiWorkflowImage} alt="Industrial Service Intelligence – workflow architecture" loading="lazy" decoding="async" className="block w-full h-auto object-contain"/>
+            </button>
+            <figcaption className="mt-2 text-xs text-[#B9C4BD]">{currentLang==='de'?'Workflow-Architektur · Zum Vergrößern anklicken.':currentLang==='pl'?'Architektura procesu · Kliknij, aby powiększyć.':'Workflow architecture · Select to enlarge.'}</figcaption>
+          </figure>}
           <section id="isi-test-evidence" className="mt-3 rounded-xl border border-[#C7A35A]/30 bg-[#080A09] p-4 space-y-3">
             <p className="text-[10px] font-mono uppercase tracking-widest text-[#C7A35A]">TEST EVIDENCE · ISI-TEST-03 · 06 DEC 2026</p>
             <h3 className="font-serif text-xl text-[#F4F1EA]">{currentLang==='de'?'Automatische Eskalation im Praxistest':currentLang==='pl'?'Automatyczna eskalacja w teście':'Automatic escalation: documented test'}</h3>
