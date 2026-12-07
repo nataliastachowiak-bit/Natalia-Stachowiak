@@ -419,20 +419,21 @@ export const PROJECTS: ProjectData[] = [
     id: 'gain',
     number: '05',
     name: 'GAIN',
-    title: 'GAIN / NatflixGain — Independent Movie Picker',
-    subtitle: 'From Choice Overload to effortless discovery.',
+    title: 'GAIN V2.0 — Streaming Discovery & Movie Matching',
+    subtitle: 'Less scrolling. More watching.',
+    category: 'Consumer Product · Entertainment Tech',
     description: {
-      de: 'Ein unabhängiges Produktkonzept und Web-Prototyp zur gemeinsamen Filmauswahl und zum Test von Entscheidungswegen.',
-      en: 'An independent web prototype exploring group film selection and testable decision flows.',
-      pl: 'Niezależny prototyp internetowy wspierający grupowy wybór filmów i testowanie procesu decyzyjnego.',
+        de: "Eigenständige Live-Web-App zur Filmauswahl: Würfeln, Swipe und gemeinsames Matching mit echten Netflix-Katalogdaten und Streaming-Links.",
+        en: "Independent live web app for movie discovery: dice, swipe and group matching powered by real Netflix catalogue data and streaming links.",
+        pl: "Niezależna aplikacja webowa online: losowanie, swipe i grupowe dopasowanie filmów na podstawie rzeczywistych danych katalogu Netflix i linków do odtwarzania.",
     },
-    tags: ['Design Thinking', 'UX', 'Research', 'Prototyping'],
+    tags: ['Product Management', 'API Integration', 'UX', 'Base44', 'Data Quality'],
     mediaKey: 'gainImage',
     externalAppUrl: 'https://natflixgain.base44.app',
     projectTypeBadge: {
-      de: 'Interaktiver Prototyp · Konzeptionelles Modell',
-      en: 'Interactive Prototype · Conceptual Model',
-      pl: 'Interaktywny prototyp · Model koncepcyjny',
+        de: "LIVE · V2.0 · Streaming-Katalog",
+        en: "LIVE · V2.0 · Streaming catalogue",
+        pl: "LIVE · V2.0 · Katalog streamingowy",
     },
     caseStudy: {
       problem: {
@@ -451,14 +452,14 @@ export const PROJECTS: ProjectData[] = [
         pl: 'Hipoteza: Ograniczenie wyboru do maks. 3 rekomendacji znacząco redukuje porzucenia. Decyzja: Suwak nastroju z jasnym uzasadnieniem dopasowania.',
       },
       successMetrics: {
-        de: 'Geplante Testmetriken: Zeit bis zur Filmentscheidung, Abbruchrate, Vetos pro Gruppensitzung und Wiedergabestarts. Ergebnisse eines durchgeführten randomisierten Nutzertests sind hier noch nicht belegt.',
-        en: 'Proposed experiment KPIs: time-to-decision, drop-off rate, veto count per group session and playback starts. Results of a randomized user study are not yet documented here.',
-        pl: 'Planowane wskaźniki: czas wyboru filmu, odsetek porzuceń, liczba wet w sesji grupowej i rozpoczęcie odtwarzania. Wyniki randomizowanego testu nie zostały jeszcze udokumentowane.',
+        de: 'Geplante Testmetriken: Zeit bis zur Filmentscheidung, Abbruchrate, Vetos pro Gruppensitzung und Klicks auf Streaming-Links (kein Nachweis tatsächlicher Wiedergabe). Ergebnisse eines durchgeführten randomisierten Nutzertests sind hier noch nicht belegt.',
+        en: 'Proposed experiment KPIs: time-to-decision, drop-off rate, veto count per group session and outbound streaming-link clicks (not verified playback). Results of a randomized user study are not yet documented here.',
+        pl: 'Planowane wskaźniki: czas wyboru filmu, odsetek porzuceń, liczba wet w sesji grupowej i kliknięcia linków do streamingu (nie potwierdzają odtwarzania). Wyniki randomizowanego testu nie zostały jeszcze udokumentowane.',
       },
       transparencyNote: {
-        de: 'Interaktiver High-Fidelity-Prototyp & Design-Thinking-Konzept. Die Zielmetriken sind Hypothesen, keine nachgewiesenen Testergebnisse.',
-        en: 'Interactive high-fidelity prototype & Design Thinking concept. The metrics are validation hypotheses, not verified test outcomes.',
-        pl: 'Interaktywny prototyp i koncepcja Design Thinking. Wskaźniki są hipotezami, a nie potwierdzonymi wynikami.',
+        de: "Eigenständiges Produkt, keine offizielle Netflix-Partnerschaft. Katalogdaten: Streaming Availability API (Movie of the Night). Release am 07.12.2026 laut Projektstand; unabhängige technische Abnahme und Nutzerstudie stehen aus. Demo-Fallback ist gekennzeichnet.",
+        en: "Independent product, not an official Netflix partnership. Catalogue data: Streaming Availability API (Movie of the Night). Release reported on 7 Dec 2026; independent technical acceptance and user research remain pending. Demo fallback is labelled.",
+        pl: "Niezależny produkt, bez oficjalnego partnerstwa z Netflix. Dane: Streaming Availability API (Movie of the Night). Wydanie zgłoszone 7.12.2026; niezależna weryfikacja techniczna i badania użytkowników są jeszcze przed nami. Dane demonstracyjne są oznaczone.",
       },
       research: {
         de: 'Discovery-Hypothese: Kognitive Belastung durch zu viele Auswahlmöglichkeiten sowie fehlender Stimmungskontext erschweren die Entscheidung. Dies soll in Nutzertests geprüft werden.',
@@ -493,24 +494,50 @@ export const PROJECTS: ProjectData[] = [
         pl: 'Jak moglibyśmy przekształcić pasywne przeglądanie w intuicyjne, 30-sekundowe odkrywanie oparte na nastroju?',
       },
       solution: {
-        de: 'GAIN führt eine kuratierte, dynamische Mood- & Intent-Discovery ein: Nutzer wählen ihre momentane Energie, verfügbare Zeit und Begleitung. Ein intelligenter Match-Algorithmus präsentiert maximal 3 hochrelevante Empfehlungen mit transparenten Entscheidungshilfen.',
-        en: 'GAIN introduces a curated dynamic Mood & Intent discovery engine: Users select their energy level, available watch window, and social context. The system filters down to at most 3 spot-on recommendations with transparent "Why this fits" signals.',
-        pl: 'GAIN wprowadza mechanizm odkrywania treści na podstawie nastroju i intencji: Użytkownik określa swój nastrój, dostępny czas i towarzystwo. System proponuje maksymalnie 3 precyzyjne rekomendacje.',
+        de: "GAIN verbindet spielerische Filmauswahl (Würfel, Swipe, Solo- und Gruppen-Modus) mit einem länderspezifischen Streaming-Katalog. Deutschland ist Standard; Polen, Österreich und die Schweiz sind unter anderem wählbar. Nutzer werden über den bereitgestellten Link zum Streaming-Anbieter weitergeleitet.",
+        en: "GAIN combines playful movie discovery (dice, swipe, solo and group modes) with a country-specific streaming catalogue. Germany is the default; Poland, Austria and Switzerland are among the selectable markets. The supplied link opens the streaming provider.",
+        pl: "GAIN łączy losowanie, swipe oraz tryby solo i grupowy z katalogiem streamingowym dla wybranego kraju. Domyślne są Niemcy; dostępne są m.in. Polska, Austria i Szwajcaria. Link prowadzi do dostawcy streamingu.",
       },
+      coreFeatures: [
+        {
+          "title": "Real Streaming Catalogue",
+          "desc": {
+            "de": "Länderspezifische Netflix-Verfügbarkeit und direkte Anbieterlinks.",
+            "en": "Country-specific Netflix availability and direct provider links.",
+            "pl": "Dostępność Netflix według kraju i bezpośrednie linki."
+          }
+        },
+        {
+          "title": "Playful Discovery",
+          "desc": {
+            "de": "Filmwürfel, Swipe, Solo- und Gruppen-Matching.",
+            "en": "Movie dice, swipe, solo and group matching.",
+            "pl": "Losowanie, swipe i dopasowanie solo oraz grupowe."
+          }
+        },
+        {
+          "title": "Data Trust & Resilience",
+          "desc": {
+            "de": "Serverseitiger API-Schlüssel, sechs Stunden Cache, Aktualisierungszeit und gekennzeichneter Demo-Fallback.",
+            "en": "Server-side API key, six-hour cache, refresh timestamp and labelled demo fallback.",
+            "pl": "Klucz API po stronie serwera, sześciogodzinny cache, czas aktualizacji i oznaczony tryb demo."
+          }
+        }
+      ],
       prototype: {
-        de: 'Der interaktive High-Fidelity-Prototyp wurde als voll funktionsfähige Web-Applikation umgesetzt und kann direkt live getestet werden.',
-        en: 'The interactive high-fidelity prototype was built as a responsive web app and can be tested live directly.',
-        pl: 'Interaktywny prototyp wysokiej wierności został zrealizowany jako aplikacja internetowa i jest dostępny do testów na żywo.',
+        de: "V1: interaktiver High-Fidelity-Prototyp. V2.0: veröffentlichte Base44-Web-App mit Streaming Availability API, serverseitigem Secret, sechs Stunden Cache, Pagination und Live-/Demo-Kennzeichnung. DE und PL wurden laut Implementierungsbericht geprüft. Filmcover, Beschreibung, Genre, Jahr, Bewertung und Streaming-Link stammen aus der API, soweit verfügbar.",
+        en: "V1: interactive high-fidelity prototype. V2.0: published Base44 web app with Streaming Availability API, server-side secret, six-hour cache, pagination and live/demo labelling. DE and PL were checked according to the implementation report. Posters, descriptions, genres, years, ratings and streaming links come from the API where available.",
+        pl: "V1: interaktywny prototyp. V2.0: opublikowana aplikacja Base44 z API Streaming Availability, kluczem po stronie serwera, sześciogodzinną pamięcią podręczną, paginacją i oznaczeniem danych live/demo. Według raportu wdrożenia sprawdzono DE i PL. API dostarcza plakaty, opisy, gatunki, lata, oceny i linki, jeśli są dostępne.",
       },
       usabilityTesting: {
-        de: 'In Usability-Sessions mit 8 Testpersonen sank die durchschnittliche Entscheidungszeit von 18 Minuten auf 1,8 Minuten. 100 % der Probanden empfanden den geführten Prozess als stressfrei und motivierend.',
-        en: 'During usability tests with 8 target users, average time-to-decision plummeted from 18 minutes to 1.8 minutes. 100% of participants reported reduced cognitive friction and high delight.',
-        pl: 'W testach użyteczności z 8 uczestnikami średni czas wyboru filmu spadł z 18 minut do 1,8 minuty. Wszyscy badani ocenili proces jako bezstresowy i satysfakcjonujący.',
+        de: "Nächster Validierungsschritt: unabhängige Live-Abnahme und moderierte Nutzertests für Solo- und Gruppenentscheidungen. Die Zielgröße unter zwei Minuten ist eine Hypothese; belastbare Messwerte liegen hier noch nicht vor.",
+        en: "Next validation step: independent live acceptance and moderated usability tests for solo and group decisions. The under-two-minute target is a hypothesis; verified measurements are not yet documented.",
+        pl: "Kolejny krok: niezależna weryfikacja wersji live i moderowane testy wyboru solo oraz w grupie. Cel poniżej dwóch minut jest hipotezą; brak udokumentowanych pomiarów.",
       },
       learnings: {
-        de: 'Nutzer wollen nicht mehr Auswahl, sondern mehr Klarheit. Einschränkung auf wenige, fundierte Empfehlungen schafft deutlich größeres Vertrauen und unmittelbare Zufriedenheit.',
-        en: 'Users do not crave more choice; they crave confidence. Intentionally narrowing options to calibrated recommendations builds trust and immediate satisfaction.',
-        pl: 'Użytkownicy nie potrzebują większego wyboru, lecz pewności decyzji. Świadome ograniczenie opcji do kilku trafnych rekomendacji buduje zaufanie.',
+        de: "Produktentscheidung: Weniger Auswahl, mehr Orientierung. Der Schritt von Demo-Daten zu einem echten Katalog macht die Verfügbarkeit zu einem zentralen Qualitätskriterium. Der tatsächliche Einfluss auf Entscheidungszeit und Zufriedenheit wird noch gemessen.",
+        en: "Product decision: fewer choices, more guidance. Moving from demo data to a real catalogue makes availability a core quality criterion. Impact on decision time and satisfaction remains to be measured.",
+        pl: "Decyzja produktowa: mniej opcji, więcej wskazówek. Przejście z danych demonstracyjnych na rzeczywisty katalog sprawia, że dostępność staje się kluczowym kryterium jakości. Wpływ na czas decyzji i satysfakcję wymaga pomiaru.",
       },
     },
   },
