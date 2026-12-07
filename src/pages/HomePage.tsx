@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Upload, Layers, Workflow, Sparkles, BriefcaseBusiness, GraduationCap, Target, UsersRound, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, Upload, Layers, Workflow, Sparkles, BriefcaseBusiness, GraduationCap, Target, UsersRound, ArrowUpRight, Clapperboard } from 'lucide-react';
 import { Language, MediaAssets, ProjectData } from '../types';
 import { NATALIA_BUSINESS_PORTRAIT } from '../data/assetRegistry';
 import { PageTransition } from '../components/PageTransition';
@@ -194,11 +194,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
               <p className="mt-1 text-sm leading-snug text-[#D1D5D1]">{currentLang==='de'?'Technische, digitale & KI-Produkte':currentLang==='pl'?'Produkty techniczne, cyfrowe i AI':'Technical, digital & AI products'}</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-2.5">
               {[
                 {icon:Sparkles,title:currentLang==='de'?'KI & Innovation':currentLang==='pl'?'AI i innowacje':'AI & Innovation',detail:currentLang==='de'?'IHK-Projekt · Kreislaufwirtschaft':currentLang==='pl'?'Projekt IHK · gospodarka obiegu zamkniętego':'IHK project · Circular economy',project:'ResourceLoop AI',to:'/projects#resourceloop'},
                 {icon:Layers,title:currentLang==='de'?'Produktmanagement':currentLang==='pl'?'Zarządzanie produktami':'Product Management',detail:currentLang==='de'?'Discovery · Strategie · Roadmap':currentLang==='pl'?'Discovery · strategia · roadmap':'Discovery · Strategy · Roadmap',project:'ASPM AI',to:'/projects/aspm-ai'},
-                {icon:Workflow,title:currentLang==='de'?'Digitale Transformation':currentLang==='pl'?'Transformacja cyfrowa':'Digital Transformation',detail:currentLang==='de'?'ITSM · Prozessautomatisierung':currentLang==='pl'?'ITSM · Automatyzacja procesów':'ITSM · Process automation',project:'Industrial Service Intelligence',subtitle:currentLang==='de'?'ServiceNow · Technische Case Study':currentLang==='pl'?'ServiceNow · Techniczne studium przypadku':'ServiceNow · Technical case study',to:'/projects#servicenow-isi'}
+                {icon:Workflow,title:currentLang==='de'?'Digitale Transformation':currentLang==='pl'?'Transformacja cyfrowa':'Digital Transformation',detail:currentLang==='de'?'ITSM · Prozessautomatisierung':currentLang==='pl'?'ITSM · Automatyzacja procesów':'ITSM · Process automation',project:'Industrial Service Intelligence',subtitle:currentLang==='de'?'ServiceNow · Technische Case Study':currentLang==='pl'?'ServiceNow · Techniczne studium przypadku':'ServiceNow · Technical case study',to:'/projects#servicenow-isi'},
+                {icon:Clapperboard,title:currentLang==='de'?'Digitale Consumer-Produkte':currentLang==='pl'?'Cyfrowe produkty konsumenckie':'Digital Consumer Products',detail:currentLang==='de'?'Streaming-Katalog · API-Integration':currentLang==='pl'?'Katalog streamingowy · integracja API':'Streaming catalogue · API integration',project:'GAIN V2.0',subtitle:currentLang==='de'?'LIVE · Filmauswahl & Matching':currentLang==='pl'?'LIVE · Wybór filmów i dopasowanie':'LIVE · Movie discovery & matching',to:'/projects/gain'}
               ].map(({icon: Icon,title,detail,project,subtitle,to},index)=><Link key={title} to={to} className={`group flex min-w-0 flex-col rounded-xl border bg-[#101714] p-3 transition-colors hover:border-[#E4C780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A] ${index===0?'border-[#C7A35A]/60':'border-[#C7A35A]/25'}`}>
                 <Icon className="h-5 w-5 text-[#E4C780] mb-2" aria-hidden="true"/>
                 <h2 className="text-sm font-semibold text-[#F4F1EA]">{title}</h2><p className="mt-1 mb-2 text-xs leading-snug text-[#D1D5D1]">{detail}</p>
