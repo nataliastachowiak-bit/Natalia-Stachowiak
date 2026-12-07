@@ -101,37 +101,30 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-5 space-y-3 sm:space-y-4">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-2 sm:py-3 space-y-2 sm:space-y-2">
         {/* Subtle Ambient Background Accent */}
         <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-[#0F5C46]/15 blur-[160px]" />
 
-        {/* Top Back to Portfolio */}
-        <div className="relative z-10 mb-2 sm:mb-4">
-          <BackToPortfolio currentLang={currentLang} />
-        </div>
-
-        {/* Recruiter-facing portfolio introduction */}
-        <header className="relative z-10 rounded-xl border border-[#C7A35A]/25 bg-gradient-to-br from-[#101714] via-[#101412] to-[#063D2F]/40 p-4 sm:p-5">
-          <p className="text-[10px] font-mono tracking-[0.2em] text-[#C7A35A] uppercase">Selected Work · Product Management · Digital Transformation</p>
-          <h1 className="mt-2 font-serif text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#F4F1EA]">Turning complex problems into <span className="italic text-[#C7A35A]">intelligent products.</span></h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#D1D5DB]">{currentLang==='de'?'Ich verbinde naturwissenschaftliche Expertise, Industrieerfahrung und Produktmanagement: vom Verständnis komplexer Probleme über fundierte Technologieentscheidungen bis zum testbaren Prototyp. KI dort, wo sie Mehrwert schafft – klare Automatisierung dort, wo Regeln genügen.':currentLang==='pl'?'Łączę wiedzę naukową, doświadczenie przemysłowe i zarządzanie produktami: od zrozumienia złożonych problemów przez dobór technologii aż do testowalnego prototypu. AI tam, gdzie daje wartość, a automatyzacja tam, gdzie wystarczą reguły.':'I combine scientific expertise, industrial experience and product management: from understanding complex problems to choosing the right technology and building testable prototypes. AI where it adds value; deterministic automation where rules are enough.'}</p>
-          <div className="mt-3 grid grid-cols-3 gap-2 text-[10px] sm:text-xs">
-            {['Discover the problem','Design the right solution','Build & validate'].map((step,i)=><div key={step} className="rounded-md border border-[#C7A35A]/20 bg-[#080A09]/60 px-2 py-2 text-[#F4F1EA]"><span className="mr-1 font-mono text-[#C7A35A]">0{i+1}</span>{step}</div>)}
+        <header className="relative z-10 rounded-xl border border-[#C7A35A]/25 bg-gradient-to-br from-[#101714] to-[#063D2F]/30 px-3 py-2 sm:px-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h1 className="font-serif text-xl sm:text-2xl tracking-tight text-[#F4F1EA]">Turning complex problems into <span className="italic text-[#C7A35A]">intelligent products.</span></h1>
+            <span className="font-mono text-xs text-[#C7A35A]">{caseStudies.length+3} {currentLang==='de'?'Projekte':currentLang==='pl'?'projektów':'projects'}</span>
+          </div>
+          <p className="mt-1 text-xs leading-snug text-[#D1D5DB]">{currentLang==='de'?'Naturwissenschaft, Industrie und Produktmanagement verbinden. KI dort, wo sie Mehrwert schafft – Automatisierung dort, wo Regeln genügen.':currentLang==='pl'?'Łączę naukę, przemysł i zarządzanie produktami. AI tam, gdzie daje wartość – automatyzacja tam, gdzie wystarczą reguły.':'Connecting science, industry and product management. AI where it adds value – automation where rules are enough.'}</p>
+          <p className="mt-1 text-[10px] text-[#C7A35A]">01 Discover the problem · 02 Design the right solution · 03 Build &amp; validate</p>
+          <div className="mt-2 border-t border-[#C7A35A]/20 pt-2">
+        <nav aria-label={currentLang==='de'?'Projektnavigation':currentLang==='pl'?'Nawigacja projektów':'Project navigation'} className="relative z-20 flex flex-wrap items-center gap-1 text-[10px]">
+          <button type="button" onClick={()=>{setResourceDetailsOpen(true);requestAnimationFrame(()=>document.getElementById('resourceloop')?.scrollIntoView({block:'start'}));}} className="rounded-full border border-[#C7A35A]/40 px-2 py-1 text-[#C7A35A] hover:bg-[#0F5C46]">ResourceLoop AI</button>
+          <Link to="/projects/aspm-ai" className="rounded-full border border-[#C7A35A]/40 px-2 py-1 text-[#C7A35A] hover:bg-[#0F5C46]">ASPM AI ♦</Link>
+          <a href="#servicenow-isi" onClick={e=>{e.preventDefault();const panel=document.getElementById('servicenow-isi');if(panel instanceof HTMLDetailsElement)panel.open=true;panel?.scrollIntoView({block:'start'});}} className="rounded-full border border-[#C7A35A]/40 px-2 py-1 text-[#C7A35A] hover:bg-[#0F5C46]">ServiceNow · ISI</a>
+          {caseStudies.map(p=><Link key={p.id} to={getProjectPath(p)} className="rounded-full border border-[#0F5C46]/50 px-2 py-1 text-[#F4F1EA] hover:border-[#C7A35A]">{p.name}</Link>)}
+        </nav>
           </div>
         </header>
-
-        {/* Two equal, independent product tiles; ResourceLoop details follow separately. */}
-        <nav aria-label={currentLang==='de'?'Projektnavigation':currentLang==='pl'?'Nawigacja projektów':'Project navigation'} className="relative z-20 flex flex-wrap items-center gap-2 rounded-xl border border-[#C7A35A]/25 bg-[#101412] p-2 text-xs">
-          <button type="button" onClick={()=>{setResourceDetailsOpen(true);requestAnimationFrame(()=>document.getElementById('resourceloop')?.scrollIntoView({block:'start'}));}} className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ResourceLoop AI</button>
-          <Link to="/projects/aspm-ai" className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ASPM AI ♦</Link>
-          <a href="#servicenow-isi" onClick={e=>{e.preventDefault();const panel=document.getElementById('servicenow-isi');if(panel instanceof HTMLDetailsElement)panel.open=true;panel?.scrollIntoView({block:'start'});}} className="rounded-full border border-[#C7A35A]/40 px-3 py-2 text-[#C7A35A] hover:bg-[#0F5C46]">ServiceNow · ISI</a>
-          {caseStudies.map(p=><Link key={p.id} to={getProjectPath(p)} className="rounded-full border border-[#0F5C46]/50 px-3 py-2 text-[#F4F1EA] hover:border-[#C7A35A]">{p.name}</Link>)}
-        </nav>
-        <h2 className="relative z-10 font-serif text-2xl text-[#F4F1EA]">{currentLang === 'de' ? 'Projekte' : currentLang === 'pl' ? 'Projekty' : 'Projects'}</h2>
         {/* ============================================================ */}
         {/* FILTER BAR: Distinguish demonstrated prototypes from concepts; no production deployments claimed */}
         {/* ============================================================ */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#C7A35A]/15">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 py-1">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs text-[#A9AEA9] uppercase tracking-wider hidden sm:inline">
               {currentLang === 'de' ? 'Filter nach Reifegrad:' : currentLang === 'pl' ? 'Filtruj wg statusu:' : 'Filter by maturity:'}
@@ -186,11 +179,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           ];
             const featured=products.filter(p=>p.id.endsWith('-feature'));
             const others=products.filter(p=>!p.id.endsWith('-feature'));
-            return <><div className="flex items-center justify-between gap-2 border-b border-[#C7A35A]/25 pb-2"><h2 className="font-serif text-lg text-[#F4F1EA]">Product Gallery</h2><p className="text-xs text-[#D1D5D1]"><strong className="font-serif text-xl text-[#C7A35A]">{products.length}</strong> / {caseStudies.length+3} {currentLang==='de'?'Projekte':currentLang==='pl'?'projektów':'projects'}</p></div>
+            return <><div className="flex items-center justify-between gap-2 border-b border-[#C7A35A]/25 pb-1"><h2 className="font-serif text-lg text-[#F4F1EA]">Product Gallery</h2><p className="text-xs text-[#D1D5D1]"><strong className="font-sans tabular-nums text-base text-[#C7A35A]">{products.length}</strong> / {caseStudies.length+3} {currentLang==='de'?'Projekte':currentLang==='pl'?'projektów':'projects'}</p></div>
             {[{title:'Featured Products',items:featured,featured:true},{title:'Digital Products & Innovation Lab',items:others,featured:false}].filter(section=>section.items.length).map(section=><section key={section.title} className="space-y-2"><h3 className="text-[11px] uppercase tracking-widest text-[#C7A35A]">{section.title}</h3><div className={section.featured?'grid grid-cols-1 sm:grid-cols-3 gap-2':'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-4 gap-2'}>
             {section.items.map(p=><article key={p.id} className="min-w-0 flex flex-col rounded-lg border border-[#C7A35A]/30 bg-[#101412] p-2 gap-1 transition-colors hover:border-[#C7A35A]/80 focus-within:border-[#C7A35A]/80">
             <Link to={p.to} onClick={()=>{if(p.id==='resource-feature')setResourceDetailsOpen(true);if(p.id==='isi-feature'){const panel=document.getElementById('servicenow-isi');if(panel instanceof HTMLDetailsElement)panel.open=true;}}} className="group flex flex-1 flex-col gap-1 focus-visible:outline focus-visible:outline-[#C7A35A]">
-              <div className={`relative w-full overflow-hidden rounded-md border border-[#C7A35A]/20 bg-[#080A09] ${section.featured?'aspect-[16/7]':'aspect-[16/8]'} max-h-[120px]`}>
+              <div className={`relative w-full overflow-hidden rounded-md border border-[#C7A35A]/20 bg-[#080A09] ${section.featured?'aspect-[16/9]':'aspect-[16/9]'}`}>
                 {p.image?<img src={p.image} alt={p.name} loading="lazy" className="w-full h-full object-contain"/>:<svg viewBox="0 0 320 140" className="w-full h-full" role="img" aria-label="Industrial service workflow"><rect width="320" height="140" fill="#063D2F"/>{[42,160,278].map((x,i)=><g key={x}><rect x={x-31} y="45" width="62" height="44" rx="6" fill="#101714" stroke="#C6A45A"/><text x={x} y="71" textAnchor="middle" fill="#F4F1EA" fontSize="10">{['Incident','CMDB','Task'][i]}</text>{i<2&&<path d={'M'+(x+31)+' 67 h56'} stroke="#C6A45A" strokeWidth="2"/>}</g>)}<text x="160" y="115" textAnchor="middle" fill="#C6A45A" fontSize="10" letterSpacing="2">INDUSTRIAL ITSM</text></svg>}
               </div>
               <p className="truncate text-[10px] uppercase tracking-wider text-[#C7A35A]">{p.category}</p>
