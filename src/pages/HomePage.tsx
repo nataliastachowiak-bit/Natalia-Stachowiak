@@ -90,16 +90,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <PageTransition>
-      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-5 space-y-3 sm:space-y-4">
+      <div className="relative w-full flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-3 sm:py-4 lg:py-3 space-y-3">
         {/* Subtle Ambient Background Accents */}
         <div className="pointer-events-none absolute top-20 left-1/4 -translate-x-1/2 h-96 w-96 rounded-full bg-[#0F5C46]/15 blur-[160px]" />
         <div className="pointer-events-none absolute top-40 right-1/4 h-96 w-96 rounded-full bg-[#C7A35A]/10 blur-[160px]" />
 
         {/* 1. HERO SECTION: Image Left, Messaging Right */}
-        <section className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 xl:gap-12 items-center rounded-3xl border border-[#C7A35A]/20 bg-gradient-to-br from-[#101714] via-[#080A09] to-[#063D2F]/20 p-5 sm:p-7 lg:p-8">
+        <section className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-center rounded-3xl border border-[#C7A35A]/20 bg-gradient-to-br from-[#101714] via-[#080A09] to-[#063D2F]/20 p-5 sm:p-6 lg:p-5">
           {/* Left Column: Original Portrait */}
           <div className="lg:col-span-4 flex justify-center lg:justify-start min-w-0">
-            <div className="relative group max-w-[250px] sm:max-w-[320px] lg:max-w-[360px] w-full">
+            <div className="relative group max-w-[250px] sm:max-w-[320px] lg:max-w-[300px] xl:max-w-[320px] w-full">
               {/* Elegant Frame with subtle gold accent */}
               <div
                 className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#C7A35A]/40 bg-[#101412] shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
@@ -150,8 +150,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Right Column: Messaging & CTAs */}
-          <div className="lg:col-span-8 min-w-0 space-y-4 [container-type:inline-size]">
-            <div className="space-y-3">
+          <div className="lg:col-span-8 min-w-0 space-y-3 lg:space-y-2.5 [container-type:inline-size]">
+            <div className="space-y-2">
               <div className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7A35A]" />
                 <div className="min-w-0 font-sans text-sm font-medium leading-snug text-[#E4C780]">
@@ -165,7 +165,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h1>
             </div>
 
-            <p lang={currentLang} className="font-sans text-sm sm:text-base leading-[1.75] text-[#D1D5D1] text-justify [hyphens:none] [overflow-wrap:normal] [word-break:normal]">
+            <p lang={currentLang} className="font-sans text-sm sm:text-base leading-[1.55] text-[#D1D5D1] text-justify [hyphens:none] [overflow-wrap:normal] [word-break:normal]">
               {t.description.split('\n').map((line, index) => <React.Fragment key={index}>{index > 0 && <br />}{line}</React.Fragment>)}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" aria-label={currentLang==='de'?'Qualifikationen':currentLang==='pl'?'Kwalifikacje':'Qualifications'}>
@@ -174,15 +174,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {icon:GraduationCap,value:'M.Sc.',label:currentLang==='de'?'Chemie':currentLang==='pl'?'Chemia':'Chemistry',detail:currentLang==='de'?'Umweltschutz (Aufbaustudium)':currentLang==='pl'?'Ochrona środowiska (studia podyplomowe)':'Environmental protection (postgraduate studies)',to:'/about'},
                 {icon:UsersRound,value:'PSM I',label:'Scrum Master',detail:'Scrum.org',to:'/certificates'},
                 {icon:Target,value:'PSPO I',label:'Product Owner',detail:'Scrum.org',to:'/certificates'}
-              ].map(({icon:Icon,value,label,detail,to})=><Link key={value} to={to} className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#C7A35A]/35 bg-gradient-to-br from-[#16392C] via-[#111F19] to-[#101714] px-3 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E4C780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E4C780] motion-reduce:transform-none">
+              ].map(({icon:Icon,value,label,detail,to})=><Link key={value} to={to} className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#C7A35A]/35 bg-gradient-to-br from-[#16392C] via-[#111F19] to-[#101714] px-3 py-2 lg:px-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E4C780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E4C780] motion-reduce:transform-none">
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E4C780]/80 to-transparent"/>
                 <div className="flex items-center justify-between gap-1">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#C7A35A]/35 bg-[#C7A35A]/10 text-[#E4C780]"><Icon className="h-4 w-4" aria-hidden="true"/></span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#C7A35A]/35 bg-[#C7A35A]/10 text-[#E4C780]"><Icon className="h-4 w-4" aria-hidden="true"/></span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#E4C780]/75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true"/>
                 </div>
-                <p className="mt-2 font-serif text-2xl xl:text-[28px] font-semibold leading-none text-[#E4C780]">{value}</p>
+                <p className="mt-1.5 font-serif text-2xl xl:text-[26px] font-semibold leading-none text-[#E4C780]">{value}</p>
                 <p className="mt-1.5 text-xs font-semibold leading-snug text-[#F4F1EA] break-words">{label}</p>
-                <p className="mt-auto pt-1.5 text-[11px] leading-snug text-[#C2CFC5] break-words">{detail}</p>
+                <p className="mt-auto pt-1 text-[11px] leading-snug text-[#C2CFC5] break-words">{detail}</p>
               </Link>)}
             </div>
             <div className="border-l-2 border-[#C7A35A] pl-3 sm:pl-4 py-1">
@@ -194,16 +194,16 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
               <p className="mt-1 text-sm leading-snug text-[#D1D5D1]">{currentLang==='de'?'Technische, digitale & KI-Produkte':currentLang==='pl'?'Produkty techniczne, cyfrowe i AI':'Technical, digital & AI products'}</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
               {[
                 {icon:Sparkles,title:currentLang==='de'?'KI & Innovation':currentLang==='pl'?'AI i innowacje':'AI & Innovation',detail:currentLang==='de'?'IHK-Projekt · Kreislaufwirtschaft':currentLang==='pl'?'Projekt IHK · gospodarka obiegu zamkniętego':'IHK project · Circular economy',project:'ResourceLoop AI',to:'/projects#resourceloop'},
                 {icon:Layers,title:currentLang==='de'?'Produktmanagement':currentLang==='pl'?'Zarządzanie produktami':'Product Management',detail:currentLang==='de'?'Discovery · Strategie · Roadmap':currentLang==='pl'?'Discovery · strategia · roadmap':'Discovery · Strategy · Roadmap',project:'ASPM AI',to:'/projects/aspm-ai'},
                 {icon:Workflow,title:currentLang==='de'?'Digitale Transformation':currentLang==='pl'?'Transformacja cyfrowa':'Digital Transformation',detail:currentLang==='de'?'ITSM · Prozessautomatisierung':currentLang==='pl'?'ITSM · Automatyzacja procesów':'ITSM · Process automation',project:'Industrial Service Intelligence',subtitle:currentLang==='de'?'ServiceNow · Technische Case Study':currentLang==='pl'?'ServiceNow · Techniczne studium przypadku':'ServiceNow · Technical case study',to:'/projects#servicenow-isi'},
                 {icon:Clapperboard,title:currentLang==='de'?'Digitale Consumer-Produkte':currentLang==='pl'?'Cyfrowe produkty konsumenckie':'Digital Consumer Products',detail:currentLang==='de'?'Streaming-Katalog · API-Integration':currentLang==='pl'?'Katalog streamingowy · integracja API':'Streaming catalogue · API integration',project:'GAIN V2.0',subtitle:currentLang==='de'?'LIVE · Filmauswahl & Matching':currentLang==='pl'?'LIVE · Wybór filmów i dopasowanie':'LIVE · Movie discovery & matching',to:'/projects/gain'}
-              ].map(({icon: Icon,title,detail,project,subtitle,to},index)=><Link key={title} to={to} className={`group flex min-w-0 flex-col rounded-xl border bg-[#101714] p-3 transition-colors hover:border-[#E4C780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A] ${index===0?'border-[#C7A35A]/60':'border-[#C7A35A]/25'}`}>
-                <Icon className="h-5 w-5 text-[#E4C780] mb-2" aria-hidden="true"/>
-                <h2 className="text-sm font-semibold text-[#F4F1EA]">{title}</h2><p className="mt-1 mb-2 text-xs leading-snug text-[#D1D5D1]">{detail}</p>
-                <span className="mt-auto flex items-center justify-between gap-1 border-t border-[#C7A35A]/20 pt-2 text-xs font-medium text-[#E4C780]"><span className="min-w-0"><span className="block leading-snug">{project}</span>{subtitle && <span className="mt-1 block text-[11px] font-normal leading-snug text-[#D1D5D1]">{subtitle}</span>}</span><ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true"/></span>
+              ].map(({icon: Icon,title,detail,project,subtitle,to},index)=><Link key={title} to={to} className={`group flex min-w-0 flex-col rounded-xl border bg-[#101714] p-2.5 lg:p-2 transition-colors hover:border-[#E4C780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7A35A] ${index===0?'border-[#C7A35A]/60':'border-[#C7A35A]/25'}`}>
+                <Icon className="h-4 w-4 text-[#E4C780] mb-1.5" aria-hidden="true"/>
+                <h2 className="text-xs font-semibold leading-snug text-[#F4F1EA] break-words">{title}</h2><p className="mt-1 mb-1.5 text-[11px] leading-snug text-[#D1D5D1]">{detail}</p>
+                <span className="mt-auto flex items-center justify-between gap-1 border-t border-[#C7A35A]/20 pt-1.5 text-xs font-medium text-[#E4C780]"><span className="min-w-0"><span className="block leading-snug">{project}</span>{subtitle && <span className="mt-1 block text-[11px] font-normal leading-snug text-[#D1D5D1]">{subtitle}</span>}</span><ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true"/></span>
               </Link>)}
             </div>
 
@@ -211,14 +211,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <Link
                 to="/projects"
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[#0F5C46] px-4 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all duration-300 hover:bg-[#148B78] hover:shadow-[0_0_20px_rgba(15,92,70,0.4)] uppercase"
+                className="inline-flex min-h-[42px] items-center gap-2.5 rounded-full bg-[#0F5C46] px-4 py-2 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all duration-300 hover:bg-[#148B78] hover:shadow-[0_0_20px_rgba(15,92,70,0.4)] uppercase"
               >
                 <span>{t.ctaWork}</span>
               </Link>
 
               <Link
                 to="/contact"
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[#C7A35A]/50 bg-transparent px-4 py-3 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#101412] uppercase"
+                className="inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-[#C7A35A]/50 bg-transparent px-4 py-2 font-sans text-xs font-semibold tracking-wider text-[#F4F1EA] transition-all duration-300 hover:border-[#C7A35A] hover:bg-[#101412] uppercase"
               >
                 <span>{t.ctaContact}</span>
               </Link>
@@ -227,7 +227,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </section>
 
 
-        <div className="relative z-10 rounded-xl border border-[#C7A35A]/25 bg-[#101714] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="relative z-10 rounded-xl border border-[#C7A35A]/25 bg-[#101714] px-4 py-2 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0"><p className="text-sm font-semibold text-[#F4F1EA]">{currentLang==='de'?'Arbeitsweise & Kompetenzen':currentLang==='pl'?'Metody pracy i kompetencje':'Methods & capabilities'}</p><p className="mt-1 text-xs text-[#D1D5D1]">{currentLang==='de'?'Methoden, Fallstudien und praktische Nachweise.':currentLang==='pl'?'Metody, studia przypadków i praktyczne dowody.':'Methods, case studies and practical evidence.'}</p></div>
           <div className="flex flex-wrap gap-3"><Link to="/how-i-work" className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-[#E4C780] hover:underline">{currentLang==='de'?'Arbeitsweise':currentLang==='pl'?'Metody pracy':'How I work'}<ArrowRight className="h-4 w-4" aria-hidden="true"/></Link><Link to="/how-i-work#skills-evidence" className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#C7A35A]/40 px-3 py-2 text-sm font-medium text-[#E4C780] hover:bg-[#063D2F]">{currentLang==='de'?'Kompetenznachweise':currentLang==='pl'?'Dowody kompetencji':'Skills evidence'}<ArrowRight className="h-4 w-4" aria-hidden="true"/></Link></div>
         </div>
