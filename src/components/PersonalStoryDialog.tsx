@@ -31,6 +31,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
 
     if (open) {
       if (!dialog.open) dialog.showModal();
+      setMusicLoaded(true);
       const priorOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       return () => {
@@ -39,6 +40,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
       };
     }
 
+    setMusicLoaded(false);
     if (dialog.open) dialog.close();
   }, [open]);
 
@@ -46,7 +48,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
     <dialog
       ref={dialogRef}
       aria-labelledby="personal-story-title"
-      onClose={onClose}
+      onClose={() => { setMusicLoaded(false); onClose(); }}
       onClick={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
@@ -118,9 +120,9 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
                 {musicLoaded ? (currentLang === 'de' ? 'Musik stoppen' : currentLang === 'pl' ? 'Zatrzymaj muzykę' : 'Stop music') : (currentLang === 'de' ? 'Ab 1:25 abspielen' : currentLang === 'pl' ? 'Odtwórz od 1:25' : 'Play from 1:25')}
               </button>
             </div>
-            <p className="mt-1 text-[10px] leading-snug text-[#A9AEA9]">{currentLang === 'de' ? 'Beim Abspielen werden Daten an YouTube übertragen.' : currentLang === 'pl' ? 'Podczas odtwarzania dane są przekazywane do YouTube.' : 'Playing the video transfers data to YouTube.'}</p>
+            <p className="mt-1 text-[10px] leading-snug text-[#A9AEA9]">{currentLang === 'de' ? 'Beim Öffnen dieses Bereichs wird YouTube geladen; dabei können Daten übertragen werden.' : currentLang === 'pl' ? 'Otwarcie tej sekcji wczytuje YouTube i może przekazywać dane.' : 'Opening this section loads YouTube and may transfer data.'}</p>
             <div id="personal-music-player">
-              {musicLoaded && <iframe className="mx-auto mt-2 block h-[200px] w-full max-w-[356px] rounded-lg border-0" src="https://www.youtube-nocookie.com/embed/TgjTKbLfW2E?start=85&autoplay=1&playsinline=1" title="Skarby — Liber & Doniu (YouTube)" width="356" height="200" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
+              {open && musicLoaded && <iframe className="mx-auto mt-2 block h-[200px] w-full max-w-[356px] rounded-lg border-0" src="https://www.youtube-nocookie.com/embed/TgjTKbLfW2E?start=85&autoplay=1&playsinline=1" title="Skarby — Liber & Doniu (YouTube)" width="356" height="200" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
             </div>
             <a href="https://www.youtube.com/watch?v=TgjTKbLfW2E&t=85s" target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#C7A35A] hover:underline">{currentLang === 'de' ? 'Auf YouTube ab 1:25 öffnen' : currentLang === 'pl' ? 'Otwórz YouTube od 1:25' : 'Open YouTube from 1:25'} <ExternalLink size={12} aria-hidden="true" /></a>
           </section>
