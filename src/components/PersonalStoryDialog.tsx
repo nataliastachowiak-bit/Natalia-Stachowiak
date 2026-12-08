@@ -115,14 +115,14 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
               </div>
               <button type="button" aria-expanded={musicLoaded} aria-controls="personal-music-player" onClick={() => setMusicLoaded(v => !v)} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#C7A35A] px-2 py-1 text-[10px] font-semibold text-[#101714] hover:bg-[#D6B15E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A35A]">
                 {musicLoaded ? <Square size={15} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-                {musicLoaded ? (currentLang === 'de' ? 'Musik stoppen' : currentLang === 'pl' ? 'Zatrzymaj muzykę' : 'Stop music') : (currentLang === 'de' ? 'Spotify öffnen' : currentLang === 'pl' ? 'Otwórz odtwarzacz Spotify' : 'Open Spotify player')}
+                {musicLoaded ? (currentLang === 'de' ? 'Musik stoppen' : currentLang === 'pl' ? 'Zatrzymaj muzykę' : 'Stop music') : (currentLang === 'de' ? 'Ab 1:25 abspielen' : currentLang === 'pl' ? 'Odtwórz od 1:25' : 'Play from 1:25')}
               </button>
             </div>
-            <p className="mt-1 text-[10px] leading-snug text-[#A9AEA9]">{currentLang === 'de' ? 'Beim Öffnen können Daten an Spotify übertragen werden; ggf. Anmeldung erforderlich.' : currentLang === 'pl' ? 'Otwarcie odtwarzacza może przekazać dane do Spotify; logowanie może być wymagane.' : 'Opening the player may transfer data to Spotify; sign-in may be required.'}</p>
+            <p className="mt-1 text-[10px] leading-snug text-[#A9AEA9]">{currentLang === 'de' ? 'Beim Abspielen werden Daten an YouTube übertragen.' : currentLang === 'pl' ? 'Podczas odtwarzania dane są przekazywane do YouTube.' : 'Playing the video transfers data to YouTube.'}</p>
             <div id="personal-music-player">
-              {musicLoaded && <iframe className="mt-4 block h-[152px] w-full rounded-xl border-0" src="https://open.spotify.com/embed/track/2Mm6QNIXz5K4Ej81C7XrHB?theme=0" title="Skarby — Liber & Doniu (Spotify)" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />}
+              {musicLoaded && <iframe className="mx-auto mt-2 block h-[200px] w-full max-w-[356px] rounded-lg border-0" src="https://www.youtube-nocookie.com/embed/TgjTKbLfW2E?start=85&autoplay=1&playsinline=1" title="Skarby — Liber & Doniu (YouTube)" width="356" height="200" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
             </div>
-            <a href="https://open.spotify.com/track/2Mm6QNIXz5K4Ej81C7XrHB" target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#C7A35A] hover:underline">{currentLang === 'de' ? 'Auf Spotify anhören' : currentLang === 'pl' ? 'Posłuchaj na Spotify' : 'Listen on Spotify'} <ExternalLink size={12} aria-hidden="true" /></a>
+            <a href="https://www.youtube.com/watch?v=TgjTKbLfW2E&t=85s" target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#C7A35A] hover:underline">{currentLang === 'de' ? 'Auf YouTube ab 1:25 öffnen' : currentLang === 'pl' ? 'Otwórz YouTube od 1:25' : 'Open YouTube from 1:25'} <ExternalLink size={12} aria-hidden="true" /></a>
           </section>
 
 
