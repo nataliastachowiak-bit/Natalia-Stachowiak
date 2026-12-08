@@ -111,6 +111,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
                 <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#C7A35A]">THE SOUND OF MY JOURNEY</p>
                 <h3 id="personal-music-title" className="font-serif text-sm text-[#F4F1EA]">Skarby</h3>
                 <p className="text-[11px] text-[#A9AEA9]">Liber × Doniu</p>
+                <p className="text-[11px] font-medium text-[#E2C98C]">{currentLang==='de'?'Meine Lieblingsstelle · ab 1:25':currentLang==='pl'?'Mój ulubiony fragment · od 1:25':'My favourite part · from 1:25'}</p>
               </div>
               <button type="button" aria-expanded={musicLoaded} aria-controls="personal-music-player" onClick={() => setMusicLoaded(v => !v)} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#C7A35A] px-2 py-1 text-[10px] font-semibold text-[#101714] hover:bg-[#D6B15E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A35A]">
                 {musicLoaded ? <Square size={15} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
