@@ -12,7 +12,7 @@ const magnets = [
   'Lanzarote', 'Malta', 'Greece', 'Santa Maria di Leuca', 'Lecce',
 ] as const;
 
-type Placement = 'top' | 'side' | 'between' | 'textEnd' | 'bottom' | 'all';
+type Placement = 'top' | 'side' | 'between' | 'textEnd' | 'bottom' | 'underPhoto' | 'all';
 
 // No duplicates: every one of the 25 souvenirs appears once.
 // Move a small collection into the space below the personal text,
@@ -22,7 +22,8 @@ const groups: Record<Placement, number[]> = {
   side: [4, 5, 6, 7, 8],
   between: [9, 10, 11, 12],
   textEnd: [13, 14, 15, 16, 17, 18, 19, 20],
-  bottom: [21, 22, 23, 24],
+  bottom: [21, 23],
+  underPhoto: [22, 24],
   all: Array.from({length:25},(_,i)=>i),
 };
 
@@ -31,12 +32,13 @@ const dx = [-4, 5, -2, 4, 3, -4, 5, -2, 4, -4, 3, -5, 4, 5, -3, 4, -5, 2, -3, 4,
 const dy = [4, -2, 3, -3, 5, -4, 2, -3, 4, 5, -3, 2, -4, 2, -5, 4, -2, 3, -4, 5, -2, 3, -4, 4, -2];
 
 const layouts: Record<Placement, string> = {
+  underPhoto: 'mx-auto grid-cols-2 gap-3 px-2 pt-1 pb-2',
   all: 'grid-cols-5 sm:grid-cols-8 md:grid-cols-[repeat(13,minmax(0,1fr))] gap-1',
   top: 'mx-auto mb-4 max-w-[820px] grid-cols-2 min-[420px]:grid-cols-4 gap-x-4 gap-y-2 border-y border-[#C7A35A]/10 py-2 sm:py-3',
   side: 'my-1 grid-cols-2 min-[390px]:grid-cols-3 gap-x-2 gap-y-2 sm:my-2',
   between: 'my-0 grid-cols-2 gap-x-3 gap-y-2 sm:my-1',
   textEnd: 'mt-4 max-w-[560px] grid-cols-2 min-[420px]:grid-cols-3 sm:grid-cols-4 gap-x-3 gap-y-2 border-t border-[#C7A35A]/15 pt-3',
-  bottom: 'mx-auto mt-2 max-w-[800px] grid-cols-2 min-[420px]:grid-cols-4 gap-x-3 gap-y-2 border-t border-[#C7A35A]/10 px-2 pt-3',
+  bottom: 'mx-auto mt-2 grid-cols-2 gap-x-2 gap-y-2 px-1 pt-1',
 };
 
 /** Presentational magnets never overlap paragraph content or active controls. */
