@@ -12,7 +12,7 @@ const magnets = [
   'Lanzarote', 'Malta', 'Greece', 'Santa Maria di Leuca', 'Lecce',
 ] as const;
 
-type Placement = 'top' | 'side' | 'between' | 'textEnd' | 'bottom';
+type Placement = 'top' | 'side' | 'between' | 'textEnd' | 'bottom' | 'all';
 
 // No duplicates: every one of the 25 souvenirs appears once.
 // Move a small collection into the space below the personal text,
@@ -23,6 +23,7 @@ const groups: Record<Placement, number[]> = {
   between: [9, 10, 11, 12],
   textEnd: [13, 14, 15, 16, 17, 18, 19, 20],
   bottom: [21, 22, 23, 24],
+  all: Array.from({length:25},(_,i)=>i),
 };
 
 const angles = [-7, 5, -4, 6, -5, 7, -6, 4, -4, 5, -3, 7, -6, 4, -5, 6, -7, 5, -4, 7, -5, 6, -6, 5, -4];
@@ -30,6 +31,7 @@ const dx = [-4, 5, -2, 4, 3, -4, 5, -2, 4, -4, 3, -5, 4, 5, -3, 4, -5, 2, -3, 4,
 const dy = [4, -2, 3, -3, 5, -4, 2, -3, 4, 5, -3, 2, -4, 2, -5, 4, -2, 3, -4, 5, -2, 3, -4, 4, -2];
 
 const layouts: Record<Placement, string> = {
+  all: 'grid-cols-5 sm:grid-cols-8 md:grid-cols-[repeat(13,minmax(0,1fr))] gap-1',
   top: 'mx-auto mb-4 max-w-[820px] grid-cols-2 min-[420px]:grid-cols-4 gap-x-4 gap-y-2 border-y border-[#C7A35A]/10 py-2 sm:py-3',
   side: 'my-1 grid-cols-2 min-[390px]:grid-cols-3 gap-x-2 gap-y-2 sm:my-2',
   between: 'my-0 grid-cols-2 gap-x-3 gap-y-2 sm:my-1',
@@ -51,12 +53,12 @@ export const TravelMagnets: React.FC<{ placement: Placement }> = ({ placement })
           key={magnets[index]}
           title={magnets[index]}
           data-magnet={magnets[index]}
-          className="block h-[60px] w-[78px] shrink-0 bg-no-repeat drop-shadow-[0_5px_8px_rgba(0,0,0,0.65)] sm:h-[72px] sm:w-[92px]"
+          className={placement==="all"?"block w-full max-w-[74px] aspect-[1.28] bg-no-repeat":"block h-[60px] w-[78px] shrink-0 bg-no-repeat drop-shadow-[0_5px_8px_rgba(0,0,0,0.65)] sm:h-[72px] sm:w-[92px]"}
           style={{
             backgroundImage: `url("${magnetAtlas}")`,
             backgroundSize: '500% 500%',
             backgroundPosition: `${col * 25}% ${row * 25}%`,
-            transform: `translate(${dx[index]}px, ${dy[index]}px) rotate(${angles[index]}deg)`,
+            transform: placement==="all"?"none":`translate(${dx[index]}px, ${dy[index]}px) rotate(${angles[index]}deg)`,
           }}
         />
       );
