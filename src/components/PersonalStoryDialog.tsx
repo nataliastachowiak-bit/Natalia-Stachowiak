@@ -67,7 +67,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
       </div>
         <section aria-labelledby="personal-story-title" className="overflow-hidden p-4 sm:p-6 lg:p-8">
           <div className="relative isolate grid grid-cols-2 items-start gap-x-4 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.25fr)_minmax(0,1fr)] lg:gap-x-5 lg:gap-y-1">
-            <img src={worldMapGoldImage} alt="" aria-hidden="true" className="pointer-events-none absolute -z-10 left-1/2 top-[18%] w-[90%] -translate-x-1/2 opacity-20"/>
+            
             <div className="col-span-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:row-start-1">
             <div className="relative z-10 min-w-0 space-y-4 rounded-[22px] border border-[#C7A35A]/25 bg-[#101714]/95 px-5 py-5 sm:px-7 sm:py-7 lg:col-start-2 lg:row-start-1">
               <p className="text-[10px] font-semibold tracking-[0.22em] text-[#C7A35A] uppercase">{currentLang==='de'?'PERSÖNLICH':currentLang==='pl'?'OSOBIŚCIE':'PERSONAL'}</p>
@@ -98,6 +98,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
               <blockquote className="border-l-2 border-[#C7A35A] pl-3 font-serif italic text-base text-[#E2C98C]">{currentLang==='de'?'Für mich besteht ein erfülltes Leben nicht aus perfekten Lebensläufen, sondern aus mutigen Entscheidungen, echten Begegnungen und Momenten, die bleiben.':currentLang==='pl'?'Dla mnie spełnione życie to nie idealny życiorys, lecz odważne decyzje, autentyczne spotkania i chwile, które pozostają.':'To me, a fulfilling life is not about a perfect résumé, but about courageous decisions, genuine connections and moments that stay.'}</blockquote>
             </div>
 
+              <div className="relative mx-auto mt-3 flex w-full max-w-[340px] justify-center px-5 py-2"><img src={worldMapGoldImage} alt={currentLang==='de'?'Goldene Weltkarte':currentLang==='pl'?'Złota mapa świata':'Golden world map'} className="block h-auto w-full opacity-95 drop-shadow-[0_0_10px_rgba(199,163,90,0.22)]" decoding="async"/></div>
               <TravelMagnets placement="textEnd"/>
 
             </div>
