@@ -67,10 +67,10 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
         </button>
       </div>
         <section aria-labelledby="personal-story-title" className="overflow-hidden p-4 sm:p-6 lg:p-8">
-          <div className="relative isolate grid grid-cols-2 items-start gap-x-4 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.25fr)_minmax(0,1fr)] lg:gap-x-5 lg:gap-y-2">
+          <div className="relative isolate grid grid-cols-2 items-start gap-x-4 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.25fr)_minmax(0,1fr)] lg:gap-x-5 lg:gap-y-1">
             <img src={worldMapGoldImage} alt="" aria-hidden="true" className="pointer-events-none absolute -z-10 left-1/2 top-[18%] w-[90%] -translate-x-1/2 opacity-20"/>
-            <div className="col-span-2 lg:contents">
-            <div className="relative z-10 min-w-0 space-y-4 rounded-[22px] border border-[#C7A35A]/25 bg-[#101714]/95 px-5 py-5 sm:px-7 sm:py-7 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+            <div className="col-span-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:row-start-1">
+            <div className="relative z-10 min-w-0 space-y-4 rounded-[22px] border border-[#C7A35A]/25 bg-[#101714]/95 px-5 py-5 sm:px-7 sm:py-7 lg:col-start-2 lg:row-start-1">
               <p className="text-[10px] font-semibold tracking-[0.22em] text-[#C7A35A] uppercase">{currentLang==='de'?'PERSÖNLICH':currentLang==='pl'?'OSOBIŚCIE':'PERSONAL'}</p>
               <h2 id="personal-story-title" className="font-serif text-2xl sm:text-[2rem] leading-tight text-[#F4F1EA]">{currentLang==='de'?'Der Mensch hinter den Projekten':currentLang==='pl'?'Człowiek stojący za projektami':'The person behind the projects'}</h2>
               <p className="font-serif text-lg italic text-[#C7A35A]">{currentLang==='de'?'Neugier. Freiheit. Neue Perspektiven.':currentLang==='pl'?'Ciekawość. Wolność. Nowe perspektywy.':'Curiosity. Freedom. New perspectives.'}</p>
@@ -99,6 +99,33 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
               <blockquote className="border-l-2 border-[#C7A35A] pl-3 font-serif italic text-base text-[#E2C98C]">{currentLang==='de'?'Für mich besteht ein erfülltes Leben nicht aus perfekten Lebensläufen, sondern aus mutigen Entscheidungen, echten Begegnungen und Momenten, die bleiben.':currentLang==='pl'?'Dla mnie spełnione życie to nie idealny życiorys, lecz odważne decyzje, autentyczne spotkania i chwile, które pozostają.':'To me, a fulfilling life is not about a perfect résumé, but about courageous decisions, genuine connections and moments that stay.'}</blockquote>
             </div>
 
+              <TravelMagnets placement="textEnd"/>
+          <div className="mt-2">
+          <section aria-labelledby="personal-music-title" className="overflow-hidden rounded-xl border border-[#C7A35A]/25 bg-[#101412] p-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <div aria-hidden="true" className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#C7A35A]/50 bg-[#080A09]">
+                <Disc3 className="h-7 w-7 text-[#C7A35A]" strokeWidth={0.75} />
+                <span className="absolute h-1.5 w-1.5 rounded-full bg-[#C7A35A]" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#C7A35A]">THE SOUND OF MY JOURNEY</p>
+                <h3 id="personal-music-title" className="font-serif text-sm text-[#F4F1EA]">Skarby</h3>
+                <p className="text-[11px] text-[#A9AEA9]">Liber × Doniu</p>
+              </div>
+              <button type="button" aria-expanded={musicLoaded} aria-controls="personal-music-player" onClick={() => setMusicLoaded(v => !v)} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#C7A35A] px-2 py-1 text-[10px] font-semibold text-[#101714] hover:bg-[#D6B15E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A35A]">
+                {musicLoaded ? <Square size={15} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+                {musicLoaded ? (currentLang === 'de' ? 'Musik stoppen' : currentLang === 'pl' ? 'Zatrzymaj muzykę' : 'Stop music') : (currentLang === 'de' ? 'Spotify öffnen' : currentLang === 'pl' ? 'Otwórz odtwarzacz Spotify' : 'Open Spotify player')}
+              </button>
+            </div>
+            <p className="mt-1 text-[10px] leading-snug text-[#A9AEA9]">{currentLang === 'de' ? 'Beim Öffnen können Daten an Spotify übertragen werden; ggf. Anmeldung erforderlich.' : currentLang === 'pl' ? 'Otwarcie odtwarzacza może przekazać dane do Spotify; logowanie może być wymagane.' : 'Opening the player may transfer data to Spotify; sign-in may be required.'}</p>
+            <div id="personal-music-player">
+              {musicLoaded && <iframe className="mt-4 block h-[152px] w-full rounded-xl border-0" src="https://open.spotify.com/embed/track/2Mm6QNIXz5K4Ej81C7XrHB?theme=0" title="Skarby — Liber & Doniu (Spotify)" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />}
+            </div>
+            <a href="https://open.spotify.com/track/2Mm6QNIXz5K4Ej81C7XrHB" target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#C7A35A] hover:underline">{currentLang === 'de' ? 'Auf Spotify anhören' : currentLang === 'pl' ? 'Posłuchaj na Spotify' : 'Listen on Spotify'} <ExternalLink size={12} aria-hidden="true" /></a>
+          </section>
+
+
+          </div>
             </div>
             <aside className="relative min-w-0 space-y-4 pt-3 lg:col-start-1 lg:row-start-1">
               <figure className="relative mx-auto overflow-hidden rounded-lg border-[3px] border-[#EEE8D9] bg-[#101714] shadow-[0_8px_24px_rgba(0,0,0,.5)] w-[84%] -rotate-[6deg]"><img src={camelImage} alt={currentLang==='de'?'Reise in die Wüste':currentLang==='pl'?'Podróż na pustynię':'Desert journey'} className="block h-auto w-full" decoding="async" loading="lazy"/></figure>
@@ -113,33 +140,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
               <TravelMagnets placement="bottom"/>
               <figure className="relative mx-auto overflow-hidden rounded-lg border-[3px] border-[#EEE8D9] bg-[#101714] shadow-[0_8px_24px_rgba(0,0,0,.5)] w-[83%] rotate-[4deg]"><img src={seaQuoteImage} alt={currentLang==='de'?'Meerblick und Gedanken':currentLang==='pl'?'Morze i refleksje':'Seaside reflections'} className="block h-auto w-full" decoding="async" loading="lazy"/></figure>
             </aside>
-            <div className="col-span-2 lg:col-start-1 lg:col-span-3 lg:row-start-3"><TravelMagnets placement="textEnd"/></div>
-          </div>
-          <div className="mt-4">
-          <section aria-labelledby="personal-music-title" className="mb-3 overflow-hidden rounded-2xl border border-[#C7A35A]/35 bg-[#101412] p-3 sm:p-4">
-            <div className="flex flex-wrap items-center gap-4">
-              <div aria-hidden="true" className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#C7A35A]/50 bg-[#080A09]">
-                <Disc3 className="h-14 w-14 text-[#C7A35A]" strokeWidth={0.75} />
-                <span className="absolute h-3 w-3 rounded-full bg-[#C7A35A]" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#C7A35A]">THE SOUND OF MY JOURNEY</p>
-                <h3 id="personal-music-title" className="mt-1 font-serif text-xl text-[#F4F1EA]">Skarby</h3>
-                <p className="text-sm text-[#A9AEA9]">Liber × Doniu</p>
-              </div>
-              <button type="button" aria-expanded={musicLoaded} aria-controls="personal-music-player" onClick={() => setMusicLoaded(v => !v)} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#C7A35A] px-4 py-2 text-xs font-semibold text-[#101714] hover:bg-[#D6B15E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A35A]">
-                {musicLoaded ? <Square size={15} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-                {musicLoaded ? (currentLang === 'de' ? 'Musik stoppen' : currentLang === 'pl' ? 'Zatrzymaj muzykę' : 'Stop music') : (currentLang === 'de' ? 'Spotify-Player öffnen' : currentLang === 'pl' ? 'Otwórz odtwarzacz Spotify' : 'Open Spotify player')}
-              </button>
-            </div>
-            <p className="mt-3 text-xs leading-relaxed text-[#A9AEA9]">{currentLang === 'de' ? 'Mit einem Klick wird der kompakte Spotify-Player geladen. Dabei können Daten an Spotify übertragen werden. Die vollständige Wiedergabe kann eine Anmeldung erfordern.' : currentLang === 'pl' ? 'Kliknięcie wczytuje kompaktowy odtwarzacz Spotify. Dane mogą zostać przekazane do Spotify. Pełne odtworzenie może wymagać zalogowania.' : 'Click to load the compact Spotify player. Data may be transferred to Spotify. Full playback may require signing in.'}</p>
-            <div id="personal-music-player">
-              {musicLoaded && <iframe className="mt-4 block h-[152px] w-full rounded-xl border-0" src="https://open.spotify.com/embed/track/2Mm6QNIXz5K4Ej81C7XrHB?theme=0" title="Skarby — Liber & Doniu (Spotify)" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />}
-            </div>
-            <a href="https://open.spotify.com/track/2Mm6QNIXz5K4Ej81C7XrHB" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#C7A35A] hover:underline">{currentLang === 'de' ? 'Auf Spotify anhören' : currentLang === 'pl' ? 'Posłuchaj na Spotify' : 'Listen on Spotify'} <ExternalLink size={12} aria-hidden="true" /></a>
-          </section>
-
-
+            
           </div>
         </section>
     </dialog>
