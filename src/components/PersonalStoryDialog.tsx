@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Play, Disc3, ExternalLink, Square } from 'lucide-react';
+import { X } from 'lucide-react';
 import { TravelMagnets } from './TravelMagnets';
 import { Language } from '../types';
 import { resolveAssetUrl } from '../utils/assetPath';
@@ -23,7 +23,6 @@ interface PersonalStoryDialogProps {
  */
 export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ currentLang, open, onClose }) => {
   const dialogRef = React.useRef<HTMLDialogElement>(null);
-  const [musicLoaded, setMusicLoaded] = React.useState(false);
 
   React.useEffect(() => {
     const dialog = dialogRef.current;
@@ -31,7 +30,6 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
 
     if (open) {
       if (!dialog.open) dialog.showModal();
-      setMusicLoaded(true);
       const priorOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       return () => {
@@ -40,7 +38,6 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
       };
     }
 
-    setMusicLoaded(false);
     if (dialog.open) dialog.close();
   }, [open]);
 
@@ -48,7 +45,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
     <dialog
       ref={dialogRef}
       aria-labelledby="personal-story-title"
-      onClose={() => { setMusicLoaded(false); onClose(); }}
+      onClose={onClose}
       onClick={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
@@ -102,33 +99,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
             </div>
 
               <TravelMagnets placement="textEnd"/>
-          <div className="mt-2">
-          <section aria-labelledby="personal-music-title" className="overflow-hidden rounded-xl border border-[#C7A35A]/25 bg-[#101412] p-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <div aria-hidden="true" className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#C7A35A]/50 bg-[#080A09]">
-                <Disc3 className="h-7 w-7 text-[#C7A35A]" strokeWidth={0.75} />
-                <span className="absolute h-1.5 w-1.5 rounded-full bg-[#C7A35A]" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#C7A35A]">THE SOUND OF MY JOURNEY</p>
-                <h3 id="personal-music-title" className="font-serif text-sm text-[#F4F1EA]">Skarby</h3>
-                <p className="text-[11px] text-[#A9AEA9]">Liber × Doniu</p>
-                <p className="text-[11px] font-medium text-[#E2C98C]">{currentLang==='de'?'Meine Lieblingsstelle · ab 1:25':currentLang==='pl'?'Mój ulubiony fragment · od 1:25':'My favourite part · from 1:25'}</p>
-              </div>
-              <button type="button" aria-expanded={musicLoaded} aria-controls="personal-music-player" onClick={() => setMusicLoaded(v => !v)} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#C7A35A] px-2 py-1 text-[10px] font-semibold text-[#101714] hover:bg-[#D6B15E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A35A]">
-                {musicLoaded ? <Square size={15} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-                {musicLoaded ? (currentLang === 'de' ? 'Musik stoppen' : currentLang === 'pl' ? 'Zatrzymaj muzykę' : 'Stop music') : (currentLang === 'de' ? 'Ab 1:25 abspielen' : currentLang === 'pl' ? 'Odtwórz od 1:25' : 'Play from 1:25')}
-              </button>
-            </div>
-            <p className="mt-1 text-[10px] leading-snug text-[#A9AEA9]">{currentLang === 'de' ? 'Beim Öffnen dieses Bereichs wird YouTube geladen; dabei können Daten übertragen werden.' : currentLang === 'pl' ? 'Otwarcie tej sekcji wczytuje YouTube i może przekazywać dane.' : 'Opening this section loads YouTube and may transfer data.'}</p>
-            <div id="personal-music-player">
-              {open && musicLoaded && <iframe className="mx-auto mt-2 block h-[200px] w-full max-w-[356px] rounded-lg border-0" src="https://www.youtube-nocookie.com/embed/TgjTKbLfW2E?start=85&autoplay=1&playsinline=1" title="Skarby — Liber & Doniu (YouTube)" width="356" height="200" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
-            </div>
-            <a href="https://www.youtube.com/watch?v=TgjTKbLfW2E&t=85s" target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#C7A35A] hover:underline">{currentLang === 'de' ? 'Auf YouTube ab 1:25 öffnen' : currentLang === 'pl' ? 'Otwórz YouTube od 1:25' : 'Open YouTube from 1:25'} <ExternalLink size={12} aria-hidden="true" /></a>
-          </section>
 
-
-          </div>
             </div>
             <aside className="relative min-w-0 space-y-4 pt-3 lg:col-start-1 lg:row-start-1">
               <figure className="relative mx-auto overflow-hidden rounded-lg border-[3px] border-[#EEE8D9] bg-[#101714] shadow-[0_8px_24px_rgba(0,0,0,.5)] w-[84%] -rotate-[6deg]"><img src={camelImage} alt={currentLang==='de'?'Reise in die Wüste':currentLang==='pl'?'Podróż na pustynię':'Desert journey'} className="block h-auto w-full" decoding="async" loading="lazy"/></figure>
