@@ -72,22 +72,29 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
               <p className="text-[10px] font-semibold tracking-[0.22em] text-[#C7A35A] uppercase">{currentLang==='de'?'PERSÖNLICH':currentLang==='pl'?'OSOBIŚCIE':'PERSONAL'}</p>
               <h2 id="personal-story-title" className="font-serif text-2xl sm:text-3xl leading-tight text-[#F4F1EA]">{currentLang==='de'?'Der Mensch hinter den Projekten':currentLang==='pl'?'Człowiek stojący za projektami':'The person behind the projects'}</h2>
               <p className="font-serif text-lg italic text-[#C7A35A]">{currentLang==='de'?'Neugier. Freiheit. Neue Perspektiven.':currentLang==='pl'?'Ciekawość. Wolność. Nowe perspektywy.':'Curiosity. Freedom. New perspectives.'}</p>
+              <div className="rounded-lg border border-[#C7A35A]/25 bg-[#C7A35A]/5 px-4 py-3"><blockquote className="font-serif text-xl italic leading-snug text-[#E2C98C]">{currentLang==='de'?'„Wege entstehen dadurch, dass man sie geht.“':currentLang==='pl'?'„Drogi powstają, gdy się nimi idzie.”':'“Paths are made by walking.”'}</blockquote><p className="mt-1 text-[11px] text-[#C7A35A]">{currentLang==='de'?'Sinngemäß nach Antonio Machado':currentLang==='pl'?'W duchu słów Antonia Machado':'Inspired by Antonio Machado'}</p></div>
               <div className="space-y-3 text-sm leading-relaxed text-[#D1D5D1]">
                 {(currentLang==='de'?[
-                  '2019 habe ich Polen verlassen und in Deutschland neu angefangen. Mut und Neugier prägen meinen Weg – beruflich wie privat.',
-                  'Ich bin Mama, Autorin und leidenschaftliche Reisende. Meine Familie, meine Freunde und meine französische Bulldogge gehören zu meinem Leben. Reisen bedeutet für mich Freiheit; Chalkidiki ist mein zweites Zuhause.',
-                  'Psychologie und Fotografie eröffnen mir neue Blickwinkel. In meinem Buch „Du bist nicht zu viel“ schreibe ich über Selbstwert, Beziehungen und Authentizität.'
-                ]:currentLang==='pl'?[
-                  'W 2019 roku opuściłam Polskę i zaczęłam nowe życie w Niemczech. Odwaga i ciekawość towarzyszą mi zarówno w pracy, jak i prywatnie.',
-                  'Jestem mamą, autorką i miłośniczką podróży. Rodzina, przyjaciele i mój buldog francuski są częścią mojego życia. Podróże dają mi wolność, a Chalkidiki jest moim drugim domem.',
-                  'Psychologia i fotografia otwierają przede mną nowe perspektywy. W książce „Du bist nicht zu viel” piszę o poczuciu własnej wartości, relacjach i autentyczności.'
-                ]:[
-                  'In 2019, I left Poland and started a new life in Germany. Courage and curiosity guide me, professionally and personally.',
-                  'I am a mother, an author and a passionate traveller. My family, friends and French bulldog are part of my life. Travel means freedom to me; Chalkidiki is my second home.',
-                  'Psychology and photography offer me new perspectives. My book “Du bist nicht zu viel” explores self-worth, relationships and authenticity.'
-                ]).map((p,i)=><p key={i}>{p}</p>)}
+  "2019 habe ich Polen verlassen und mir in Deutschland ein neues Leben aufgebaut. Dieser Weg hat mich gelehrt, Veränderungen nicht als Hindernisse, sondern als Möglichkeiten zu betrachten. Mut, Neugier und Vertrauen in meine eigenen Entscheidungen begleiten mich bis heute.",
+  "Ich bin Mama, Autorin und leidenschaftliche Reisende. Meine Familie, meine engsten Freundinnen und mein französischer Bulldoggenrüde sind mein persönlicher Anker.",
+  "Reisen bedeutet für mich Freiheit. Ich habe fast ganz Europa mit dem Auto erkundet, die Wüste Dubais erlebt und die Strände der Dominikanischen Republik und Sansibars entdeckt. Doch Chalkidiki in Griechenland bleibt mein zweites Zuhause – ein Ort, an dem ich zur Ruhe komme und neue Energie finde.",
+  "Psychologie fasziniert mich, weil ich verstehen möchte, was Menschen bewegt. In meinem Buch „Du bist nicht zu viel“ beschäftige ich mich mit Beziehungen, Selbstwert und Authentizität. Die Fotografie wiederum ermöglicht mir, die Schönheit kleiner Augenblicke festzuhalten.",
+  "Ich mag Menschen mit Tiefgang, Gespräche mit Bedeutung und Herausforderungen, an denen ich wachsen kann. Ich möchte nicht aufhören, Neues zu entdecken – weder beruflich noch persönlich."
+]:currentLang==='pl'?[
+  "W 2019 roku opuściłam Polskę i zbudowałam sobie nowe życie w Niemczech. Ta droga nauczyła mnie postrzegać zmiany nie jako przeszkody, lecz jako możliwości. Odwaga, ciekawość i zaufanie do własnych decyzji towarzyszą mi do dziś.",
+  "Jestem mamą, autorką i miłośniczką podróży. Moja rodzina, najbliższe przyjaciółki i mój buldog francuski są moją osobistą kotwicą.",
+  "Podróże oznaczają dla mnie wolność. Samochodem zwiedziłam niemal całą Europę, poznałam pustynię Dubaju oraz plaże Dominikany i Zanzibaru. Jednak Chalkidiki w Grecji pozostaje moim drugim domem – miejscem, w którym odnajduję spokój i nową energię.",
+  "Psychologia fascynuje mnie, ponieważ chcę zrozumieć, co porusza ludzi. W książce „Du bist nicht zu viel” piszę o relacjach, poczuciu własnej wartości i autentyczności. Fotografia pozwala mi uchwycić piękno małych chwil.",
+  "Cenię ludzi z głębią, rozmowy, które mają znaczenie, i wyzwania, dzięki którym mogę się rozwijać. Nie chcę przestawać odkrywać nowych rzeczy – ani zawodowo, ani prywatnie."
+]:[
+  "In 2019, I left Poland and built a new life in Germany. That journey taught me to see change not as an obstacle but as an opportunity. Courage, curiosity and trust in my own decisions continue to guide me today.",
+  "I am a mother, an author and a passionate traveller. My family, my closest friends and my French bulldog are my personal anchor.",
+  "Travel means freedom to me. I have explored almost all of Europe by car, experienced the desert of Dubai and discovered the beaches of the Dominican Republic and Zanzibar. Yet Chalkidiki in Greece remains my second home – a place where I find peace and renewed energy.",
+  "Psychology fascinates me because I want to understand what moves people. My book “Du bist nicht zu viel” explores relationships, self-worth and authenticity. Photography allows me to capture the beauty of small moments.",
+  "I value people with depth, meaningful conversations and challenges that help me grow. I never want to stop discovering new things – professionally or personally."
+]).map((p,i)=><p key={i}>{p}</p>)}
               </div>
-              <blockquote className="border-l-2 border-[#C7A35A] pl-3 font-serif italic text-base text-[#E2C98C]">{currentLang==='de'?'Ich glaube an Mut, echte Begegnungen und Momente, die bleiben.':currentLang==='pl'?'Wierzę w odwagę, autentyczne spotkania i chwile, które pozostają.':'I believe in courage, genuine connections and moments that stay.'}</blockquote>
+              <blockquote className="border-l-2 border-[#C7A35A] pl-3 font-serif italic text-base text-[#E2C98C]">{currentLang==='de'?'Für mich besteht ein erfülltes Leben nicht aus perfekten Lebensläufen, sondern aus mutigen Entscheidungen, echten Begegnungen und Momenten, die bleiben.':currentLang==='pl'?'Dla mnie spełnione życie to nie idealny życiorys, lecz odważne decyzje, autentyczne spotkania i chwile, które pozostają.':'To me, a fulfilling life is not about a perfect résumé, but about courageous decisions, genuine connections and moments that stay.'}</blockquote>
             </div>
             <div className="min-w-0">
               <div className="grid grid-cols-2 gap-2">
