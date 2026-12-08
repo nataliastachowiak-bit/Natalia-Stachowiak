@@ -139,6 +139,7 @@ export const PersonalStoryDialog: React.FC<PersonalStoryDialogProps> = ({ curren
               <figure className="relative mx-auto overflow-hidden rounded-lg border-[3px] border-[#EEE8D9] bg-[#101714] shadow-[0_8px_24px_rgba(0,0,0,.5)] w-[94%] -rotate-[5deg]"><img src={whiteSandImage} alt={currentLang==='de'?'Am Meer':currentLang==='pl'?'Nad morzem':'By the sea'} className="block h-auto w-full" decoding="async" loading="lazy"/></figure>
               <TravelMagnets placement="bottom"/>
               <figure className="relative mx-auto overflow-hidden rounded-lg border-[3px] border-[#EEE8D9] bg-[#101714] shadow-[0_8px_24px_rgba(0,0,0,.5)] w-[83%] rotate-[4deg]"><img src={seaQuoteImage} alt={currentLang==='de'?'Meerblick und Gedanken':currentLang==='pl'?'Morze i refleksje':'Seaside reflections'} className="block h-auto w-full" decoding="async" loading="lazy"/></figure>
+              <TravelMagnets placement="underPhoto"/>
             </aside>
             
           </div>
